@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+
+\input{preamble/style}
+\input{preamble/macros}
+\input{preamble/tikz-styles}
+
+\title{Universal Relativity}
+\subtitle{From the continuum to physics}
+\author{Ben Jeffery and Claire Timlin}
+\date{v0.3\enspace\textperiodcentered\enspace 22 December 2026}
+
+\hypersetup{
+  pdftitle={Universal Relativity: From the continuum to physics},
+  pdfauthor={Ben Jeffery, Claire Timlin},
+  pdfsubject={Projective Geometry, Finite Covers, Solenoids, Even Lattices, Arithmetic Dynamics, Modular Theory, Return Knots}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{tcolorbox}[
+  enhanced,
+  frame hidden,
+  borderline west={1.5pt}{0pt}{AccentNavy!55},
+  colback=TintNavy,
+  left skip=1.8em, right skip=1.8em,
+  left=9pt, right=9pt, top=6pt, bottom=6pt,
+  before skip=0pt, after skip=10pt,
+  boxsep=0pt
+]
+\small\color{InkDark}
+\noindent{\bfseries\scshape\color{AccentNavy} Authors' note.}\quad
+With Christmas fast approaching, we have decided to release this draft with less polish than we
+originally intended. There are likely errors, and bad explanations, sorry. The ending is also rather
+abrupt, there is so much more to explore, but after a year of obsession we need a break!
+\end{tcolorbox}
+
+\begin{abstract}
+Einstein's special and general relativity eliminated preferred frames and
+background coordinates while keeping an invariant proper-time
+interval on a four-dimensional manifold. \emph{Universal Relativity}
+carries the equivariance principle to its logical limit, asking what
+a singular one-dimensional continuum can distinguish about itself
+without assuming spacetime, a metric, a Lagrangian, or any external
+reference.
+
+Three key principles lead us to a single projective object $\PP(\fraksl_2(\RR))$ and its
+non-invertible finite covers. Passing through the solenoid of covers, divisor complexes,
+and the unique degree-$30$ first-return $E_8$ lattice, a rigid web of
+algebraic structure is generated, including the Standard Model gauge algebra, fractional quark charges,
+the $E_6$ centraliser and anomaly-free $\mathrm{Spin}(10)$ multiplets, two-loop
+intermediate-scale running windows, the unique chiral order-$3$ three-generation grading,
+and modular Yukawa obstructions; on the hyperbolic base and across all archimedean and
+finite places we obtain relativistic Blaschke clock laws solving the exact static isotropic
+$4\mathrm{D}$ vacuum Einstein equations, $N$-body Brill--Lindquist binding energy and
+$D_4$/$F_4$ root-Laplacian isotropy, post-Newtonian (2PN/4PN) curvature separations,
+non-abelian $n$-observer Bianchi closure, $\mathrm{Mp}_2(\ZZ)$ spin structures, thermal
+time, and denominator-bounded adelic anti-collapse. For a fixed sign connection on the
+infinite honeycomb we characterise the spectral gap by the spacing of charged faces.
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{sections/00-introduction}
+\clearpage
+\input{sections/01-founding-principles}
+\clearpage
+\input{sections/02-singular-founder-and-julia}
+\clearpage
+\input{sections/03-covers-solenoid-and-divisors}
+\clearpage
+\input{sections/04-modular-octonions-rank24-typeiv}
+\clearpage
+\input{sections/05-arithmetic-spectral-and-modular-time}
+\clearpage
+\input{sections/06-frobenius-and-return-knots}
+\clearpage
+\input{sections/07-e8-gauge-charge-and-lifts}
+\clearpage
+\input{sections/08-lorentz-so10-and-chirality}
+\clearpage
+\input{sections/09-hyperbolic-gauge-and-2pn}
+\clearpage
+\input{sections/10-wigner-curvature-and-nobservers}
+\clearpage
+\input{sections/11-all-places-resonance-chamber}
+\clearpage
+\section*{Acknowledgements}
+\addcontentsline{toc}{section}{Acknowledgements}
+\markright{Acknowledgements}
+
+We are deeply grateful to David Jackson for the initial insight that led to this work and for the fruitful discussions we had during its development. We also thank Jerome Kelleher for his support, encouragement, and wise counsel. Without them both, this work would not exist. To our children, families, and friends, thank you for your patience, understanding, and love.
+
+\section*{Statement on the use of AI tools}
+\addcontentsline{toc}{section}{Statement on the use of AI tools}
+
+Large language models and their agentic harnesses played a substantial, iterative role throughout the development of this work. These included versions of OpenAI's GPT (5/6/Astra), Anthropic's Claude (Sonnet/Opus/Fable), and Google's Gemini (3.1 Pro/Neon/Carbon). Their use was distributed across many exploratory, computational, and expository sessions under our direction, totalling over 30,000 prompts and spanning more than a year.
+
+These systems contributed materially to locating and analysing primary literature; formulating and stress-testing ideas and conjectures; proposing and criticising proof strategies; writing and running verification code; and preparing the manuscript, diagrams, bibliography, and \LaTeX{} source. We take full responsibility for the final manuscript.
+
+\vfill
+\begin{center}
+  \includegraphics[width=0.86\textwidth]{figures/bankei-enso.jpg}
+  \captionof*{figure}{\emph{Ens\={o}}, Bankei Y\={o}taku (1622--1693), 17th century. Public domain.}
+\end{center}
+\clearpage
+\begingroup
+\small
+\raggedright
+\bibliographystyle{amsalpha}
+\bibliography{references}
+\endgroup
+
+\end{document}

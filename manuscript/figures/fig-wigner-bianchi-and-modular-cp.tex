@@ -1,0 +1,196 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, line cap=round, line join=round]
+
+  % ==========================================================================
+  % LEFT PANEL: Wigner-Gauss-Bonnet Triangle (top) & K4 Bianchi Tetrahedron (bottom)
+  % ==========================================================================
+  \begin{scope}[shift={(-3.75, 0)}]
+    \node[font=\footnotesize\bfseries, text=AccentNavy] at (0, 3.38)
+      {(a) Wigner holonomy \& $K_4$ Bianchi closure};
+
+    % --- Top vignette: Wigner triangle inside Poincare ball B^3 ---
+    \begin{scope}[shift={(0, 1.72)}]
+      \fill[TintTeal!65] (0,0) circle (1.28cm);
+      \draw[AccentTeal, line width=0.95pt] (0,0) circle (1.28cm);
+      \node[font=\scriptsize, text=AccentTeal, anchor=west] at (1.02, 1.14) {$B^3 \simeq \HH^3$};
+
+      % Vertices comfortably inside the disc so zero boundary collision
+      \coordinate (O)  at (-0.28, -0.22);
+      \coordinate (H1) at ( 0.72, -0.26);
+      \coordinate (H2) at ( 0.24,  0.72);
+
+      % Shaded hyperbolic triangle
+      \fill[AccentNavy!12] (O) -- (H1) to[bend left=24] (H2) -- cycle;
+
+      % Directed edges
+      \draw[AccentNavy, line width=0.95pt,
+            postaction={decorate, decoration={markings, mark=at position 0.58 with {\arrow{Stealth[length=4pt]}}}}]
+        (O) -- (H1);
+      \draw[AccentBurgundy, line width=0.95pt,
+            postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=4pt]}}}}]
+        (H1) to[bend left=24] (H2);
+      \draw[AccentNavy, line width=0.95pt,
+            postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=4pt]}}}}]
+        (H2) -- (O);
+
+      % Enclosed angle alpha arc at O
+      \draw[AccentOchre, line width=0.8pt] ($(O)+(0.30,-0.01)$) arc (-2:60:0.30);
+      \node[font=\scriptsize, text=AccentOchre] at ($(O)+(0.40,0.20)$) {$\alpha$};
+
+      % Wigner rotation curved arrow around origin (cleanly left of O)
+      \draw[-{Stealth[length=3.8pt,width=2.6pt]}, AccentBurgundy, line width=0.75pt]
+        ($(O)+(-0.32,0.18)$) arc (152:248:0.34);
+      \node[font=\tiny\bfseries, text=AccentBurgundy, anchor=east, fill=white, inner sep=1pt]
+        at (-1.34, -0.14) {$U \in \SU(2)$};
+      \draw[AccentBurgundy!65, line width=0.45pt] (-1.32, -0.14) -- ($(O)+(-0.34, 0.04)$);
+
+      % Vertices & crisp labels
+      \fill[AccentNavy] (O) circle (2.0pt);
+      \node[font=\scriptsize, text=InkDark, anchor=north] at ($(O)+(0.02,-0.08)$) {$I$};
+      \fill[AccentNavy] (H1) circle (2.0pt);
+      \node[font=\scriptsize, text=InkDark, anchor=west] at ($(H1)+(0.05,-0.04)$) {$H_1$};
+      \fill[AccentNavy] (H2) circle (2.0pt);
+      \node[font=\scriptsize, text=InkDark, anchor=south] at ($(H2)+(0.00,0.04)$) {$H_2$};
+
+      \node[font=\scriptsize, text=InkMuted, align=center] at (0, -1.56)
+        {$\theta_{\mathrm{Wig}} \sim \tfrac{s}{2} u^2$ (2PN)\quad vs.\quad $\calW \sim \tfrac{s^2}{16} u^4$ (4PN)};
+    \end{scope}
+
+    % --- Bottom vignette: Shaded K4 tetrahedron with basepoint-transported opposite face ---
+    \begin{scope}[shift={(0, -1.55)}]
+      \coordinate (Vi) at (-1.55, -0.55);
+      \coordinate (Vj) at (-0.18,  0.88);
+      \coordinate (Vk) at ( 1.48, -0.44);
+      \coordinate (Vl) at ( 0.30, -1.08);
+
+      % Shaded faces
+      \fill[TintBurgundy!75] (Vj) -- (Vl) -- (Vk) -- cycle;
+      \fill[TintNavy!35] (Vi) -- (Vj) -- (Vl) -- cycle;
+
+      % Edges
+      \draw[InkMuted, dashed, line width=0.75pt] (Vi) -- (Vk);
+      \draw[AccentNavy, line width=0.95pt] (Vi) -- (Vj) -- (Vl) -- cycle;
+      \draw[AccentBurgundy, line width=0.95pt] (Vj) -- (Vk) -- (Vl);
+
+      % Highlighted basepoint transport arrow along B_{ij}
+      \draw[-{Stealth[length=4.5pt,width=3pt]}, AccentTeal, line width=1.15pt, bend left=22]
+        ($(Vj)+(-0.18,-0.08)$) to node[midway, above left, font=\scriptsize\bfseries, text=AccentTeal, inner sep=1.5pt] {$B_{ij}$} ($(Vi)+(0.08,0.16)$);
+
+      % Face loop arrow cleanly centred inside opposite face (j, l, k) with clear halo label
+      \draw[-{Stealth[length=3.5pt,width=2.5pt]}, AccentBurgundy, line width=0.7pt]
+        (0.76, -0.04) arc (100:-165:0.20);
+      \node[font=\tiny\bfseries, text=AccentBurgundy, fill=TintBurgundy!75, inner sep=0.8pt]
+        at (0.62, -0.44) {$\mathrm{Hol}_{jlk}$};
+
+      % Vertices
+      \foreach \pt/\lbl/\anc in {Vi/$i$/north east, Vj/$j$/south, Vk/$k$/west, Vl/$l$/north} {
+        \fill[AccentNavy] (\pt) circle (2.2pt);
+        \node[font=\scriptsize\bfseries, text=InkDark, anchor=\anc] at (\pt) {\lbl};
+      }
+
+      % Bottom Bianchi formula with generous vertical clearance under l
+      \node[font=\scriptsize, text=InkDark, align=center] at (0, -1.72)
+        {$\mathrm{Hol}_{ijk}\cdot\bigl({\color{AccentTeal}B_{ij}}\,{\color{AccentBurgundy}\mathrm{Hol}_{jlk}}\,{\color{AccentTeal}B_{ij}^{-1}}\bigr)\cdot\mathrm{Hol}_{ilj}\cdot\mathrm{Hol}_{ikl} = 1$};
+    \end{scope}
+  \end{scope}
+
+  % ==========================================================================
+  % RIGHT PANEL: Modular Upper Half-Plane H^+, Re(tau) = -1/2 & Gamma_0(2) Orbits
+  % ==========================================================================
+  \begin{scope}[shift={(3.30, 0)}]
+    \node[font=\footnotesize\bfseries, text=AccentNavy] at (0.20, 3.38)
+      {(b) $\HH^+$, $\Gamma_0(2)$ domain, \& strong-CP line $\RePart\tau = -\tfrac{1}{2}$};
+
+    % Exact coordinate map: X(u) = 0.65 + 2.55*u,  Y(v) = -2.15 + 2.55*v
+    %   Re=-1   -> X = -1.90;  Re=-1/2 -> X = -0.625;  Re=0 -> X = 0.65;  Re=+1/2 -> X = 1.925
+    %   tau = i = (0, 1)              -> (0.65, 0.40)
+    %   tau = omega = (-1/2, sqrt3/2) -> (-0.625, 0.0583)
+    %   tau = -1/2 + i/2              -> (-0.625, -0.875)
+    \begin{scope}
+      \clip (-2.25, -2.15) rectangle (2.65, 2.95);
+
+      % Shaded SL_2(Z) standard fundamental domain
+      \fill[TintNavy!65]
+        (-0.625, 2.95) -- (-0.625, 0.0583)
+        arc[start angle=120, end angle=60, radius=2.55]
+        -- (1.925, 2.95) -- cycle;
+
+      % Shaded Gamma_0(2) cusp-0 coset extensions (|Re| <= 1/2, |tau +- 1/2| >= 1/2, |tau| <= 1)
+      \fill[TintTeal!70]
+        (-0.625, 0.0583)
+        arc[start angle=120, end angle=60, radius=2.55]
+        -- (1.925, -0.875)
+        arc[start angle=90, end angle=180, radius=1.275]
+        arc[start angle=0, end angle=90, radius=1.275]
+        -- cycle;
+
+      % Faint SL_2(Z) tiling arcs
+      \draw[RuleGray, line width=0.5pt] (-1.90, -2.15) -- (-1.90, 2.95);
+      \draw[RuleGray, line width=0.5pt] ( 1.925, -2.15) -- ( 1.925, 2.95);
+      \draw[RuleGray, line width=0.5pt] ( 0.65, -2.15) -- ( 0.65, 2.95);
+      \draw[RuleGray, line width=0.5pt] (-1.90, -2.15) circle (2.55);
+      \draw[RuleGray, line width=0.5pt] ( 3.20, -2.15) circle (2.55);
+
+      % Boundary arcs of SL_2(Z) and Gamma_0(2)
+      \draw[AccentNavy, line width=0.85pt] (0.65, -2.15) circle (2.55);
+      \draw[AccentTeal, line width=0.85pt] (-0.625, -2.15) circle (1.275);
+      \draw[AccentTeal, line width=0.85pt] ( 1.925, -2.15) circle (1.275);
+
+      % BOLD BURGUNDY strong-CP vertical line Re(tau) = -1/2
+      \draw[AccentBurgundy, line width=1.45pt] (-0.625, -2.15) -- (-0.625, 2.95);
+
+      % Crisp departure arrow omega -> omega + delta into upper-left interior (well clear of both Re=-1/2 and i)
+      \draw[-{Stealth[length=3.8pt,width=2.6pt]}, AccentTeal, line width=0.95pt]
+        (-0.625, 0.0583) -- (-0.12, 0.72);
+    \end{scope}
+
+    % Real axis & ticks
+    \draw[InkDark, line width=0.8pt] (-2.25, -2.15) -- (2.70, -2.15);
+    \foreach \x/\lbl in {-1.90/$-1$, -0.625/$-\tfrac{1}{2}$, 0.65/$0$, 1.925/$\tfrac{1}{2}$} {
+      \draw[InkDark, line width=0.5pt] (\x, -2.21) -- (\x, -2.09);
+      \node[below, font=\scriptsize, text=InkMuted] at (\x, -2.24) {\lbl};
+    }
+
+    % Special points & clean non-overlapping labels
+    % tau = omega
+    \fill[AccentTeal] (-0.625, 0.0583) circle (2.6pt);
+    \draw[white, line width=0.45pt] (-0.625, 0.0583) circle (2.6pt);
+    \node[font=\scriptsize\bfseries, text=AccentTeal, anchor=east, fill=white, inner sep=1pt]
+      at (-0.74, 0.12) {$\omega$};
+    \node[font=\tiny, text=AccentTeal, anchor=south west, fill=TintNavy!65, inner sep=1pt]
+      at (-0.28, 0.78) {$\omega{+}\delta$ ($J_{\mathrm{inv}}{\ne}0$)};
+
+    % tau = i (placed cleanly below-right of the arc intersection)
+    \fill[AccentNavy] (0.65, 0.40) circle (2.4pt);
+    \node[font=\scriptsize\bfseries, text=AccentNavy, anchor=north west, inner sep=1.8pt]
+      at (0.68, 0.40) {$\ii$};
+
+    % tau = -1/2 + i/2 = (ST).i
+    \fill[AccentBurgundy] (-0.625, -0.875) circle (2.6pt);
+    \draw[white, line width=0.45pt] (-0.625, -0.875) circle (2.6pt);
+    \node[font=\scriptsize, text=AccentBurgundy, anchor=east, fill=white, inner sep=1pt]
+      at (-0.74, -0.88) {$-\tfrac{1}{2}{+}\tfrac{\ii}{2}$};
+    \node[font=\tiny, text=InkMuted, anchor=east, fill=white, inner sep=0.8pt]
+      at (-0.74, -1.16) {$= (ST)\!\cdot\!\ii$};
+
+    % Region & strong-CP line callouts
+    \node[font=\scriptsize\bfseries, text=AccentNavy, align=center] at (0.65, 2.25)
+      {$\SL_2(\ZZ)$\\[-1pt]{\tiny $\calF$}};
+    \node[font=\tiny\bfseries, text=AccentTeal, align=center] at (0.65, -0.58)
+      {$\Gamma_0(2)$\\[-1pt](index $3$)};
+
+    \node[font=\scriptsize\bfseries, text=AccentBurgundy, anchor=east, align=right, fill=white, inner sep=1.2pt]
+      at (-0.74, 2.38) {Strong-CP line\\[-1pt]{\tiny $T^{-1}\!\cdot\!\mathrm{CP}_0$ fixed}\\[-1pt]{\tiny $\theta_2/\eta^3 > 0$, $J_{\mathrm{inv}} = 0$}};
+
+    % Compact S_3 = SL_2(F_2) even spin-structure orbit legend below axis
+    \node[cp-node, fill=white, draw=RuleGray, text width=5.45cm, inner sep=3.8pt, font=\scriptsize, align=center]
+      at (0.20, -3.14)
+      {$\SL_2(\FF_2) \cong S_3$ even spin orbits:\\[0.5pt]
+       $T$ fixes {\color{AccentTeal}\textbf{$q_{\mathrm{wrap}}$}} ($\Gamma_0(2)$), swaps $q_S \leftrightarrow q_{\mathrm{RS}}$};
+  \end{scope}
+
+\end{tikzpicture}
+\caption[Wigner--Gauss--Bonnet curvature, $K_4$ Bianchi closure, and modular $\HH^+$ strong-CP geometry]{Left: non-collinear Poincar\'e boosts $(I, H_1, H_2)$ in $B^3 \simeq \HH^3$ generate an $\SU(2)$ Wigner rotation ($\theta_{\mathrm{Wig}} \sim \frac{s}{2} u^2$ at 2PN vs.\ Wilson defect $\calW \sim \frac{s^2}{16} u^4$ at 4PN; Theorem~\ref{thm:wigner-holonomy-curvature} and Proposition~\ref{prop:2pn-4pn-separation}), while on any $K_4$ tetrahedron inside $K_n$, parallel-transporting the opposite face $\mathrm{Hol}_{jlk}$ back to vertex $i$ along $B_{ij}$ closes the all-$n$ non-abelian Bianchi cocycle identically (Theorem~\ref{thm:kn-bianchi-cocycle}). Right: on the modular upper half-plane $\HH^+$, the index-$3$ $\Gamma_0(2)$ fundamental domain (stabilising the unique even $T$-invariant spin structure $q_{\mathrm{wrap}}$) meets the vertical strong-CP line $\RePart\tau = -\tfrac{1}{2}$ fixed pointwise by $T^{-1}\cdot\mathrm{CP}_0$, along which $\theta_2/\eta^3 > 0$ strictly (Proposition~\ref{prop:mp2z-eta-joint-cp}) and $A_4$ Jarlskog CP vanishes identically ($J_{\mathrm{inv}} = 0$, Proposition~\ref{prop:a4-orbifold-obstructions}); departing from the orbifold corner $\tau = \omega$ by $\delta$ opens both Yukawa hierarchies and CP violation, while $(ST)\cdot\ii = -\tfrac{1}{2} + \tfrac{\ii}{2}$ sits directly on the lower cusp-circle boundary.}
+\label{fig:wigner-bianchi-and-modular-cp}
+\end{figure}

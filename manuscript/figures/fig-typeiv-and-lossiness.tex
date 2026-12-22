@@ -1,0 +1,53 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, scale=0.95]
+  % ---- Left panel: Exact Q_2 / s_{r_1} = P(sl_2(C)) vs D_IV(II_{2,26}) ----
+  \begin{scope}[shift={(-4.0,0)}]
+    \node[font=\small\bfseries, text=AccentNavy] at (0,2.85) {Type~IV bridge and exact differences};
+
+    \node[cp-node, minimum width=4.85cm, inner sep=4.5pt] (Q2) at (0,1.92)
+      {$\calQ_2 \subset \PP(\Mat_2(\CC))$\\[-1pt]
+       {\scriptsize $s_{r_1}\colon (\tau_1,\tau_2) \leftrightarrow (\tau_2,\tau_1)$}};
+
+    \node[cp-highlight, minimum width=4.85cm, inner sep=4.5pt] (Psl2C) at (0,0.18)
+      {$\calQ_2 / s_{r_1} \simeq \PP(\fraksl_2(\CC))$\\[-1pt]
+       {\scriptsize real orbits: $C_0$, $\calM^\circ$, and $D^2$ ($\tau_2=\bar\tau_1$)}};
+
+    \node[cp-obstruction, minimum width=4.85cm, inner sep=4.5pt] (DIV) at (0,-1.85)
+      {Open $\calD_{\mathrm{IV}}(\II_{2,26})$\\[-1pt]
+       {\scriptsize omits $\calM^\circ \sqcup C_0$, $(1,3)$ $B^3$, and covers}\\[-1pt]
+       {\scriptsize adds $24$ moduli, $\BB^{13} \subsetneq \calD_{\mathrm{IV}}^+$, mixed $T_v$}};
+
+    \draw[cp-arrow] (Q2) -- (Psl2C) node[midway, right=4pt, font=\scriptsize, text=InkMuted] {exact quotient};
+    \draw[cp-dashed] (Psl2C) -- (DIV) node[midway, right=4pt, font=\scriptsize, text=AccentBurgundy] {two-way gap};
+  \end{scope}
+
+  % ---- Right panel: Three strict lossy projections ----
+  \begin{scope}[shift={(3.75,0)}]
+    \node[font=\small\bfseries, text=AccentNavy] at (0,2.85) {Three strict lossiness obstructions};
+
+    % Row 1: M_{1,1} -> j
+    \node[cp-node, minimum width=3.05cm, inner sep=4.2pt] (M11) at (-1.95,1.82)
+      {$\calM_{1,1} = [\HH^+/\SL_2(\ZZ)]$\\[-1pt]{\scriptsize $\ZZ/2,\ \ZZ/4,\ \ZZ/6$}};
+    \node[cp-muted, minimum width=2.10cm, inner sep=4.2pt] (jinv) at (1.95,1.82)
+      {Coarse $j$\\[-1pt]{\scriptsize drops stab.}};
+    \draw[cp-arrow] (M11) -- (jinv) node[midway, above=2pt, font=\scriptsize, text=AccentBurgundy] {lossy};
+
+    % Row 2: Niemeier -> scalar Theta_N
+    \node[cp-node, minimum width=3.05cm, inner sep=4.2pt] (Niem) at (-1.95,0.12)
+      {$E_8^3$ vs.\ $D_{16}^+ \oplus E_8$\\[-1pt]{\scriptsize $3 \ne 2$ comps., $240 \ne 480$}};
+    \node[cp-muted, minimum width=2.10cm, inner sep=4.2pt] (Theta) at (1.95,0.12)
+      {Scalar $\Theta_N = E_4^3$\\[-1pt]{\scriptsize $h=30,\ 720$ roots}};
+    \draw[cp-arrow] (Niem) -- (Theta) node[midway, above=2pt, font=\scriptsize, text=AccentBurgundy] {lossy};
+
+    % Row 3: E_8^3 embeddings -> abstract lattice
+    \node[cp-node, minimum width=3.05cm, inner sep=4.2pt] (Turyn) at (-1.95,-1.62)
+      {$E_8^3 \supset \Lambda_{16}, \Lambda_{31}$\\[-1pt]{\scriptsize index $16 \ne 31$, $315$ flags}};
+    \node[cp-muted, minimum width=2.10cm, inner sep=4.2pt] (Griess) at (1.95,-1.62)
+      {Abstract $E_8^3$\\[-1pt]{\scriptsize lattice auto.}};
+    \draw[cp-arrow] (Turyn) -- (Griess) node[midway, above=2pt, font=\scriptsize, text=AccentBurgundy] {lossy};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the complexified founding space $\PP(\fraksl_2(\CC))$ is the exact compact-dual quotient $\calQ_2 / s_{r_1}$ of the $(2,2)$ base, separated by exact two-way differences from open $\calD_{\mathrm{IV}}(\II_{2,26})$. Right: the three strict lossiness obstructions of Obstruction~\ref{obs:coarse-lossiness}, showing the finite stabilisers, root-system decompositions, and sublattice embedding indices erased by coarse modular and Griess invariants.}
+\label{fig:typeiv-and-lossiness}
+\end{figure}

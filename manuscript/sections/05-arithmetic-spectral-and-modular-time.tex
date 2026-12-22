@@ -1,0 +1,347 @@
+\section[Arithmetic, spectral singularity, and modular time]{Connes--Consani arithmetic, spectral singularity, and the minimal hierarchy of modular and thermal time}
+\label{sec:arithmetic-modular}
+
+Sections~\ref{sec:singular-founder}--\ref{sec:modular-lattices} followed the recursive covering tower through projective geometry, the solenoid $\Sigma$, divisor spheres, and lattices. Here we turn to its arithmetic and thermodynamic side, asking what compatible addition laws, passive degree weights, and notions of internal time the same covering tower forces.
+
+Three exact phenomena emerge. First, imposing a compatible addition law on a bare finite cyclic monoid selects prime-power field orders (skipping size six) and unbounded Frobenius orders, whereas the real continuum caps automorphisms at order two (Section~\ref{sec:cc-monoids}). Second, cover composition and passivity lock multiplicative degree weights rigidly to $n^{-\beta}$, yet the solenoid representation $L^2(\Sigma)$ is strictly spectrally singular to the multiplicative dilation representation $L^2(\RR_+^\times)$ (Section~\ref{sec:passivity-spectral}). Third, a faithful matrix state already supplies a modular flow (Section~\ref{sec:modular-hierarchy}). We show how two recurrent switches with incommensurable logarithmic ratios give a Type~$\mathrm{III}_1$ factor when the sites are independent (Section~\ref{sec:roman-modular-time}).
+
+\subsection{Additive structures on cyclic monoids, Frobenius stabilisers, and the archimedean cap}
+\label{sec:cc-monoids}
+
+A bare finite covering action supplies multiplication on cyclic roots without any addition. Following Connes and Consani~\cite{09ConCharacWY5,10ConThehypQTW,ConnesConsani2010}, let $H$ be a commutative group and form the pointed multiplicative monoid $H_0 = H \cup \{0\}$ (writing $\mathbf{M}_n = \mu_n \cup \{0\}$ of cardinality $n + 1$ when $H = \mu_n$ is cyclic of order $n$). A \emph{Connes--Consani additive structure} on $H$ is a successor map $s : H_0 \to H_0$ (modelling $x \mapsto 1 + x$) satisfying $s(0) = 1$ and the commutation--conjugation law
+\begin{equation}
+  \label{eq:cc-comm-conj}
+  s\bigl(x\, s(y x^{-1})\bigr) = x\, s\bigl(s(y)\, x^{-1}\bigr)
+  \qquad (x \in H,\ y \in H_0).
+\end{equation}
+Setting $0 + y = y$ and $x + y = x\, s(y x^{-1})$ for $x \in H$ equips $H_0$ with a commutative, associative addition distributing over multiplication (so $H_0$ is a commutative semiring). We call $s$ a \emph{field additive structure} when $s$ is bijective; the unique element $-1 = s^{-1}(0)$ then supplies additive inverses and turns $H_0$ into a genuine field keeping its original $0, 1, \cdot, {}^{-1}$. An automorphism $\varphi \in \Aut(H)$ \emph{stabilises} $s$ when its zero-fixing lift $\tilde\varphi$ on $H_0$ commutes with $s$.
+
+\begin{theorem}[Connes--Consani additive monoids, Frobenius stabilisers, and the archimedean cap]
+\label{thm:cc-monoids-and-archimedean}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Prime-power criterion and $\mathbf{M}_1, \dots, \mathbf{M}_6$ census.} For every $n \ge 1$, the cyclic monoid $\mathbf{M}_n$ admits a field additive structure if and only if $n + 1$ is a prime power. On $\mathbf{M}_1$, exactly two additive structures coexist: the field $\FF_2$ and the idempotent, non-bijective Boolean semifield $\BB$ ($s(x) \equiv 1$, $1 + 1 = 1$). On $\mathbf{M}_2, \dots, \mathbf{M}_6$, the exact counts of field additive structures are $1, 1, 2, 0, 2$; in particular, $\mathbf{M}_5$ (of total size $6$) admits none.
+  \item \emph{Frobenius stabilisers and unbounded finite-place order.} An automorphism $\varphi \in \Aut(H)$ stabilises a field additive structure $F$ if and only if its lift $\tilde\varphi$ is a field automorphism of $(H_0, F)$; on any finite field (more generally, any perfect field) of characteristic $p$, the Frobenius map $a \mapsto a^p$ is bijective and therefore lies in the stabiliser. On $\mathbf{M}_3$ ($\FF_4$), squaring has exact order $2$. On $\mathbf{M}_7$, the explicit field $\FF_8 = \FF_2[\alpha]/(\alpha^3 + \alpha + 1)$ (with $\alpha$ of multiplicative order $7$) induces a field additive structure stabilised by the Frobenius automorphism $a \mapsto a^2$ of exact order $3$.
+  \item \emph{Archimedean order-$2$ cap and $\RR \not\simeq \QQ_p$.} In sharp contrast to the finite places, every ring automorphism of $\RR$ is the identity ($\Aut_{\mathrm{Ring}}(\RR) = \{\id\}$, order $1$), $\dim_\RR \CC = 2$ with complex conjugation of exact order $2$, and every $\RR$-algebra automorphism $\sigma \in \Aut_\RR(\CC)$ satisfies $\sigma^2 = \id$ (so no archimedean automorphism has order $3$). Moreover, for every prime $p$, no ring isomorphism $\RR \simeq \QQ_p$ exists.
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{stabilizes\_iff\_ringEquiv}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{frob\_stabilizes\_of\_charP}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{boolAdditive\_idempotent\_and\_nonbijective}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{card\_additive\_C1}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{nonempty\_fieldAdditiveStructure\_iff\_isPrimePow}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{card\_fieldAdditive\_C2}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{card\_fieldAdditive\_C3}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{card\_fieldAdditive\_C4}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{isEmpty\_fieldAdditive\_C5}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{card\_fieldAdditive\_C6}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{frobC3Aut\_stabilizes\_and\_order\_two}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{frob8\_exact\_order\_three}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{frobC7Aut\_stabilizes\_f8\_and\_order\_three}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{real\_ringEquiv\_eq\_refl}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{finrank\_real\_complex\_and\_conj\_order\_two}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{complex\_algEquiv\_order\_cap}, \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{no\_real\_ringEquiv\_padic}}
+\end{theorem}
+
+\begin{proof}
+For~(1), setting $y = 0$ in~\eqref{eq:cc-comm-conj} gives $s(x) = x\, s(x^{-1})$, which yields commutativity of $x + y = x\, s(y x^{-1})$, while~\eqref{eq:cc-comm-conj} directly encodes $(1 + y) + x = 1 + (y + x)$ and hence associativity. If $\mathbf{M}_n$ carries a field additive structure, its induced finite field has order $n + 1$, which must be a prime power $p^k$. Conversely, for any prime power $q = p^k = n + 1$, the multiplicative group $\FF_q^\times$ is cyclic of order $n$, so choosing a generator $\zeta$ gives a multiplicative isomorphism $\mathbf{M}_n \xrightarrow{\sim} \FF_q$ pulling back $z \mapsto z + 1$ to a field additive structure on $\mathbf{M}_n$. At $n = 1$, $s(0) = 1$ leaves only $s(1) = 0$ ($\FF_2$) or $s(1) = 1$ ($\BB$, idempotent and non-bijective). At $n = 5$, $n + 1 = 6$ is not a prime power, while the exact counts $1, 1, 2, 2$ for $n = 2, 3, 4, 6$ equal $\varphi(n)/|\Aut(\FF_{n+1})|$ (verified explicitly in \leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{card\_fieldAdditive\_C2}--\leanref{Arithmetic/AdditiveMonoidsAndFrobenius.lean}{card\_fieldAdditive\_C6}).
+
+For~(2), $\tilde\varphi$ already preserves multiplication and $0, 1$, so it is a ring automorphism of $(H_0, F)$ if and only if $\tilde\varphi(1 + x) = 1 + \tilde\varphi(x)$, i.e.\ $\tilde\varphi \circ s = s \circ \tilde\varphi$. In characteristic $p$, $(1 + x)^p = 1 + x^p$, and on a finite (or perfect) field $a \mapsto a^p$ is bijective, so Frobenius defines an element of $\Aut(H)$ stabilising $F$. On $\FF_8 = \FF_2[\alpha]/(\alpha^3 + \alpha + 1)$, $\alpha^3 = \alpha + 1$ gives $\alpha^7 = 1$ and $\operatorname{Frob}^3(\alpha) = \alpha^8 = \alpha$ while $\alpha^2, \alpha^4 \ne \alpha$, so squaring has exact order $3$.
+
+For~(3), any ring automorphism $e : \RR \xrightarrow{\sim} \RR$ maps squares to squares, hence preserves $\le$ and $<$, fixes $\QQ$ pointwise, and therefore equals $\id$ by density of $\QQ$ in $\RR$. Any $\sigma \in \Aut_\RR(\CC)$ satisfies $\sigma(\ii)^2 = \sigma(-1) = -1$, so $\sigma(\ii) = \pm\ii$, forcing $\sigma^2 = \id$ and excluding order $3$. Finally, if $e : \RR \xrightarrow{\sim} \QQ_p$ were a ring isomorphism, then $y = e(\sqrt{p}) \in \QQ_p$ would obey $y^2 = p$, giving $2 v_p(y) = v_p(p) = 1$, which is impossible in $\ZZ$.
+\end{proof}
+
+\subsection{Passivity weight rigidity and exact spectral singularity \texorpdfstring{$L^2(\Sigma) \perp L^2(\RR_+^\times)$}{L\^{}2(Sigma) perp L\^{}2(R+\^{}x)}}
+\label{sec:passivity-spectral}
+
+Return now to the covering tower $p_n(z) = z^n$ on $S^1$ and its solenoid $\Sigma = \varprojlim S^1$ from Section~\ref{sec:covers-solenoid}. Suppose each cover degree $n \in \NN_+$ is assigned a positive weight $w(n) > 0$. Because covers compose multiplicatively ($p_m \circ p_n = p_{mn}$), a weight compatible with cover composition must be completely multiplicative: $w(mn) = w(m) w(n)$. Requiring in addition that higher covers never outweigh lower ones---the discrete \emph{passivity} (antitonicity) condition $m \le n \implies w(n) \le w(m)$~\cite{PuszWoronowicz1978}---leaves no freedom beyond a single real inverse temperature $\beta \ge 0$, by Erd\H{o}s's classic characterisation of monotone additive functions~\cite{Erdos1946}.
+
+\begin{theorem}[Cover-composition and passivity rigidity]
+\label{thm:passivity-rigidity}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Unique power law $n^{-\beta}$.} Every strictly positive, completely multiplicative, antitone weight $w : \NN_+ \to \RR$ has the form
+  \[
+    w(n) = n^{-\beta} \qquad (n \in \NN_+)
+  \]
+  for a unique exponent $\beta \ge 0$, explicitly fixed by the prime-$2$ cover via $\beta = -\log w(2) / \log 2$. In particular, either $w \equiv 1$ ($\beta = 0$) or $w$ is strictly decreasing ($\beta > 0$).
+  \item \emph{Non-antitone negative control.} Passivity is essential: the weight $w(n) = 2^{-v_2(n)} 3^{-2 v_3(n)}$ is strictly positive and completely multiplicative on $\NN_+$, yet assigns different prime-dependent exponents to $2$ and $3$ and fails antitonicity since $w(3) = 1/9 < 1/4 = w(4)$.
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{multiplicative\_antitone\_eq\_rpow}, \leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{multiplicative\_antitone\_explicit\_beta}, \leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{cover\_weight\_rigidity\_dichotomy}, \leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{multiplicative\_non\_antitone\_negative\_control}}
+\end{theorem}
+
+\begin{proof}
+Set $f(n) = -\log w(n)$. Then $f$ is completely additive ($f(mn) = f(m) + f(n)$, forcing $f(1) = 0$) and monotone non-decreasing, so $f(2) \ge 0$. If $f(2) = 0$, then $1 \le n \le 2^n$ gives $0 = f(1) \le f(n) \le n f(2) = 0$, so $w \equiv 1$ ($\beta = 0$). If $f(2) > 0$, fix any $n \in \NN_+$ and $q \ge 1$, and let $p = \lfloor q \log n / \log 2 \rfloor$. Then $2^p \le n^q \le 2^{p+1}$; applying the monotone additive function $f$ yields $p f(2) \le q f(n) \le (p + 1) f(2)$, so
+\[
+  \left|\frac{f(n)}{f(2)} - \frac{\log n}{\log 2}\right| \le \frac{1}{q}
+\]
+for every $q \ge 1$. Letting $q \to \infty$ gives $f(n) = \beta \log n$ with $\beta = f(2)/\log 2 > 0$, hence $w(n) = n^{-\beta}$. Uniqueness of $\beta$ is immediate from $w(2) = 2^{-\beta}$. Part~(2) follows directly from $v_p(mn) = v_p(m) + v_p(n)$ and $w(3) = 3^{-2} = 1/9 < 2^{-2} = w(4)$.
+\end{proof}
+
+Since $\QQ_+^\times$ acts on both the solenoid Hilbert space $L^2(\Sigma)$ (via the upstairs cover automorphisms $\alpha_n, \beta_n$ of Theorem~\ref{thm:solenoid-real-leaf}) and the multiplicative continuum $L^2(\RR_+^\times, \dd^\times u)$ (via scaling $u \mapsto q u$), it is natural to ask whether one can map states of $L^2(\Sigma)$ equivariantly into $L^2(\RR_+^\times)$ by a bounded intertwining operator. The answer is a sharp no, and the geometric reason is worth holding in mind.
+
+At the solenoid level $\Sigma = (\RR \times \widehat{\ZZ})/\ZZ$, the archimedean place $\infty$ is not a point: it is the Pontryagin self-dual real leaf $\RR$, sitting on equal footing alongside the finite primes. To any given finite cover, its counterpart arc plays the role of infinity; yet once we flip which divisor we call the cover, that counterpart has a full existence as a finite cover in its own right (captured at squarefree level $N = d \cdot (N/d)$ by the complement involution $\iota(d) = N/d$ on $D^\circ(N)$). Because distinct primes can each be flipped independently between cover and counterpart, their dual phases span the full product torus $\prod_p S^1$, carrying full two-dimensional area on any two-prime torus $\TT^2 = S^1 \times S^1$. By contrast, $L^2(\RR_+^\times, \dd^\times u)$ locks every prime simultaneously onto a single external one-dimensional Mellin frequency line $t \mapsto (2^{\ii t}, 3^{\ii t}, \dots)$ of two-dimensional measure zero, forgetting the independent cover-versus-counterpart freedom between distinct primes. This forces every bounded $\QQ_+^\times$-intertwiner between $L^2(\Sigma)$ and $L^2(\RR_+^\times)$ to vanish identically.
+
+\begin{theorem}[Exact spectral singularity: $L^2(\Sigma) \perp L^2(\RR_+^\times)$]
+\label{thm:spectral-singularity}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Rational dual orbit partition.} Under multiplication by $\QQ_+^\times$, the additive Pontryagin dual $\widehat\Sigma \cong \QQ$ partitions into three disjoint invariant orbits $\QQ = \{0\} \sqcup \QQ_{>0} \sqcup \QQ_{<0}$, with $\QQ_+^\times$ fixing $0$ and acting freely and transitively on both $\QQ_{>0}$ and $\QQ_{<0}$.
+  \item \emph{Irrational Mellin slope and Haar-null orbit on $\TT^2$.} For $a, b \in \NN$, $2^a = 3^b \iff a = b = 0$, whence $\log 2 / \log 3 \notin \QQ$. Consequently, the Mellin character curve $t \mapsto (\ee^{\ii t \log 2}, \ee^{\ii t \log 3})$ hits $(1, 1) \in \TT^2$ if and only if $t = 0$. The $(2\pi\ZZ)^2$-periodised Mellin orbit
+  \[
+    \calO_{\mathrm{Mellin}} = \bigcup_{k \in \ZZ^2} \bigl(\RR\cdot(\log 2, \log 3) + 2\pi k\bigr) \subset \RR^2
+  \]
+  has zero two-dimensional Lebesgue measure ($\mathrm{vol}(\calO_{\mathrm{Mellin}}) = 0$), whereas the fundamental square $[0, 2\pi]^2$ has strictly positive area $(2\pi)^2 > 0$. Every measure $\mu_{\mathrm{Mellin}}$ supported on $\calO_{\mathrm{Mellin}}$ ($\mu_{\mathrm{Mellin}}(\calO_{\mathrm{Mellin}}^c) = 0$) is therefore mutually singular with two-dimensional Haar measure ($\mathrm{vol} \perp \mu_{\mathrm{Mellin}}$).
+  \item \emph{Zero-intertwiner obstruction.} If two measures $\mu, \nu$ are mutually singular and a measure $\sigma$ satisfies both $\sigma \ll \mu$ and $\sigma \ll \nu$, then $\sigma = 0$. Consequently, any operator $T : H_1 \to H_2$ whose spectral measures $\sigma_v$ on $\TT^2$ obey $\|T v\|^2 = \sigma_v(\TT^2)$ and are dominated simultaneously by two-dimensional Haar measure and by a Mellin-supported measure $\mu_{\mathrm{Mellin}}$ vanishes identically: $T = 0$. Combining this measure-singularity criterion with standard harmonic analysis on the subgroup $\langle 2, 3 \rangle \cong \ZZ^2 \subset \QQ_+^\times$ shows that every bounded $\QQ_+^\times$-intertwiner between $L^2(\Sigma)$ and $L^2(\RR_+^\times, \dd^\times u)$ is identically zero.
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{rat\_sign\_partition}, \leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{rat\_qpos\_orbit\_partition}, \leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{two\_pow\_eq\_three\_pow\_iff\_zero}, \leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{log\_two\_div\_log\_three\_irrational}, \leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{mellin\_hits\_trivial\_iff\_zero}, \leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{mellin\_char\_trivial\_iff\_zero}, \leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{mellinOrbit\_volume\_zero}, \leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{fundamental\_square\_volume\_pos}, \leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{mellinOrbit\_mutuallySingular\_volume}, \leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{zero\_measure\_of\_ac\_mutuallySingular}, \leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{intertwiner\_vanishes\_of\_spectral\_singularity}, \leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{intertwiner\_zero\_of\_haar\_vs\_mellin}}
+\end{theorem}
+
+\begin{proof}
+For~(1), trichotomy partitions $\QQ$ into $\{0\}$, $\QQ_{>0}$, and $\QQ_{<0}$, and on either nonzero ray the unique transition scalar from $x$ to $y$ is $q = y/x \in \QQ_+^\times$.
+
+For~(2), if $2^a = 3^b$ with $a \ge 1$ then $2 \mid 3^b$, contradicting parity; thus $a = 0$ and $3^b = 1$, forcing $b = 0$. Any rational identity $\log 2 / \log 3 = b/a$ ($a, b \in \NN_+$) would exponentiate to $2^a = 3^b$, impossible. Hence $t \log 2 = 2\pi m$ and $t \log 3 = 2\pi n$ with $t \ne 0$ would give $\log 2 / \log 3 = m/n \in \QQ$, contradiction. The line $\RR\cdot(\log 2, \log 3)$ is a proper linear subspace of $\RR^2$, hence has two-dimensional Lebesgue measure zero; by countable subadditivity and translation invariance, its $(2\pi\ZZ)^2$-periodisation $\calO_{\mathrm{Mellin}}$ also has measure zero, whereas $[0, 2\pi]^2$ has area $(2\pi)^2 > 0$. Thus $\calO_{\mathrm{Mellin}}$ witnesses $\mathrm{vol} \perp \mu_{\mathrm{Mellin}}$.
+
+For~(3), if $S$ is a measurable set with $\mu(S) = 0$ and $\nu(S^c) = 0$, then $\sigma \ll \mu$ and $\sigma \ll \nu$ force $\sigma(S) = 0$ and $\sigma(S^c) = 0$, so $\sigma(\text{univ}) = \sigma(S) + \sigma(S^c) = 0$. Applying this to $\sigma_v$ with $\|T v\|^2 = \sigma_v(\TT^2)$ yields $\|T v\|^2 = 0$, i.e.\ $T v = 0$ for every $v$ (this measure-singularity step is what \leanref{Arithmetic/PassivityAndSpectralSingularity.lean}{intertwiner\_zero\_of\_haar\_vs\_mellin} formalises directly). To deduce the Hilbert-space conclusion for a bounded $\QQ_+^\times$-intertwiner $T : L^2(\Sigma) \to L^2(\RR_+^\times, \dd^\times u)$ (and symmetrically in the reverse direction via $T^*$), restrict to the commuting unitary generators $U_2, U_3$ of $\langle 2, 3 \rangle \cong \ZZ^2$, with projection-valued spectral measures $E_1, E_2$ on $\TT^2$. Intertwining gives $T E_1(A) = E_2(A) T$ for every Borel $A \subset \TT^2$, so the positive Borel measure $\sigma_v(A) = \|E_2(A) T v\|^2 = \|T E_1(A) v\|^2 \le \|T\|^2 \|E_1(A) v\|^2$ satisfies both $\sigma_v \ll \|E_1(\cdot) v\|^2$ and $\sigma_v \ll \|E_2(\cdot) T v\|^2$ with $\sigma_v(\TT^2) = \|T v\|^2$. Under Pontryagin--Plancherel duality $L^2(\Sigma) \cong \ell^2(\QQ)$, each nonzero ray $\QQ_{>0}, \QQ_{<0}$ decomposes into free $\langle 2, 3 \rangle$-orbits (copies of the regular representation $\ell^2(\ZZ^2)$), so $\|E_1(\cdot) v\|^2 \ll \mathrm{vol}$ for all $v \perp \CC\delta_0$; meanwhile the Mellin transform pushes the spectral measure $\|E_2(\cdot) w\|^2$ of any $w \in L^2(\RR_+^\times, \dd^\times u)$ onto the line $\calO_{\mathrm{Mellin}}$ (absolutely continuous with respect to pushforward Lebesgue measure on $\RR$). Hence $T$ vanishes on $\ell^2(\QQ_{>0}) \oplus \ell^2(\QQ_{<0})$, and $T\delta_0$ must be a $\langle 2, 3 \rangle$-invariant vector in $L^2(\RR_+^\times, \dd^\times u)$, which forces $T\delta_0 = 0$ because $\int_0^\infty |f(2u)|^2 \dd^\times u = \int_0^\infty |f(u)|^2 \dd^\times u$ admits no nonzero invariant square-integrable function.
+\end{proof}
+
+\subsection{The four-layer minimal modular and thermal-time hierarchy}
+\label{sec:modular-hierarchy}
+
+Once multiplicative degree weights take the Gibbs form $n^{-\beta}$, a natural question is how much operator-algebraic machinery thermal time actually demands. It is easy to assume that thermal time and modular duality immediately force infinite-dimensional Type~$\mathrm{III}_1$ von Neumann factors. Sorting the constructions into four minimal layers shows the opposite: classical clock comparisons, quantum modular flow, Connes's relative-time cocycle, KMS variational derivatives, and the algebraic Tomita--Haag duality of standard subspaces all hold in finite dimensions (Layers~0--2). Layer~3 separates three questions. Can the clock implement a dilation? When do the Gibbs weights cease to be summable? Where does a trace survive? The type of the resulting algebra requires a separate argument.
+
+On a nonempty finite state space $\mathrm{Fin}\,m$ with energies $E : \mathrm{Fin}\,m \to \RR$, write
+\[
+  P_\beta(i) = \frac{\ee^{-\beta E_i}}{\sum_{j} \ee^{-\beta E_j}}, \qquad
+  D_{\mathrm{KL}}(Q \| P) = \sum_{i} Q_i \log\!\left(\frac{Q_i}{P_i}\right), \qquad
+  F_\beta(H) = -\log \sum_{i} \ee^{-\beta H_i}
+\]
+for the Gibbs distribution, Kullback--Leibler divergence~\cite{KullbackLeibler1951}, and free energy. On $\Mat_n(\CC)$ equipped with a faithful diagonal state $\omega_p(A) = \sum_i p_i A_{ii}$ ($p_i > 0$, density matrix $\rho_p = \diag(p_1, \dots, p_n)$), define the analytic modular map $(F_z^p(A))_{ij} = \ee^{z(\log p_i - \log p_j)} A_{ij} = (\rho_p^z A \rho_p^{-z})_{ij}$ for $z \in \CC$, its real-time modular automorphism group $\sigma_t^p = F_{\ii t}^p$ (so that analytic continuation to $t = -\ii$ gives $\sigma_{-\ii}^p = F_1^p$), the Connes Radon--Nikodym unitaries $(D\omega_q : D\omega_p)_t = \diag\bigl(\ee^{\ii t(\log q_i - \log p_i)}\bigr)$, and the diagonal pinching map $\calE(A) = \diag(A_{11}, \dots, A_{nn})$.
+
+\begin{theorem}[Layers 0 and 1: classical thermal clocks and finite Type~$\mathrm{I}_n$ modular flow]
+\label{thm:layers-0-1}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Layer 0 (classical: zero von Neumann algebras).}
+  \begin{itemize}
+    \item \emph{Clock-ratio cocycle:} For passive weights $w_x(n) = n^{-\beta_x}$ and $w_y(n) = n^{-\beta_y}$ ($\beta_y, \beta_z \ne 0$), the logarithmic rate ratio $\log w_x(n) / \log w_y(n) = \beta_x / \beta_y$ is strictly independent of the degree channel $n \ge 2$ and obeys the cocycle law $(\beta_x/\beta_y)(\beta_y/\beta_z) = \beta_x/\beta_z$.
+    \item \emph{Pythagorean KL projection:} For every strictly positive probability law $Q$ matching the mean energy $\sum_i Q_i E_i = \sum_i P_{\beta_*}(i) E_i$ of $P_{\beta_*}$ and every $\beta \in \RR$, Csisz\'ar's Pythagorean identity holds~\cite{Csiszar1975}:
+    \[
+      D_{\mathrm{KL}}(Q \| P_\beta)
+        = D_{\mathrm{KL}}(Q \| P_{\beta_*}) + D_{\mathrm{KL}}(P_{\beta_*} \| P_\beta)
+        \ge D_{\mathrm{KL}}(Q \| P_{\beta_*}).
+    \]
+    \item \emph{Three-phase elementary bounds:} For every $k, N \in \NN$, $1 + k/2 \le \sum_{n=1}^{2^k} n^{-1}$ (forcing partition-function divergence at $\beta = 1$ and first-moment divergence at $\beta = 2$) while $\sum_{n=1}^N n^{-2} \le 2$.
+  \end{itemize}
+  \item \emph{Layer 1 (finite Type~$\mathrm{I}_n$ modular time on $\Mat_n(\CC)$).}
+  \begin{itemize}
+    \item \emph{Modular flow and KMS uniqueness:} $\sigma_t^p = F_{\ii t}^p$ is a one-parameter group of $\omega_p$-preserving $*$-automorphisms of $\Mat_n(\CC)$ satisfying the KMS identity $\omega_p(A\, F_1^p(B)) = \omega_p(A\,\sigma_{-\ii}^p(B)) = \omega_p(BA)$ for all $A, B \in \Mat_n(\CC)$, and $F_1^p(B)$ is uniquely determined by this identity~\cite{HaagHugenholtzWinnink1967,70TakTomitaD0F,94ConVonneuLXO,97BraOperatV8V}.
+    \item \emph{Connes Radon--Nikodym cocycle:} For faithful positive vectors $p, q, r$, $u_t = (D\omega_q : D\omega_p)_t$ is unitary, intertwines $\sigma_t^q(A) = u_t\,\sigma_t^p(A)\,u_t^\dagger$, and satisfies the $1$-cocycle identity $u_{s+t} = u_s\,\sigma_s^p(u_t)$ and $3$-observer chain rule $(D\omega_r : D\omega_p)_t = (D\omega_r : D\omega_q)_t\,(D\omega_q : D\omega_p)_t$~\cite{Connes1973}.
+    \item \emph{Variational KMS free-energy derivative:} For every $E, V : \mathrm{Fin}\,m \to \RR$,
+    \[
+      \left.\frac{\dd}{\dd\varepsilon}\right|_{\varepsilon = 0} F_\beta(E + \varepsilon V)
+        = \beta \sum_{i} P_\beta(i)\, V_i.
+    \]
+  \end{itemize}
+  \item \emph{Diagonal-pinching obstruction.} On $\Mat_n(\CC)$, pinching freezes modular flow ($\sigma_t^p(\calE(A)) = \calE(A)$) and forces $\omega_p(\calE(A)\calE(B)) = \omega_p(\calE(B)\calE(A))$. By contrast, on $\Mat_2(\CC)$ with $p = (1/3, 2/3)$, the off-diagonal units $E_{01}, E_{10}$ satisfy $\omega_p(E_{01} E_{10}) = 1/3 \ne 2/3 = \omega_p(E_{10} E_{01})$ and $\sigma_t^p(E_{01}) = \ee^{-\ii t \log 2} E_{01}$, whereas $\calE(E_{01}) = 0$.
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/FiniteModularThermalTime.lean}{clock\_ratio\_cocycle}, \leanref{Arithmetic/FiniteModularThermalTime.lean}{gibbs\_pos\_and\_sum\_one}, \leanref{Arithmetic/FiniteModularThermalTime.lean}{klDiv\_nonneg}, \leanref{Arithmetic/FiniteModularThermalTime.lean}{klDiv\_pythagorean}, \leanref{Arithmetic/FiniteModularThermalTime.lean}{three\_phase\_harmonic\_and\_square\_bounds}, \leanref{Arithmetic/FiniteModularThermalTime.lean}{modFlow\_group\_aut\_and\_invariance}, \leanref{Arithmetic/FiniteModularThermalTime.lean}{modFlow\_kms\_and\_unique}, \leanref{Arithmetic/FiniteModularThermalTime.lean}{connesCocycle\_laws}, \leanref{Arithmetic/FiniteModularThermalTime.lean}{diagPinch\_freezes\_time\_and\_kills\_kms\_ratio}, \leanref{Arithmetic/FiniteModularThermalTime.lean}{kmsFreeEnergy\_hasDerivAt}}
+\end{theorem}
+
+\begin{proof}
+For~(1), $\log(n^{-\beta_x})/\log(n^{-\beta_y}) = (-\beta_x \log n)/(-\beta_y \log n) = \beta_x/\beta_y$ for $n \ge 2$. Gibbs's inequality $D_{\mathrm{KL}}(Q \| P) \ge 0$ follows from $\log(P_i/Q_i) \le P_i/Q_i - 1$ summed against $Q_i$. Because $\log(P_{\beta_*}(i)/P_\beta(i)) = (\beta - \beta_*) E_i + \log(Z_\beta/Z_{\beta_*})$ is affine in $E_i$, summing against $Q_i$ and using $\sum_i Q_i E_i = \sum_i P_{\beta_*}(i) E_i$ and $\sum_i Q_i = 1$ yields $\sum_i Q_i \log(P_{\beta_*}(i)/P_\beta(i)) = D_{\mathrm{KL}}(P_{\beta_*} \| P_\beta)$, giving the exact Pythagorean splitting. Grouping $\sum_{n=1}^{2^k} n^{-1}$ into dyadic blocks $(2^{j-1}, 2^j]$ (each of sum $\ge 1/2$) gives $1 + k/2$. For the square sum, $N = 0$ is immediate ($0 \le 2$), and for $N \ge 1$ pulling out the $n = 1$ term and applying $n^{-2} \le (n-1)^{-1} - n^{-1}$ for $2 \le n \le N$ telescopes to $\sum_{n=1}^N n^{-2} \le 1 + (1 - 1/N) = 2 - 1/N \le 2$.
+
+For~(2), entrywise exponential arithmetic proves the group, $*$-automorphism, $\omega_p$-invariance, and cocycle laws immediately (on diagonal entries, $\log p_i - \log p_i = 0$). For KMS,
+\[
+  \omega_p(A\, F_1^p(B))
+    = \sum_{i, j} p_i A_{ij}\,\frac{p_j}{p_i} B_{ji}
+    = \sum_{i, j} p_j B_{ji} A_{ij}
+    = \omega_p(BA),
+\]
+and testing $A = E_{ji}$ with $p_j > 0$ isolates the $(i, j)$-entry of $X$, proving uniqueness. Differentiating $-\log\sum_i \ee^{-\beta(E_i + \varepsilon V_i)}$ at $\varepsilon = 0$ gives $\beta \sum_i P_\beta(i) V_i$. Part~(3) follows because $\calE(A)$ is supported on the diagonal $i = j$, while for $p = (1/3, 2/3)$ we have $\log(1/3) - \log(2/3) = -\log 2$ and $\omega_p(E_{01} E_{10}) = p_0 = 1/3 \ne 2/3 = p_1 = \omega_p(E_{10} E_{01})$.
+\end{proof}
+
+We now cross into Layers~2 and~3. The algebraic Tomita--Haag duality mechanism of standard subspaces---where a modular pair $(\Delta^{\ii t}, J)$ constructs a separating, cyclic real subspace $K_W$ with symplectic complement $K_W' = J K_W$---already works inside $\CC^2$, without interacting field algebras or infinite factors (in full relativistic quantum field theory, Brunetti--Guido--Longo~\cite{02BruModulaLM6} apply the same standard-subspace mechanism to infinite-dimensional positive-energy representations of the Poincar\'e group to construct causal wedge localisation). The trace obstruction below concerns the dilation law, whereas the partition sum concerns the chosen statistical system.
+
+\begin{theorem}[Layer 2 ($\CC^2$ standard-subspace model) and Layer 3 (dilations, Gibbs weights and traces)]
+\label{thm:layers-2-3}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Layer 2 --- Finite-dimensional $\CC^2$ standard-subspace (toy BGL) model.} On $\CC^2$ with standard Hermitian inner product $\langle \psi, \phi \rangle = \bar\psi_0 \phi_0 + \bar\psi_1 \phi_1$ and $\lambda > 0$, define the boost unitary $\Delta^{\ii t}(\psi_0, \psi_1) = (\lambda^{\ii t}\psi_0, \lambda^{-\ii t}\psi_1)$, antiunitary CPT reflection $J(\psi_0, \psi_1) = (\bar\psi_1, \bar\psi_0)$, and Tomita operator $S = J\Delta^{1/2}$, i.e.\ $S(\psi_0, \psi_1) = (\lambda^{-1/2}\bar\psi_1, \lambda^{1/2}\bar\psi_0)$. Then $J$ is an antiunitary involution commuting with $\Delta^{\ii t}$, $S$ is an antilinear involution, and its fixed real subspace $K_W = \{\psi \in \CC^2 : S\psi = \psi\} = \{(\psi_0, \sqrt\lambda\,\bar\psi_0)\}$ is separating ($K_W \cap \ii K_W = \{0\}$), cyclic ($K_W + \ii K_W = \CC^2$), boost-invariant ($\Delta^{\ii t} K_W = K_W$), and satisfies exact standard-subspace Haag duality~\cite{76WicOnthed7AL,02BruModulaLM6}
+  \[
+    K_W' = \{\phi \in \CC^2 : \ImPart\langle \phi, \psi \rangle = 0\ \forall \psi \in K_W\} = J K_W.
+  \]
+  \item \emph{Layer 3(a) --- Quantitative HSMI affine-scaling obstruction in Types~$\mathrm{I}_n$ and~$\mathrm{II}_1$.} Neither any finite matrix algebra $\Mat_n(\CC)$ (for Hermitian $P = P^\dagger$) nor any complex algebra $\calA$ carrying a tracial linear functional $\tau$ ($\tau(xy) = \tau(yx)$) that is faithful on $P^2$ ($\tau(P^2) = 0 \implies P = 0$, automatic for every self-adjoint element of a faithful tracial von Neumann algebra such as a Type~$\mathrm{II}_1$ factor) admits a nonzero element $P$ satisfying either the infinitesimal half-sided modular bracket $[K, P] = c P$ ($c \ne 0$) or the finite boost-scaling law $V P V^{-1} = r P$ ($r \in \RR$, $r^2 \ne 1$). Quantitatively, for any Hermitian $K, P \in \Mat_n(\CC)$ and $c \in \CC$, trace cyclicity forces $\langle P, \ii[K, P]\rangle_F = 0$ (with $\ii[K, P]$ Hermitian) and the exact Pythagorean floor
+  \[
+    \bigl\|\ii[K, P] - c P\bigr\|_F^2
+      = \bigl\|\ii[K, P]\bigr\|_F^2 + |c|^2 \|P\|_F^2
+      \ge |c|^2 \|P\|_F^2.
+  \]
+  Two negative controls show both hypotheses are sharp: a non-real shift $c = \ii$ on nonzero Hermitian $P$ breaks residual Hermitianity with $\langle P, \ii[K, P] - \ii P\rangle_F = -\ii\|P\|_F^2$ and $|\ii|^2 - \RePart(\ii^2) = 2$, while dropping Hermitianity on $P$ via the nilpotent ladder $K = \diag(0, 1)$, $P = E_{01}$ ($P^2 = 0$, $[K, P] = -P$) achieves $\|\ii[K, P] - (-\ii)P\|_F^2 = 0 < |-\ii|^2 \|P\|_F^2 = 1$. By contrast, on functions $f : \RR \to \CC$ (a Type~$\mathrm{I}_\infty$ representation escaping finite-trace bounds), the unbounded multiplication and dilation operators $(P_\infty f)(x) = x f(x)$ and $(V_\infty(r) f)(x) = f(rx)$ ($r > 0$) satisfy $V_\infty(r)\, P_\infty\, V_\infty(r)^{-1} = r P_\infty$ with $P_\infty \ne 0$; in the operator-algebraic theory of half-sided modular inclusions, Wiesbrock and Borchers~\cite{Wiesbrock1993,Borchers2000} show that implementing such positive-energy translations inside a factor forces Type~$\mathrm{III}_1$.
+  \item \emph{Layer 3(b) --- Exact Bost--Connes critical threshold $\beta_c = 1$.} For every $\beta \le 1$, the Dirichlet partial sums $\sum_{n=1}^N n^{-\beta}$ are unbounded as $N \to \infty$ (ruling out any normalisable Type~$\mathrm{I}_\infty$ Gibbs state); for every $\beta > 1$, dyadic Cauchy condensation gives the uniform upper bound
+  \[
+    \sum_{n=1}^N n^{-\beta} \le \bigl(1 - 2^{1 - \beta}\bigr)^{-1} \qquad (N \in \NN).
+  \]
+  In the Bost--Connes quantum statistical system~\cite{95BosHeckea74F}, this threshold separates the unbroken high-temperature Type~$\mathrm{III}_1$ KMS regime ($0 < \beta \le 1$; $\beta = 0$ is tracial) from the low-temperature Type~$\mathrm{I}_\infty$ Gibbs phase ($\beta > 1$).
+  \item \emph{Layer 3(c) --- Takesaki / CLPW crossed-product trace restoration.} On $\Mat_n(\CC)$ with faithful positive vector $p$ coupled to an observer clock coordinate $q \in \RR$ via the exponential weight $\ee^{-q}$, define for test functions $f, g \in C_c(\RR)$ (more generally, any pair for which $q \mapsto \ee^{-q} f(q) g(q - \log p_i + \log p_j)$ is Lebesgue integrable; Lean's Bochner integral totalises non-integrable inputs to $0$)
+  \[
+    \tau_p(A \otimes f,\, B \otimes g)
+      = \sum_{i, j} p_i A_{ij} B_{ji} \int_\RR \ee^{-q} f(q)\, g\bigl(q - \log p_i + \log p_j\bigr)\,\dd q.
+  \]
+  Then the shift identity $p_i \ee^{-(q + \log p_i - \log p_j)} = p_j \ee^{-q}$ and translation invariance of Lebesgue measure yield exact tracial symmetry $\tau_p(A \otimes f, B \otimes g) = \tau_p(B \otimes g, A \otimes f)$, while $p = (1)$, $A = B = 1$, $f = g = \mathbf{1}_{[0, 1]}$ gives the exact nonzero witness $\tau_{(1)}(1 \otimes \mathbf{1}_{[0,1]},\, 1 \otimes \mathbf{1}_{[0,1]}) = 1 - \ee^{-1} \ne 0$. This algebraic shift cancellation is the finite-dimensional prototype of Takesaki's crossed-product theorem $\mathrm{III}_1 \rtimes_\sigma \RR \cong \mathrm{II}_\infty$~\cite{Takesaki1973,03TakTheoryUB4} and the observer-clock algebra of~\cite{CLPW2023}.
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/BGLAndTypeIIIBoundary.lean}{bgl\_tomita\_and\_standard\_subspace}, \leanref{Arithmetic/BGLAndTypeIIIBoundary.lean}{hsmi\_no\_go\_finite\_matrix}, \leanref{Arithmetic/BGLAndTypeIIIBoundary.lean}{hsmi\_no\_go\_tracial\_algebra}, \leanref{Arithmetic/BGLAndTypeIIIBoundary.lean}{hsmi\_exists\_in\_infinite\_dim}, \leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{hsmi\_comm\_orth}, \leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{hsmi\_pythagorean\_floor}, \leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{hsmi\_pythagorean\_floor\_real}, \leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{hsmi\_nonreal\_shift\_control}, \leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{hsmi\_nilpotent\_escape\_control}, \leanref{Arithmetic/BGLAndTypeIIIBoundary.lean}{bostConnes\_critical\_threshold}, \leanref{Arithmetic/BGLAndTypeIIIBoundary.lean}{crossedTrace\_tracial\_and\_nontrivial}}
+\end{theorem}
+
+\begin{proof}
+For~(1), $J^2 = \id$, $\langle J\psi, J\phi \rangle = \overline{\langle \psi, \phi \rangle}$, $J\Delta^{\ii t} = \Delta^{\ii t} J$, and $S^2 = \id$ follow directly in the two coordinates. Since $S\psi = \psi \iff \psi_1 = \sqrt\lambda\,\bar\psi_0$, any $\psi \in K_W \cap \ii K_W$ obeys $\ii\sqrt\lambda\,\bar\psi_0 = -\ii\sqrt\lambda\,\bar\psi_0$, forcing $\psi = 0$; any $\psi \in \CC^2$ splits as $\psi = \tfrac12(\psi + S\psi) + \ii\bigl(-\tfrac{\ii}{2}(\psi - S\psi)\bigr) \in K_W + \ii K_W$. For any $\phi \in \CC^2$ and $\psi = (\psi_0, \sqrt\lambda\,\bar\psi_0) \in K_W$,
+\[
+  \ImPart\langle \phi, \psi \rangle
+    = \ImPart\bigl((\bar\phi_0 - \sqrt\lambda\,\phi_1)\psi_0\bigr),
+\]
+which vanishes for all $\psi_0 \in \CC$ if and only if $\bar\phi_0 = \sqrt\lambda\,\phi_1$, i.e.\ $J\phi = (\bar\phi_1, \bar\phi_0) \in K_W$.
+
+For~(2), $[K, P] = c P$ implies $[K, P^2] = [K, P]P + P[K, P] = 2c P^2$; applying $\tau$ gives $0 = 2c\,\tau(P^2)$, hence $\tau(P^2) = 0$ and $P = 0$. Similarly, $V P V^{-1} = r P$ implies $V P^2 V^{-1} = r^2 P^2$, so $\tau(P^2) = \tau(V P^2 V^{-1}) = r^2 \tau(P^2)$, giving $(r^2 - 1)\tau(P^2) = 0$ and hence $P = 0$. On $\Mat_n(\CC)$, for Hermitian $K, P$, trace cyclicity gives $\tr(P K P) = \tr(P^2 K)$, so $\langle P, \ii[K, P]\rangle_F = \ii\,\tr(P(KP - PK)) = 0$; expanding $\|A - cB\|_F^2 = \|A\|_F^2 - 2\RePart(\bar c\langle B, A\rangle_F) + |c|^2\|B\|_F^2$ with $A = \ii[K, P]$, $B = P$ kills the cross term identically and leaves $\|\ii[K, P]\|_F^2 + |c|^2\|P\|_F^2 \ge |c|^2\|P\|_F^2$. Direct $2\times 2$ evaluation verifies both controls, while $(V_\infty(r) P_\infty V_\infty(r)^{-1} f)(x) = (rx)\, f(r^{-1} r x) = r x f(x) = r (P_\infty f)(x)$.
+
+For~(3), when $\beta \le 1$ we have $n^{-\beta} \ge n^{-1}$, so Theorem~\ref{thm:layers-0-1}(1) makes the partial sums diverge past every bound $M$. When $\beta > 1$, setting $q = 2^{1-\beta} \in (0, 1)$, each dyadic block $[2^j, 2^{j+1}-1]$ has $2^j$ terms bounded above by $(2^j)^{-\beta}$, summing to at most $q^j$, so $\sum_{n=1}^N n^{-\beta} \le \sum_{j=0}^N q^j \le (1 - q)^{-1}$.
+
+For~(4), substituting $q \mapsto q + (\log p_i - \log p_j)$ in the Lebesgue integral shifts $p_i \ee^{-q}$ to $p_j \ee^{-q}$ and swaps $f$ and $g$, while swapping the dummy summation indices $i \leftrightarrow j$ exchanges $A_{ij} B_{ji}$ with $B_{ij} A_{ji}$. At $p = (1)$, $A = B = 1$, and $f = g = \mathbf{1}_{[0, 1]}$, the integral evaluates to $\int_0^1 \ee^{-q}\,\dd q = 1 - \ee^{-1} \ne 0$.
+\end{proof}
+
+We next compare the ratios available from one and two primes, and the cost of a domain wall in one and two dimensions~\cite{Peierls1936}.
+
+\begin{proposition}[Two-prime ratio density and $2\mathrm{D}$ Peierls contour stabilisation]
+\label{prop:ratio-set-peierls}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Two-prime density and the single-prime gap.} For all $(a,b)\in\ZZ^2\setminus\{(0,0)\}$, $2^a3^b\ne1$. Both $\{2^a3^b:a,b\in\ZZ\}$ and $\{2^a5^b:a,b\in\ZZ\}$ are dense in $(0,\infty)$. The single-prime group $2^\ZZ=\{2^a4^b:a,b\in\ZZ\}$ satisfies $|3/2^k-1|\ge1/4$ and $|2^k-3|\ge1$ for every integer $k$, so $3\notin\overline{2^\ZZ}$.
+  \item \emph{$1\mathrm{D}$ Ising transfer decay vs.\ $2\mathrm{D}$ Peierls contour stabilisation.} The symmetric $1\mathrm{D}$ Ising transfer matrix $T_1(K) = \begin{psmallmatrix}\ee^K & \ee^{-K} \\ \ee^{-K} & \ee^K\end{psmallmatrix}$ has eigenvalues $\lambda_+ = 2\cosh K$, $\lambda_- = 2\sinh K$ with ratio $\lambda_-/\lambda_+ = \tanh K$, yielding exact periodic-boundary spin--spin correlation
+  \[
+    \mathrm{corr}_{1\mathrm{D}}(K, N, L)
+      = \frac{(\tanh K)^L + (\tanh K)^{N - L}}{1 + (\tanh K)^N}
+      \xrightarrow{\;N \to \infty\;} (\tanh K)^L
+      \xrightarrow{\;L \to \infty\;} 0
+  \]
+  for every $K > 0$ (since $0 < \tanh K < 1$). By contrast, in two dimensions the perimeter-weighted closed-contour Peierls series sums in closed form on $0 \le r < 1$ to
+  \[
+    S(r) = \sum_{m = 0}^\infty 2(m + 2)\,r^{m + 2} = \frac{2 r^2 (2 - r)}{(1 - r)^2},
+  \]
+  obeying $S(r) < 1/2 \iff 4r^3 - 7r^2 - 2r + 1 > 0$. The threshold cubic $f(r) = 4r^3 - 7r^2 - 2r + 1$ has $f'(r) = 12r^2 - 14r - 2 \le -2$ on $[0, 1]$ and a unique root $r_* \in [2757/10000,\, 2758/10000]$; hence for every interface cost $c > 0$ and inverse temperature $\beta > \frac{1}{2c}\log(9 / 0.2757)$ (in particular for all $\beta \ge 2/c$, since $9\ee^{-4} < 2757/10000$), the Peierls fugacity $r_P(\beta, c) = 9\ee^{-2\beta c}$ certifies a strictly positive spontaneous magnetisation lower bound $1 - 2 S(r_P(\beta, c)) > 0$~\cite{Peierls1936}.
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{two\_pow\_ne\_three\_pow}, \leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{log\_two\_div\_log\_three\_irrational}, \leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{ratio\_set\_2\_3\_dense\_in\_pos}, \leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{ratio\_set\_2\_5\_dense\_in\_pos}, \leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{two\_zpow\_gap\_from\_three}, \leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{ratio\_set\_2\_4\_eq\_two\_zpow}, \leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{ising\_1d\_transfer\_spectrum\_and\_decay}, \leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{peierls\_contour\_series\_closed\_form}, \leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{peierls\_cubic\_threshold\_and\_unique\_root}, \leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{peierls\_2d\_magnetization\_positive\_bound}, \leanref{Arithmetic/TypeIII1RatioSetHSMIFloorAnd2DPeierls.lean}{type\_iii1\_ratio\_set\_hsmi\_floor\_and\_2d\_peierls\_headline}}
+\end{proposition}
+
+\begin{proof}
+For~(1), let $q>1$ be odd. Taking the $2$-adic valuation of $2^a q^b=1$ gives $a=0$, whence $b=0$. Thus $\log 2/\log q\notin\QQ$. Therefore the additive subgroup $\ZZ\log 2 + \ZZ\log q \subset \RR$ is non-cyclic and hence dense in $\RR$. Exponentiating makes $\{2^a q^b\}$ dense in $(0, \infty)$. For $2^\ZZ$, checking $k \le 0$, $k = 1, 2$, and $k \ge 3$ ($2^k \ge 8$) directly yields $|2^k - 3| \ge 1$ and $|3/2^k - 1| \ge 1/4$, while $2^a 4^b = 2^{a+2b}$.
+
+For~(2), conjugating $T_1(K)$ by the Hadamard matrix $\begin{psmallmatrix}1 & 1 \\ 1 & -1\end{psmallmatrix}$ diagonalises $T_1(K)^n$ directly to $\diag(\lambda_+^n, \lambda_-^n)$, giving the exact PBC trace ratio; $K > 0$ implies $0 < \sinh K < \cosh K$, so $0 < \tanh K < 1$ and $(\tanh K)^L \to 0$. In 2D, combining $\sum_{m \ge 0} m r^m = r/(1-r)^2$ and $\sum_{m \ge 0} r^m = (1-r)^{-1}$ yields $S(r) = 2r^2(2-r)/(1-r)^2$; clearing $(1-r)^2 > 0$ turns $S(r) < 1/2$ into $f(r) = 4r^3 - 7r^2 - 2r + 1 > 0$. Since $f'(r) \le -2$ on $[0, 1]$, $f$ is strictly decreasing with $f(0.2757) > 0 > f(0.2758)$, pinning $r_* \in [0.2757, 0.2758]$ by the intermediate value theorem; for $\beta > \frac{1}{2c}\log(9/0.2757)$ (and at $\beta \ge 2/c$, using $\ee > 2.7 \implies \ee^4 > 50 \implies 9\ee^{-4} < 0.2757$), we obtain $r_P < 0.2757 < r_*$, hence $2 S(r_P) < 1$.
+\end{proof}
+
+\subsection{From Roman observer geometry to the hyperfinite Type~\texorpdfstring{$\mathrm{III}_1$}{III1} factor}
+\label{sec:roman-modular-time}
+
+We now focus on how much we can infer from the readings of a single clock. On the Type~$\mathrm{I}_\infty$ factor $\mathcal B(\ell^2(\NN^2))$ take the faithful normal state with diagonal weights
+\[
+ p_{mn}=\tfrac13\,2^{-m}3^{-n},\qquad m,n\ge0 .
+\]
+They sum to one. The matrix units in the Hilbert--Schmidt representation are modular eigenvectors with eigenvalues $p_{mn}/p_{jk}$. These already give \emph{every} $2^a3^b$ of Proposition~\ref{prop:ratio-set-peierls}. The spectrum of this modular operator is $[0,\infty)$. Yet the same algebra admits the usual semifinite trace, whose modular operator is the identity. Connes's invariant
+\[
+ S(M)=\bigcap_{\psi}\operatorname{Spec}(\Delta_\psi)
+\]
+takes the intersection over all faithful normal semifinite weights~\cite{Connes1973}. In our example $S(M)=\{1\}$. To obtain Type~$\mathrm{III}_1$ we shall arrange for the two readings to recur on independent sites arbitrarily far along the tensor product.
+
+\begin{proposition}[A switch from two observer axes]
+\label{prop:roman-switch}
+Retain the source $\RR\PP^2$ of the Roman surface in Theorem~\ref{thm:degree2-observer-roman}, so that different axes over the same image point remain distinct. Choose unit representatives $u,v$ and write $\sigma_u=u\cdot\boldsymbol{\sigma}$ for the Pauli reflection, $P_u=(I+\sigma_u)/2$. Distinct axes generate $\Mat_2(\CC)$ through their reflections. The smaller of the two transition probabilities divided by the larger is
+\[
+ \lambda(u,v)=\frac{1-|u\cdot v|}{1+|u\cdot v|}.
+\]
+This ratio is independent of both choices of pole.
+\leanrefs{\leanref{Frontiers/RomanSurfaceToNonCommutingSwitchesAndTypeIII1.lean}{oblique\_rp2\_pair\_generates\_m2c}, \leanref{Frontiers/RomanSurfaceToNonCommutingSwitchesAndTypeIII1.lean}{rp2\_boltzmann\_ratio\_trichotomy}, \leanref{Frontiers/RomanSurfaceToNonCommutingSwitchesAndTypeIII1.lean}{roman\_surface\_angles\_feed\_type\_iii1\_factor}}
+\end{proposition}
+
+\begin{proof}
+The Pauli product $\sigma_u\sigma_v=(u\cdot v)I+\ii\sigma_{u\times v}$ supplies a third direction whenever $u\times v\ne0$. The three directions span the traceless matrices over $\CC$. Taking traces gives
+\[
+ \operatorname{tr}(P_{\pm u}P_v)=\tfrac12(1\pm u\cdot v).
+\]
+Changing either representative interchanges the two probabilities.
+\end{proof}
+
+Choose the state $P_v$ and measure along $u$, retaining both outcomes. The resulting density matrix $P_uP_vP_u+P_{-u}P_vP_{-u}$ has the two probabilities above as eigenvalues. In decreasing eigenvalue order it becomes
+\[
+ \rho_\lambda=\frac1{1+\lambda}
+ \begin{pmatrix}1&0\\0&\lambda\end{pmatrix}.
+\]
+The axes determine the unordered spectrum. Reversing $v$ interchanges the weights on the two lines. A change of eigenframe conjugates the state and the observables together. Coincident axes give a rank-one state and orthogonal axes give the trace. For instance the three coordinate axes over the Roman triple point give only tracial comparisons. Rotate the tetrahedral and hexagonal pairs separately to put the first pole at $u=(0,0,1)$. Their second poles may then be taken to be
+\[
+ v_2=\tfrac13(2\sqrt2,0,1),\qquad v_3=\tfrac12(\sqrt3,0,1).
+\]
+These give $\lambda=1/2,1/3$ respectively. Choosing the pairs and using independent copies of their states are additional assumptions.
+
+\begin{proposition}[Completion and factoriality]
+\label{prop:roman-product}
+Let $0<\lambda_k\le1$ and write $\rho_k=\rho_{\lambda_k}$. Give $\Mat_2(\CC)$ the Hilbert--Schmidt inner product and form the restricted tensor product
+\[
+ \mathcal H=\bigotimes_{k\ge0}\bigl(\Mat_2(\CC),\Omega_k\bigr),
+ \qquad \Omega_k=\rho_k^{1/2},\qquad \Omega=\bigotimes_{k\ge0}\Omega_k .
+\]
+Let $L_k(A)$ and $R_k(A)$ act by left and right multiplication at site $k$. Then $M=\{L_k(A):k\ge0,\ A\in\Mat_2(\CC)\}''$ is a hyperfinite factor. The vector $\Omega$ is cyclic and separating. Its modular time acts by
+\[
+ \sigma_t^\Omega(L_k(A))=L_k(\rho_k^{\ii t}A\rho_k^{-\ii t}).
+\]
+\end{proposition}
+
+\begin{proof}
+Start with tensors equal to $\Omega_k$ off a finite set, multiply the local inner products and complete. Extending the set by a vacuum site changes no inner product. Completing each $\Omega_k$ to an orthonormal basis gives a basis of $\mathcal H$ indexed by finite changes of the vacuum. This is the space used in the certificates.
+Since $\Omega_k$ is invertible, either left or right multiplication takes it to any local vector. Both local algebras therefore have cyclic vector $\Omega$. They commute, so $\Omega$ separates $M$.
+
+A central operator in $M$ commutes with all left multiplications and, by membership in $M$, with all right multiplications. Together these generate every matrix on each four-dimensional site. In particular the operator preserves the simultaneous vacuum line, the intersection of the ranges of the individual vacuum projections. It acts there by a scalar and hence by the same scalar on the dense set $M\Omega$. The finite left matrix algebras on initial segments increase to a strongly dense union in $M$, proving hyperfiniteness.
+
+On one site the Tomita map $A\rho_k^{1/2}\mapsto A^\dagger\rho_k^{1/2}$ has polar decomposition $J_k\Delta_k^{1/2}$ with
+\[
+ J_k X=X^\dagger,\qquad \Delta_k X=\rho_k X\rho_k^{-1}.
+\]
+Both $J_k$ and $\Delta_k^{\ii t}$ fix $\Omega_k$. Their tensor products thus act on finite changes of the vacuum and extend by isometry. Strong continuity of the unitary group follows first on these tensors and then by density. To identify the polar decomposition on the completion, choose the local basis to diagonalise $\Delta_k$. Its finite tensor basis spans a core for the positive square root of the resulting diagonal operator. The same span is a core for the Tomita map, since bounded local approximants to $A\in M$ can be taken to converge strongly together with their adjoints by Kaplansky density. Thus the local polar decompositions give the asserted modular action.
+\end{proof}
+
+The certificates verify the tensor inner products, the unitary and conjugation identities, and the scalar joint commutant used in this proof. The operator closure argument above and the classification below use classical operator theory.
+\leanrefs{\leanref{Frontiers/ArakiWoodsTypeIII1TensorFactor.lean}{local\_gns\_switch\_orthonormal\_eigenbasis}, \leanref{Frontiers/ArakiWoodsTypeIII1TensorFactor.lean}{hinf\_orthonormal\_basis\_and\_infinite\_dim}, \leanref{Frontiers/ArakiWoodsTypeIII1TensorFactor.lean}{global\_modular\_group\_conjugation\_and\_commutant}, \leanref{Frontiers/ArakiWoodsFactorialityAndPenroseTypeIII1.lean}{hinf\_commutant\_is\_scalar\_on\_basis\_and\_continuous}}
+
+\begin{theorem}[Two recurrent switch values]
+\label{thm:roman-powers}
+Suppose the sequence in Proposition~\ref{prop:roman-product} takes two values $\lambda,\mu\in(0,1)$, each infinitely often. If $\log\lambda/\log\mu\notin\QQ$, then $M$ is the hyperfinite Type~$\mathrm{III}_1$ factor. In particular $S(M)=[0,\infty)$.
+\end{theorem}
+
+\begin{proof}
+Let $R_\lambda$ be the Powers factor of Type~$\mathrm{III}_\lambda$ obtained from the constant sequence. Write $I$ and $J$ for the infinite sets of sites carrying $\lambda$ and $\mu$, respectively. On finite changes of the vacuum the regrouping $\bigotimes_k X_k\mapsto(\bigotimes_{k\in I}X_k)\otimes(\bigotimes_{k\in J}X_k)$ preserves inner products and has dense range. The resulting unitary carries the two families of left multiplications to their separate tensor factors. Taking bicommutants gives
+\[
+ M\cong R_\lambda\,\bar\otimes\,R_\mu .
+\]
+The irrational logarithmic ratio is precisely the hypothesis of the classical Powers-factor product theorem~\cite[Example~2.10]{Kawahigashi2015}, giving the Type~$\mathrm{III}_1$ factor of Araki and Woods~\cite{ArakiWoods1968,Connes1973}.
+\end{proof}
+
+The two choices
+\[
+ (\lambda,\mu)=(1/2,1/3),\qquad
+ (\lambda,\mu)=(\varphi^{-1},1/2),\qquad
+ \varphi=\tfrac12(1+\sqrt5)
+\]
+give isomorphic factors. For the first pair apply Proposition~\ref{prop:ratio-set-peierls}. For the second, $\varphi^a2^b=1$ with $a,b\in\ZZ$ would give $(-1)^a4^b=1$ on taking the field norm, hence $b=a=0$. The product states still distinguish the two constructions. Each local modular operator has eigenvalues $1,\lambda_k,\lambda_k^{-1}$, so the finite tensor basis gives the exact point spectra
+\[
+ 2^\ZZ 3^\ZZ\qquad\text{and}\qquad \varphi^\ZZ 2^\ZZ .
+\]
+Only the second contains $\varphi$. A state-preserving isomorphism would intertwine the modular operators. The certificates realise the two dense groups for alternating sequences.
+\leanrefs{\leanref{Frontiers/ArakiWoodsTypeIII1TensorFactor.lean}{araki\_woods\_two\_prime\_type\_iii1\_vs\_single\_prime\_control}, \leanref{Frontiers/ArakiWoodsFactorialityAndPenroseTypeIII1.lean}{penrose\_prime2\_type\_iii1\_density}}
+
+\begin{corollary}[The golden walk]
+\label{cor:golden-powers}
+On a regular integral cut of Section~\ref{sec:golden-walk}, assign $\rho_{1/2}$ to even window classes and $\rho_{1/3}$ to odd classes at the nonnegative integer ticks. With one independent site per tick the resulting factor is hyperfinite of Type~$\mathrm{III}_1$.
+\end{corollary}
+
+\begin{proof}
+At integer ticks, equation~\eqref{eq:golden-slice} gives
+\[
+ j_h(i)=c-F_{c/5}(i/\varphi),\qquad
+ F_r(t)=\lfloor r-t\rfloor+\lfloor r+t\rfloor,\qquad c\in\{1,2,3,4\}.
+\]
+The floor sum is zero near an integer and $\pm1$ near a half-integer. Every tail of the irrational rotation $i/\varphi\bmod1$ meets both intervals, so both parities recur. Theorem~\ref{thm:roman-powers} applies.
+\end{proof}
+
+Both parities occur in every eight ticks by the spacing argument of Corollary~\ref{cor:golden-gap}.
+\leanrefs{\leanref{Frontiers/YangMills/GoldenWalk.lean}{eight}, \leanref{Frontiers/YangMills/GoldenWalk.lean}{changes}}
+
+The walk leaves the assignment of states open. The two Roman moves of Proposition~\ref{prop:roman-overlap} have conjugate overlaps of squared modulus $3/4$. Their phases distinguish the moves around a hexagon, yet both give the same probabilities $\{3/4,1/4\}$. Repeating this comparison independently gives $R_{1/3}$.
+
+\begin{remark}[Jackson's second question]
+\label{rem:jackson-second}
+With this we can finally answer Jackson's fundamental question on the origin of dynamics~\cite{20JacQuantuP8Z}. Cover composition and passivity give the weights $n^{-\beta}$ of Theorem~\ref{thm:passivity-rigidity}. Once a faithful state is specified, the local modular law of Theorem~\ref{thm:layers-0-1} extends to the entire product by Proposition~\ref{prop:roman-product}. Theorem~\ref{thm:roman-powers} identifies the algebra for the recurrent products. Deriving the state from the returns, or identifying its modular parameter with elapsed physical time, remains a further problem.
+\end{remark}
+
+\input{figures/fig-spectral-singularity-and-layers}
+
+The product construction uses recurrence where the Bost--Connes system in Figure~\ref{fig:spectral-singularity-and-layers} has a temperature threshold. Section~\ref{sec:frobenius-knots} returns to levels $30,210,2310$ and the passage from Frobenius to braids and Seifert pairings.

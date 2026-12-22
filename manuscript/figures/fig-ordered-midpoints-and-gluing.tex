@@ -1,0 +1,74 @@
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\footnotesize, line cap=round, line join=round]
+
+  % --- Panel (a): Ordered Frobenius intersection squares ---
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries, text=AccentNavy] (titleA) at (2.15, 4.35)
+      {(a) Ordered Frobenius midpoints};
+
+    % Top square: mod 5, (7, 19)
+    \node[font=\scriptsize\bfseries, text=InkMuted] at (2.15, 3.82)
+      {Modulus $\ZZ/5\ZZ$: $(p, q) = (7, 19)$};
+
+    \node[cp-node, inner sep=3pt, minimum width=0.58cm, font=\scriptsize] (pA) at (0.55, 2.95) {$1$};
+    \node[cp-highlight, inner sep=3pt, minimum width=0.58cm, font=\scriptsize] (pB) at (2.15, 3.40) {$2$};
+    \node[cp-obstruction, inner sep=3pt, minimum width=0.58cm, font=\scriptsize] (pC) at (2.15, 2.50) {$4$};
+    \node[cp-node, inner sep=3pt, minimum width=0.58cm, font=\scriptsize] (pD) at (3.75, 2.95) {$3$};
+
+    \draw[cp-arrow, AccentTeal] (pA) -- (pB) node[midway, above left, font=\scriptsize, inner sep=1pt] {$\times 7$};
+    \draw[cp-arrow, AccentTeal] (pB) -- (pD) node[midway, above right, font=\scriptsize, inner sep=1pt] {$\times 19$};
+    \draw[cp-arrow, AccentBurgundy] (pA) -- (pC) node[midway, below left, font=\scriptsize, inner sep=1pt] {$\times 19$};
+    \draw[cp-arrow, AccentBurgundy] (pC) -- (pD) node[midway, below right, font=\scriptsize, inner sep=1pt] {$\times 7$};
+    \node[font=\scriptsize, text=InkMuted] at (2.15, 2.95) {$2 \ne 4$};
+
+    % Bottom square: mod 90, (11, 41)
+    \node[font=\scriptsize\bfseries, text=InkMuted] at (2.15, 1.82)
+      {Modulus $\ZZ/90\ZZ$: $(p, q) = (11, 41)$};
+
+    \node[cp-node, inner sep=3pt, minimum width=0.64cm, font=\scriptsize] (eA) at (0.55, 0.95) {$1$};
+    \node[cp-highlight, inner sep=3pt, minimum width=0.64cm, font=\scriptsize] (eB) at (2.15, 1.40) {$11$};
+    \node[cp-obstruction, inner sep=3pt, minimum width=0.64cm, font=\scriptsize] (eC) at (2.15, 0.50) {$41$};
+    \node[cp-node, inner sep=3pt, minimum width=0.64cm, font=\scriptsize] (eD) at (3.75, 0.95) {$1$};
+
+    \draw[cp-arrow, AccentTeal] (eA) -- (eB) node[midway, above left, font=\scriptsize, inner sep=1pt] {$\times 11$};
+    \draw[cp-arrow, AccentTeal] (eB) -- (eD) node[midway, above right, font=\scriptsize, inner sep=1pt] {$\times 41$};
+    \draw[cp-arrow, AccentBurgundy] (eA) -- (eC) node[midway, below left, font=\scriptsize, inner sep=1pt] {$\times 41$};
+    \draw[cp-arrow, AccentBurgundy] (eC) -- (eD) node[midway, below right, font=\scriptsize, inner sep=1pt] {$\times 11$};
+    \node[font=\scriptsize, text=InkMuted] at (2.15, 0.95) {$11 \ne 41$};
+  \end{scope}
+
+  % --- Panel (b): T(2, 11) M/4M 264-state gluing structure ---
+  \begin{scope}[shift={(4.85,0)}]
+    \node[font=\footnotesize\bfseries, text=AccentNavy] (titleB) at (3.5, 4.35)
+      {(b) $T(2, 11)$ gluing ring $\calR_4 = (\ZZ/4\ZZ)[t]/(\Phi_{22}(t))$};
+
+    % Top box: Seifert module & quandle primes
+    \node[cp-node, text width=6.7cm, inner sep=4pt, font=\scriptsize, align=center,
+          below=0.20cm of titleB] (K1)
+      {\textbf{Integral Seifert module $M_{2,11}$:} $V{+}V^\top{=}A_{10}$, $VT{=}V^\top$, $T^{11}{=}-I$\\
+       quandle primes: $11$, $23\cdot 89 = 2047$, and $683$};
+
+    % Middle box: 264-state product
+    \node[cp-highlight, text width=6.7cm, inner sep=4pt, font=\scriptsize, align=center,
+          below=0.32cm of K1] (K2)
+      {\textbf{Mod-$4$ units:} $u^6 = v^2 = uvw = 1$, $uv = vu$\\[2pt]
+       $\underbrace{\{t^i : 0 \le i < 22\}}_{\text{phase orbit }(22)}
+        \times
+        \underbrace{\{u^j v^k : (j, k) \in C_6 \times C_2\}}_{\text{coset representatives }(12)}
+        \hookrightarrow \calR_4^\times$};
+
+    % Bottom box: exact separation
+    \node[cp-obstruction, text width=6.7cm, inner sep=4pt, font=\scriptsize, align=center,
+          below=0.32cm of K2] (K3)
+      {\textbf{264 pairwise distinct elements $t^i u^j v^k$ in $\calR_4^\times$:}\\
+       all $12$ classes $(j, k)$ stay inequivalent mod $\langle t \rangle$};
+
+    \draw[cp-arrow] (K1.south) -- (K2.north) node[midway, right, font=\scriptsize, text=InkMuted] {$\bmod\,4$};
+    \draw[cp-arrow] (K2.south) -- (K3.north) node[midway, right, font=\scriptsize, text=InkMuted] {exact separation};
+  \end{scope}
+
+\end{tikzpicture}
+\caption{Left: ordered two-step Frobenius paths $\gamma_N(p, q; a) = (a, pa, qpa)$ commute at their terminal endpoints ($qpa = pqa$) yet separate traversal order at their midpoints modulo~$5$ ($2 \ne 4$) and modulo~$90$ ($11 \ne 41$; Proposition~\ref{prop:ordered-midpoints}). Right: reducing the integral $T(2, 11)$ Alexander module modulo~$4$ produces $264 = 22 \times 12$ pairwise distinct units $t^i u^j v^k$ in $\calR_4^\times \subset (\ZZ/4\ZZ)[t]/(\Phi_{22}(t))$, separating all twelve $C_6 \times C_2$ classes independently of the $22$-element phase orbit $\langle t \rangle$ (Theorem~\ref{thm:torus211-gluing}).}
+\label{fig:ordered-midpoints-and-gluing}
+\end{figure}

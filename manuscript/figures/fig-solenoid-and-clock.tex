@@ -1,0 +1,84 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.98]
+  % ---- Left panel: Real leaf R meeting profinite fibre Z-hat at Z inside Sigma ----
+  \begin{scope}[shift={(-3.9,0)}]
+    \fill[TintNavy, rounded corners=6pt] (-2.85,-2.25) rectangle (2.85,2.35);
+    \draw[RuleGray, rounded corners=6pt, line width=0.5pt] (-2.85,-2.25) rectangle (2.85,2.35);
+    \node[font=\footnotesize\bfseries, text=AccentNavy, anchor=north west] at (-2.68,2.22)
+      {$\Sigma = (\RR \times \widehat{\ZZ})/\ZZ$};
+
+    % Profinite fibre Z-hat (vertical Cantor-like dotted vertical tracks at integer sites)
+    \foreach \x in {-1.8, 0.0, 1.8} {
+      \draw[RuleGray!90, line width=0.5pt, densely dotted] (\x,-1.55) -- (\x,1.55);
+      \foreach \y in {-1.22, -0.82, 0.82, 1.22} {
+        \fill[AccentNavy!55] (\x,\y) circle (1.3pt);
+      }
+    }
+    % Highlighted vertical fibre F_1 = Z-hat through 0
+    \draw[AccentNavy, line width=0.95pt, densely dashed] (0,-1.55) -- (0,1.58);
+    \node[font=\scriptsize, text=AccentNavy, anchor=south west] at (0.10,1.38) {$F_1 \cong \widehat{\ZZ}$};
+
+    % Real leaf R -> Sigma (continuous horizontal line)
+    \draw[AccentTeal, line width=1.35pt, <->] (-2.55,0) -- (2.55,0);
+    \node[font=\scriptsize\bfseries, text=AccentTeal, anchor=south west] at (-2.52,0.16)
+      {$\rho(\RR)$ ($\widehat{\RR} \cong \RR$)};
+
+    % Integer intersection points Z = R cap Z-hat
+    \fill[AccentNavy] (-1.8,0) circle (2.6pt);
+    \node[font=\scriptsize, text=InkDark, anchor=north] at (-1.8,-0.14) {$-1$};
+    \fill[AccentNavy] (0.0,0) circle (2.6pt);
+    \node[font=\scriptsize, text=InkDark, anchor=north east] at (-0.08,-0.12) {$0$};
+    \fill[AccentNavy] (1.8,0) circle (2.6pt);
+    \node[font=\scriptsize, text=InkDark, anchor=north] at (1.8,-0.14) {$1$};
+
+    % Half-turn tau = rho(1/2)
+    \fill[AccentBurgundy] (0.90,0) circle (2.6pt);
+    \node[font=\scriptsize, text=AccentBurgundy, anchor=south] at (0.92,0.16) {$\tau = \rho(\tfrac12)$};
+
+    % Bottom legend inside panel
+    \node[font=\scriptsize, text=InkMuted, fill=TintNavy, inner sep=1pt] at (0,-1.92)
+      {$\ZZ = \rho(\RR) \cap F_1$};
+
+    \node[font=\footnotesize, text=InkMuted] at (0,-2.60) {(a) Real leaf $\RR$ and profinite fibre $\widehat{\ZZ}$};
+  \end{scope}
+
+  % ---- Right panel: Compact suspension Sigma-tilde and 3-point clock {0, (0,1), inf} ----
+  \begin{scope}[shift={(3.85,0)}]
+    % Faint radial spindle outline
+    \draw[RuleGray, line width=0.6pt] (0,1.85) .. controls (1.95,0.95) and (1.95,-0.95) .. (0,-1.85);
+    \draw[RuleGray, line width=0.6pt] (0,1.85) .. controls (-1.95,0.95) and (-1.95,-0.95) .. (0,-1.85);
+
+    % Equatorial solenoid r = 0
+    \draw[AccentTeal, line width=1.15pt] (0,0) ellipse (1.46 and 0.34);
+    \node[font=\scriptsize, text=AccentTeal, anchor=west] at (1.56,0.0) {$r = 0$};
+
+    % Vertical axis between poles 0 and inf
+    \draw[AccentNavy!65, line width=0.75pt] (0,-1.85) -- (0,1.85);
+
+    % Radial dilation arrows A_p
+    \draw[-{Stealth[length=4pt,width=2.8pt]}, AccentNavy, line width=0.8pt] (0,0.52) -- (0,1.32);
+    \draw[-{Stealth[length=4pt,width=2.8pt]}, AccentNavy, line width=0.8pt] (0,-0.52) -- (0,-1.32);
+    \node[font=\scriptsize, text=AccentNavy, anchor=west] at (0.10,0.95) {$\widetilde A_p$};
+
+    % Linked p = 2 pole-swap arc J_r: r -> -r
+    \draw[{Stealth[length=4pt,width=2.8pt]}-{Stealth[length=4pt,width=2.8pt]}, AccentBurgundy, dashed, line width=0.85pt]
+      (-1.55,1.08) .. controls (-2.25,0.45) and (-2.25,-0.45) .. (-1.55,-1.08);
+    \node[font=\scriptsize, text=AccentBurgundy, align=center, anchor=east] at (-2.12,0.0)
+      {$J_r$\\[-1pt]($p=2$)};
+
+    % Three unmarked periodic points: poleZero, (0,1), poleInf
+    \fill[AccentBurgundy] (0,1.85) circle (2.7pt);
+    \fill[AccentBurgundy] (0,-1.85) circle (2.7pt);
+    \fill[AccentBurgundy] (0,-0.34) circle (2.7pt);
+
+    \node[font=\scriptsize\bfseries, text=InkDark, anchor=south] at (0,1.93) {$\infty$};
+    \node[font=\scriptsize\bfseries, text=InkDark, anchor=north] at (0,-1.93) {$0$};
+    \node[font=\scriptsize\bfseries, text=InkDark, anchor=north west] at (0.08,-0.35) {$(0,1)$};
+
+    \node[font=\footnotesize, text=InkMuted] at (0,-2.60) {(b) Compact suspension $\widetilde\Sigma$ and clock $\{0,(0,1),\infty\}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: inside the solenoid $\Sigma = (\RR \times \widehat{\ZZ})/\ZZ$, the Pontryagin self-dual real leaf $\rho(\RR)$ meets the profinite fibre $F_1 \cong \widehat{\ZZ}$ precisely at the integers $\ZZ$, with the canonical half-turn $\tau = \rho(1/2)$ midway between $0$ and $1$. Right: on the compact suspension $\widetilde\Sigma$, every prime power $\widetilde A_p^k$ ($p \ge 2$, $k \ge 1$) has the exact unmarked three-point periodic set $\{0, (0,1), \infty\}$, while $p = 2$ is uniquely obstructed off the equator by the linked radial pole-swap $J_r(r, x) = (-r, x)$.}
+\label{fig:solenoid-and-clock}
+\end{figure}

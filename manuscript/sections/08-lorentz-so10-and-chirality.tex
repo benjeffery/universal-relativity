@@ -1,0 +1,535 @@
+\section[Lorentz descent, \texorpdfstring{$\SO(10)$}{SO(10)} RG, three-generation chirality, and Yukawas]{Lorentz descent, base--fibre compactness, \texorpdfstring{$\SO(10)$}{SO(10)} RG, three-generation chirality, and \texorpdfstring{$E_6$}{E6} Yukawas}
+\label{sec:lorentz-so10-chirality}
+
+Section~\ref{sec:e8-gauge-charge} extracted the Standard Model root system $\fraksu(3)_c \oplus \fraksu(2)_L \oplus \fraku(1)_Y$, electric charge, and the $16$-cell decomposition $D_4^{\mathrm{inv}} \oplus D_4^{\mathrm{rel}}$ inside $E_8$. Five structural questions follow at once. First, where can a non-compact Lorentz algebra $\frakso(1,3)$ coexist alongside compact colour $\fraksu(3)_c$ inside the real forms of $E_8$, and what happens to that centraliser once $\fraku(1)_{B-L}$ is gauged? Second, does a single spinor $16$ of $\SO(10)$ inside $E_6' \times A_2(D) \subset E_8$ cancel every perturbative gauge, gravitational, and $B-L$ anomaly, and which intermediate scales or split multiplets inside $E_8$'s $248$ can bridge the minimal one-loop unification slope $115/218$ to the empirical target $B_{\mathrm{emp}} \approx 0.7172$? Third, why does every order-$2$ grading force a vector-like spectrum ($\chi = 0$), whereas an order-$3$ Kac grading carves out three chiral $27$s of $E_6'$ and pairs with baryon triality $B_3$ to force $3 \mid N_g$? Fourth, how does the surviving pointwise stabiliser $\Gamma_3^{\mathrm{pw}} = C_3^2 \rtimes Q_8$ act on the four-block multiplicity space $M_{16}$? Finally, what selection rules, mass hierarchies, and CP-violation obstructions follow from the $E_6$ cubic coupling $27^3$ and the level-$3$ modular flavour group $\Gamma(3) \cong A_4$?
+
+Each question receives a sharp algebraic answer. A four-step orthogonal torus ladder prunes the $240$ roots of $E_8$ cleanly down to the $24$-cell $D_4$ while leaving $\SU(3)_c$, $Q_{\mathrm{em}}$, and $B-L$ pointwise invariant; among the real forms of $E_8$, only $E_8(-24)_A = E_8(-24)_C$ at the base level $r = 0$ accommodates both compact $\fraksu(3)_c$ and non-compact Lorentz $\frakso(1,3)$ with balanced Killing inertia $(3, 3)$, while the four $\Omega$-negated torus directions generate the exact semidirect Galois phase ladder $\Gamma_r = (\ZZ/3\ZZ)^r \rtimes (Q_8 \times C_2)$ ($|\Gamma_r| = 16 \cdot 3^r$) stepping down split $\frakso(8 - r, 4)$ (Section~\ref{sec:torus-lorentz-ledger}). Adjoining $\fraku(1)_{B-L}$, however, drives the entire internal centraliser $Z(\GSM \oplus \fraku(1)_{B-L})$ strictly compact across every real-form and embedding pairing---confirming that spacetime Lorentz geometry must live on the hyperbolic base rather than inside the gauged internal fibre (Section~\ref{sec:base-fibre-compact}). Inside $E_6' \times A_2(D)$, one complete chiral spinor $16$ of $\mathrm{Spin}(10)$ cancels all eleven perturbative anomalies together with Witten's $\SU(2)$ anomaly and fixes the exact one-loop SM vs.\ MSSM slopes and two-loop $\SU(N)$ positive infrared-zero windows; testing intermediate scales, all $248$ SM weights of $E_8$, and the full two-loop Machacek--Vaughn engine proves that $D$-parity locks every Pati--Salam $G_{422}$ model to $-5/2$, complete GUT multiplets and colour octets $(8, 1, 0)$ can never lift $115/218$ toward $B_{\mathrm{emp}}$, a single weak Weyl triplet $(1, 3, 0)$ uniquely closes the one-loop gap, Killing reciprocity $\dim(G_i) B_{ij} = \dim(G_j) B_{ji}$ and Weinberg--Hall threshold telescoping govern all eight RG systems, the $\SU(4)_c$ leptoquark Casimir deficit equals $9$, and $B_{4C,4C} > 0$ reverses sign against $B_{3C,3C} = -26 < 0$ (Section~\ref{sec:so10-anomalies}). Turning to chirality, order~$3$ is the unique minimal cyclic order separating $R$ from $\bar R$: an exhaustive Kac order-$3$ classification of affine $\widetilde{E}_8$ shows that $K_1 = E_6' \times A_2(D)$ is the unique chiral $\SU(5)^3$-anomaly-free primitive grading among all four solutions (forcing $N_g = 3$, contrasted with $\SU(9)$, $E_7 \times \Ugrp(1)$, $D_7 \times \Ugrp(1)$, vector-like order-$2$ controls, and the elliptic-free positive return monoid $\{L, R\}^*$), Ib\'a\~nez--Ross baryon triality $B_3$ forbids $\Delta B = 1$ proton decay while forcing $3 \mid N_g$, and $\Gamma_3^{\mathrm{pw}} = C_3^2 \rtimes Q_8$ acts irreducibly on the four-dimensional multiplicity model $M_{16}$ (Section~\ref{sec:chiral-gamma-pw}). Finally, $27^3$ selects exactly $2/10$ $\SO(10)$ and $4/56$ $\SU(5)$ cubic couplings, purely antisymmetric $\varepsilon_{ijk}$ contractions are forced to degenerate singular values $(\sigma, \sigma, 0)$, the $\Gamma(3) \cong A_4$ $ST$-eigenbasis around $\tau = \omega + \delta$ yields a $1 : |\delta| : |\delta|^2$ hierarchy exceeding $10^5$ at $\delta = 3 \times 10^{-3}$ alongside full-rank doubly-degenerate $Y_S(\omega)$ and exact seesaw poles separating $g P_1$ from $T$-breaking $g I_3$, and the Jarlskog CP invariant carries the exact sign $+2$, vanishes identically for both right- and left-acting real shared spurions as well as on the strong-CP line $\RePart\tau = -1/2$, and turns nonzero on constrained complex $A_4$ triplets (Section~\ref{sec:e6-yukawas-cp}).
+
+\subsection{Nested torus descent to the \texorpdfstring{$24$}{24}-cell \texorpdfstring{$D_4$}{D4}, canonical \texorpdfstring{$\frakso(1,3)$}{so(1,3)}, and the real-form ledger}
+\label{sec:torus-lorentz-ledger}
+
+Work in the $2\times$-scaled integral model of $E_8$ inside $\ZZ^8$, with scaled dot product $\langle u, v \rangle_4 = \sum_{i=0}^7 u_i v_i = 4\langle u, v \rangle_{E_8}$. The $240$ roots split into $112$ integer $D_8$ roots (two entries equal to $\pm 2$ and six zeros) and $128$ half-integer spinor roots (all entries $\pm 1$ with an even number of minus signs), each satisfying $\langle \alpha, \alpha \rangle_4 = 8$ and $4 \mid \sum_{i=0}^7 \alpha_i$.
+
+Inside $\ZZ^8$ we introduce four mutually orthogonal torus vectors $(v_{\mathrm{diag}}, v_5, v_1, v_0)$ of scaled norm $\langle v_a, v_a \rangle_4 = 16$, together with the six colour roots of $\SU(3)_c$ and the $3\times$-scaled charge vectors
+\[
+  (B-L)_3 = 3(B-L) = \tfrac{6}{5}(Y_B - 3 Y_D), \qquad 2 Q_{\mathrm{em},3} = 3(r_A + r_C) + (B-L)_3.
+\]
+For $r \in \{0, 1, 2, 3, 4\}$, a root $\alpha \in E_8$ survives level $r$ if $\langle \alpha, v_a \rangle_4 = 0$ for all $a < r$ (or equivalently, as we prove next, if $\langle \alpha, v_a \rangle_4 \equiv 0 \pmod 3$ for all $a < r$).
+
+\begin{theorem}[Nested torus survival ladder to the $24$-cell $D_4$ and $\SU(3)_c$ neutrality]
+\label{thm:torus-descent-d4}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Explicit $240$-root census.} The $112$ $D_8$ roots and $128$ spinor roots form a duplicate-free, negation-closed set of $240$ roots in $\ZZ^8$, all satisfying $\langle \alpha, \alpha \rangle_4 = 8$ and $4 \mid \sum_i \alpha_i$.
+  \item \emph{Exact torus survival ladder.} The four vectors $(v_{\mathrm{diag}}, v_5, v_1, v_0)$ satisfy $\langle v_a, v_b \rangle_4 = 16\,\delta_{ab}$. On all $240$ roots, the mod-$3$ congruence $\langle \alpha, v_a \rangle_4 \equiv 0 \pmod 3$ agrees pointwise with exact orthogonality $\langle \alpha, v_a \rangle_4 = 0$, pruning the $240$ roots through the exact sequence
+  \[
+    240 \xrightarrow{\;v_{\mathrm{diag}}\;} 84 \xrightarrow{\;v_5\;} 60 \xrightarrow{\;v_1\;} 40 \xrightarrow{\;v_0\;} 24.
+  \]
+  \item \emph{$24$-cell $D_4$ profile.} The $24$ roots surviving at $r = 4$ form a negation-closed copy of the $D_4$ root system ($24$-cell): at every vertex $\alpha$, the scaled inner products $\langle \alpha, \beta \rangle_4$ take the exact histogram
+  \[
+    (+8 : 1,\quad -8 : 1,\quad +4 : 8,\quad -4 : 8,\quad 0 : 6).
+  \]
+  \item \emph{Invariance and neutrality of $\SU(3)_c$, $Q_{\mathrm{em}}$, and $B-L$.} All six $\SU(3)_c$ roots lie in $D_4$, are orthogonal to all four torus vectors, are fixed pointwise by the three colour-preserving reflections $W_0, W_1, W_2$, and are annihilated by both $Q_{\mathrm{em},3}$ and $(B-L)_3$. Moreover, $Q_{\mathrm{em},3}$ and $(B-L)_3$ are orthogonal to all four torus vectors, fixed pointwise by $W_0, W_1, W_2$, and satisfy $\langle Q_{\mathrm{em},3}, Q_{\mathrm{em},3} \rangle_4 = \langle (B-L)_3, (B-L)_3 \rangle_4 = 48$ (i.e.\ $\|Q_{\mathrm{em}}\|_{E_8}^2 = \|B-L\|_{E_8}^2 = 4/3$).
+\end{enumerate}
+\leanrefs{\leanref{Physics/E8LorentzAndSMCentralizerDescent.lean}{e8\_roots\_240\_valid}, \leanref{Physics/E8LorentzAndSMCentralizerDescent.lean}{e8\_nonroot\_negative\_controls}, \leanref{Physics/E8LorentzAndSMCentralizerDescent.lean}{e8\_root\_torus\_survival\_census}, \leanref{Physics/E8LorentzAndSMCentralizerDescent.lean}{d4\_24cell\_inner\_product\_profile}, \leanref{Physics/E8LorentzAndSMCentralizerDescent.lean}{su3c\_Qem\_BmL\_invariance\_and\_neutrality}}
+\end{theorem}
+
+\begin{proof}
+Each of the $240$ roots satisfies $|\langle \alpha, v_a \rangle_4| \le 8$ and $4 \mid \langle \alpha, v_a \rangle_4$ by integrality of the $E_8$ pairing, so the only possible values of $\langle \alpha, v_a \rangle_4 / 4$ lie in $\{-2, -1, 0, 1, 2\}$; among these five integers, $0$ is the unique multiple of $3$, which is why the mod-$3$ and exact-zero criteria coincide pointwise across the entire root system. The four survival counts, the uniform $(1, 1, 8, 8, 6)$ vertex profile of the surviving $24$-cell $D_4$, and the invariance and neutrality identities for the six colour roots, $Q_{\mathrm{em},3}$, and $(B-L)_3$ are checked exhaustively on the $240$-element list in the linked Lean certificate.
+\end{proof}
+
+To compare the real-form signatures along this descent against four-dimensional Lorentz symmetry, we record the canonical $4 \times 4$ matrix realisation of $\frakso(1,3)$ preserving $\eta = \diag(-1, 1, 1, 1)$ against its compact $\frakso(4)$ negative control.
+
+\begin{proposition}[Canonical $\frakso(1,3)$ Lorentz algebra vs.\ compact $\frakso(4)$ control]
+\label{prop:so13-vs-so4}
+Let $J_1, J_2, J_3 \in \Mat_4(\ZZ)$ be the three spatial rotation generators and $K_1, K_2, K_3 \in \Mat_4(\ZZ)$ the three symmetric boost generators preserving $\eta = \diag(-1, 1, 1, 1)$ ($X^\top \eta + \eta X = 0$, $\tr X = 0$).
+\begin{enumerate}
+  \item The basis $(J_1, J_2, J_3, K_1, K_2, K_3)$ satisfies $[J_i, J_j] = \varepsilon_{ijk} J_k$, $[J_i, K_j] = \varepsilon_{ijk} K_k$, and $[K_i, K_j] = -\varepsilon_{ijk} J_k$. Its exact $6 \times 6$ adjoint Killing matrix is
+  \[
+    K_{1,3} = \diag(-4, -4, -4, +4, +4, +4), \qquad \det K_{1,3} = -4096 < 0,
+  \]
+  with balanced Killing inertia $(n_+, n_-) = (3, 3)$ and $K_{1,3}(a, b) = 2\tr(X_a X_b)$.
+  \item \emph{Compact $\frakso(4)$ negative control.} Replacing the symmetric boosts $K_i$ by skew-symmetric rotations $K'_i$ reverses the boost bracket to $[K'_i, K'_j] = +\varepsilon_{ijk} J_k$ and produces the negative-definite Killing matrix $K_{0,4} = \diag(-4, -4, -4, -4, -4, -4)$ ($\det K_{0,4} = +4096 > 0$, inertia $(0, 6)$).
+\end{enumerate}
+\leanrefs{\leanref{Physics/E8LorentzAndSMCentralizerDescent.lean}{lorentz\_so13\_matrix\_algebra}, \leanref{Physics/E8LorentzAndSMCentralizerDescent.lean}{compact\_so4\_boost\_sign\_negative\_control}}
+\end{proposition}
+
+\begin{proof}
+Direct $4 \times 4$ matrix multiplication verifies $\eta$-skew-symmetry, tracelessness, and all $36$ brackets; evaluating $\tr(\ad_a \ad_b)$ gives $-4$ on every rotation generator $J_i$ (whose square has eigenvalues $0, 0, -1, -1$) and $+4$ on every boost $K_i$ (whose square has eigenvalues $0, 0, +1, +1$), versus $-4$ on all six generators of $\frakso(4)$.
+\end{proof}
+
+For any indefinite orthogonal algebra $\frakso(p, q)$ with $p + q \ge 3$ (semisimple, so its intrinsic Killing form is nondegenerate), the Cartan decomposition $\frakso(p, q) = (\frakso(p) \oplus \frakso(q)) \oplus \RR^{p \times q}$ partitions its dimension $\binom{p+q}{2}$ into $n_+ = pq$ non-compact (positive Killing) directions and $n_- = \binom{p}{2} + \binom{q}{2}$ compact (negative Killing) directions; for the abelian rank-$1$ edge cases $\frakso(2, 0) \cong \frakso(0, 2) \cong \RR$ (whose intrinsic Killing form vanishes), $(0, 1)$ records the negative-definite signature of the trace form inherited from the ambient $\frakso(p+q)$. Combining this exact signature arithmetic with the standard real-form classification of $E_8$~\cite{Adams1996,Knapp2002} isolates the unique descent window capable of hosting both compact $\fraksu(3)_c$ and non-compact Lorentz $\frakso(1,3)$.
+
+\begin{proposition}[Exact $\frakso(p,q)$ Killing-inertia identity and real-form descent ledger]
+\label{prop:realform-ledger}
+For all $p, q \in \NN$, $n_+(\frakso(p,q)) + n_-(\frakso(p,q)) = pq + \binom{p}{2} + \binom{q}{2} = \binom{p+q}{2}$ (giving the intrinsic Killing inertia whenever $p + q \ge 3$, and the ambient trace signature for $\frakso(2, 0), \frakso(0, 2)$). Along the nested torus ladder of Theorem~\ref{thm:torus-descent-d4}, the Cartan-involution real-form descent ledger inside $E_8(-24)_A = E_8(-24)_C$ (where $[Z_{A, BL}]$ and $[Z_{A, Q, BL}]$ denote the orthogonal subalgebra steps of the real-form descent rather than the full root centraliser in all of $E_8$, while $\fraksu(3)_c$ remains compact with inertia $(0, 8)$) reads:
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Descent level & Orthogonal algebra & $[Z_{A, BL}]$ & $[Z_{A, Q, BL}]$ \\
+\midrule
+$r = 0$ & $\frakso(9, 3)$ $(27, 39)$ & $\frakso(3, 3)$ $(9, 6)$ & $\frakso(3, 1) \cong \frakso(1, 3)$ $(3, 3)$ \\
+$r = 1$ & $\frakso(9, 2)$ $(18, 37)$ & $\frakso(3, 2)$ $(6, 4)$ & $\frakso(3, 0) \cong \fraksu(2)$ $(0, 3)$ \\
+$r = 2$ & $\frakso(8, 2)$ $(16, 29)$ & $\frakso(2, 2)$ $(4, 2)$ & $\frakso(2, 0)$ $(0, 1)$ \\
+$r = 3$ & $\frakso(7, 2)$ $(14, 22)$ & $\frakso(1, 2) \cong \fraksl_2(\RR)$ $(2, 1)$ & $0$ $(0, 0)$ \\
+$r = 4$ & $\frakso(6, 2)$ $(12, 16)$ & $\frakso(0, 2)$ $(0, 1)$ & $0$ $(0, 0)$ \\
+$G_3 \cap \tau(G_3)$ & $\frakso(11, 2)$ $(22, 56)$ & $\frakso(5, 2)$ $(10, 11)$ & $\frakso(5, 0)$ $(0, 10)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In contrast, compact $E_8(-248)$ and the compact-colour branch of $E_8(+8)$ yield strictly compact $\frakso(12 - r, 0)$ ($n_+ = 0 \ne 3$), while the split-colour branch of $E_8(+8)$ turns colour into non-compact $\fraksl_3(\RR)$ of inertia $(5, 3) \ne (0, 8)$. Thus $r = 0$ in $E_8(-24)_A$ is the unique level matching both compact $\fraksu(3)_c$ and non-compact Lorentz $\frakso(1,3)$ (inertia $(3, 3)$) inside $[Z_{A, Q, BL}]$.
+\leanrefs{\leanref{Physics/E8LorentzAndSMCentralizerDescent.lean}{e8\_m24\_and\_realform\_signature\_ledger}}
+\end{proposition}
+
+\begin{proof}
+The algebraic partition $2pq + p(p-1) + q(q-1) = (p+q)(p+q-1)$ holds identically over $\NN$, and evaluating $(n_+, n_-)$ on each entry of the table separates $(3, 3)$ at $r = 0$ from $(0, 3)$, $(0, 1)$, $(0, 0)$, $(0, 10)$, and $(4, 2)$ (noting $\frakso(2,2)$ has inertia $(4, 2) \ne (3, 3)$). The Lean certificate verifies this complete $\frakso(p,q)$ inertia ledger and uniqueness window; identifying these subalgebras with the Killing-form restrictions of the $248$-dimensional real forms of $E_8$ follows from the standard real-form classification~\cite{Adams1996,Knapp2002}.
+\end{proof}
+
+The exact same four orthogonal torus directions $(v_{\mathrm{diag}}, v_5, v_1, v_0)$---now written explicitly as $v_{\mathrm{diag}} = r_A - r_C$ and $v_k = x_k - y_k$ from the three exchange pairs of Section~\ref{sec:e8-complementary-charge}---also generate the finite semidirect Galois phase ladder $\Gamma_r$ (reaching $|\Gamma_3| = 432$ at $r = 3$, which reappears in Section~\ref{sec:chiral-gamma-pw}) together with the companion split-$E_8(+8)$ $\frakso(8 - r, 4)$ descent.
+
+\begin{proposition}[Joint Galois phase ladder $\Gamma_r = (\ZZ/3\ZZ)^r \rtimes (Q_8 \times C_2)$, frame-transport dichotomy, and $\frakso(p, 4)$ descent]
+\label{prop:joint-galois-ladder}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Four $\Omega$-negated orthogonal torus directions.} In $2\times$-scaled $E_8$ coordinates, the four vectors $v_{\mathrm{diag}} = r_A - r_C$ and $v_k = x_k - y_k$ ($k \in \{0, 1, 2\}$) satisfy $\langle v_a, v_b \rangle_{E_8} = 4\delta_{ab}$, $W_k v_{\mathrm{diag}} = -v_{\mathrm{diag}}$, $W_k v_k = -v_k$, $W_j v_k = v_k$ ($j \ne k$), and $\Omega v_a = -v_a$ for all four directions; dropping one reflection ($W_0 W_1$ without $W_2$) fails simultaneous negation ($W_0 W_1 v_2 = +v_2$).
+  \item \emph{Semidirect phase ladder $\Gamma_r$.} Equipping $U_{16} = Q_8 \times C_2$ (with the $C_2$-generator $\Omega_U$) with the multiplicative $\ZZ/3\ZZ$-sign character matching the Weyl action on $(v_{\mathrm{diag}}, v_5, v_1, v_0)$ defines a genuine finite group $\Gamma_r = (\ZZ/3\ZZ)^r \rtimes (Q_8 \times C_2)$ of exact cardinality
+  \[
+    |\Gamma_r| = 16 \cdot 3^r \qquad (16,\, 48,\, 144,\, 432,\, 1296 \text{ for } r = 0, 1, 2, 3, 4).
+  \]
+  The element $R_{\mathrm{elt}} = (0, \Omega_U)$ is an involution whose conjugation $R_{\mathrm{elt}}\, g\, R_{\mathrm{elt}}^{-1} = \tau_r(g) = (-t, u)$ inverts the normal abelian exponent-$3$ subgroup $N_r \cong (\ZZ/3\ZZ)^r$ ($|N_r| = 3^r$) pointwise and fixes the order-$16$ complement $U_r \cong Q_8 \times C_2$ pointwise, with $N_r \cap U_r = \{1\}$ and unique factorisation $g = n u$.
+  \item \emph{Frame-transport dichotomy.} For every phase shift $t_0 \in N_r$, transporting the reversal covariantly as $R' = t_0 R_{\mathrm{elt}} t_0^{-1}$ preserves $(R')^2 = 1$ and $R'(t_0 g t_0^{-1})(R')^{-1} = t_0 \tau_r(g) t_0^{-1}$, whereas holding $R_{\mathrm{elt}}$ fixed yields $R_{\mathrm{elt}}(t_0 g t_0^{-1}) R_{\mathrm{elt}}^{-1} = t_0^{-1} \tau_r(g) t_0$, injecting the $3$-torsion defect $t_0^{-2} = t_0$ and $R' R_{\mathrm{elt}}^{-1} = t_0^{-1}$.
+  \item \emph{Split $\frakso(p, 4)$ inertia ledger.} Alongside $|\Gamma_r| = 16 \cdot 3^r$, the $\frakso(8 - r, 4)$ Killing-inertia ladder descends through $\frakso(8, 4)$ ($66$, $(32, 34)$), $\frakso(7, 4)$ ($55$, $(28, 27)$), $\frakso(6, 4)$ ($45$, $(24, 21)$), $\frakso(5, 4)$ ($36$, $(20, 16)$, split $B_4$ at $r = 3$, $|\Gamma_3| = 432$), and $\frakso(4, 4)$ ($28$, $(16, 12)$, split $D_4$ at $r = 4$, $|\Gamma_4| = 1296$), with $G_3 \cap \tau(G_3)$ matching split $B_6 = \frakso(7, 6)$ ($78$, $(42, 36) \ne (40, 38)$ of $\frakso(8, 5)$).
+\end{enumerate}
+\leanrefs{\leanref{Physics/JointGaloisClosureAndSODescent.lean}{four\_torus\_directions\_orthogonal\_and\_omega\_neg}, \leanref{Physics/JointGaloisClosureAndSODescent.lean}{dropped\_W5\_fails\_negation}, \leanref{Physics/JointGaloisClosureAndSODescent.lean}{signAt\_matches\_E8\_W\_and\_Omega}, \leanref{Physics/JointGaloisClosureAndSODescent.lean}{card\_GammaR}, \leanref{Physics/JointGaloisClosureAndSODescent.lean}{tauR\_aut\_and\_R\_elt\_conj}, \leanref{Physics/JointGaloisClosureAndSODescent.lean}{semidirect\_Nr\_Ur\_structure}, \leanref{Physics/JointGaloisClosureAndSODescent.lean}{frame\_transport\_dichotomy}, \leanref{Physics/JointGaloisClosureAndSODescent.lean}{so\_p\_4\_descent\_ledger}, \leanref{Physics/JointGaloisClosureAndSODescent.lean}{joint\_galois\_closure\_and\_so\_descent\_headline}}
+\end{proposition}
+
+\begin{proof}
+Direct rational evaluation on the four $2\times$-scaled vectors gives~(1) and matches the multiplicative $\ZZ/3\ZZ$ sign action of $U_{16}$ on each coordinate. Checking the semidirect multiplication $(t_1, u_1)(t_2, u_2) = (t_1 + \sigma(u_1)t_2,\, u_1 u_2)$ gives the group axioms, cardinality $|(\ZZ/3\ZZ)^r| \cdot |U_{16}| = 16\cdot 3^r$, and $R_{\mathrm{elt}}(t, u)R_{\mathrm{elt}}^{-1} = (-t, u)$ since $\Omega_U$ is central in $Q_8 \times C_2$ and acts by $-1$ on every coordinate. Because $t_0 \in N_r$ has order dividing $3$, $R_{\mathrm{elt}} t_0 R_{\mathrm{elt}}^{-1} = t_0^{-1}$ gives $R' R_{\mathrm{elt}}^{-1} = t_0 (R_{\mathrm{elt}} t_0^{-1} R_{\mathrm{elt}}^{-1}) = t_0^2 = t_0^{-1}$ and the stated transport dichotomy. Part~(4) evaluates $(pq,\, \binom{p}{2} + \binom{q}{2})$ directly.
+\end{proof}
+
+\subsection{Base--fibre separation: \texorpdfstring{$\fraku(1)_{B-L}$}{u(1)(B-L)} compactification}
+\label{sec:base-fibre-compact}
+
+Proposition~\ref{prop:realform-ledger} examined the centraliser of colour and electromagnetic charge alone. What happens when we ask for the full centraliser of the Standard Model gauge algebra $\GSM = \fraksu(3)_c \oplus \fraksu(2)_L \oplus \fraku(1)_Y$, and then also gauge $\fraku(1)_{B-L}$, inside the two $E_8(-24)$ real forms $E_8(-24)_A$ and $E_8(-24)_C$ across the two natural embeddings $(a)$ $\SU(5)_B$ and $(b)$ $\SO(10)' \subset E_6'$?
+
+The answer is controlled by the Killing inertia of $\fraksu(p, q)$: its Cartan decomposition $\fraksu(p, q) = \mathfrak{s}(\fraku(p) \oplus \fraku(q)) \oplus \CC^{p \times q}$ gives $n_+(\fraksu(p, q)) = 2pq$ non-compact directions and $n_-(\fraksu(p, q)) = p^2 + q^2 - 1$ compact directions.
+
+\begin{theorem}[Base--fibre centraliser verdict and $\fraku(1)_{B-L}$ compactification]
+\label{thm:base-fibre-compactification}
+\leavevmode
+\begin{enumerate}
+  \item \emph{$\fraksu(p,q)$ inertia identity.} For all $p, q \in \NN$ with $p + q \ge 1$,
+  \[
+    2pq + (p^2 + q^2 - 1) = (p + q)^2 - 1, \qquad 2pq = 0 \iff p = 0 \text{ or } q = 0.
+  \]
+  \item \emph{Centraliser verdict before and after gauging $\fraku(1)_{B-L}$.} Across the four pairings of $\{E_8(-24)_A, E_8(-24)_C\}$ with embeddings $(a)$ ($\SU(5)_B$) and $(b)$ ($\SO(10)' \subset E_6'$):
+  \begin{itemize}
+    \item Before gauging $B-L$, the mismatched pairs $A/(a)$ and $C/(b)$ retain non-compact derived centralisers ($\fraksu(3,2)$ with $(n_+, n_-) = (12, 12)$ and $\fraksu(4,1)$ with $(8, 16)$, both satisfying the Sylvester necessary condition $n_+, n_- \ge 3$ for $\frakso(1,3)$), whereas the matched pairs $A/(b)$ and $C/(a)$ already have strictly compact derived centraliser $\fraksu(5)$ with inertia $(0, 24)$.
+    \item Adjoining $\fraku(1)_{B-L}$ drives $Z(\GSM \oplus \fraku(1)_{B-L})$ strictly compact ($n_+ = 0$, ruling out any commuting $\frakso(1,3)$) in all four pairings: $\dim 13$ with compact derived inertia $(0, 11)$ in embedding $(a)$, and $\dim 17$ with compact derived algebra $\fraksu(4)$ of inertia $(0, 15)$ in embedding $(b)$.
+  \end{itemize}
+  \item \emph{Explicit matrix controls.} In $\Mat_4(\CC)$ and $\Mat_5(\CC)$, explicit traceless $\eta$-skew-Hermitian generators ($X^\dagger \eta + \eta X = 0$, $\tr X = 0$) verify $\tr(X^2) = -2$ for compact generators in $\fraksu(4)$ and $\fraksu(5)$ versus $\tr(X^2) = +2$ for non-compact boost generators in $\fraksu(3,1) \setminus \fraksu(4)$, $\fraksu(3,2) \setminus \fraksu(5)$, and $\fraksu(4,1) \setminus \fraksu(5)$.
+\end{enumerate}
+\leanrefs{\leanref{Physics/E8BaseFibreSeparationAndBianchi.lean}{su\_pq\_inertia\_identity}, \leanref{Physics/E8BaseFibreSeparationAndBianchi.lean}{base\_fibre\_centralizer\_honest\_verdict}, \leanref{Physics/E8BaseFibreSeparationAndBianchi.lean}{su\_compact\_vs\_noncompact\_matrix\_controls}}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is immediate from $(p+q)^2 = p^2 + q^2 + 2pq$. For~(2), Sylvester's necessary condition for hosting a six-dimensional algebra of Killing inertia $(3, 3)$ is $n_+ \ge 3$ and $n_- \ge 3$, which fails whenever $n_+ = 0$; checking every ledger entry in $(a)$ and $(b)$ with and without $\fraku(1)_{B-L}$ yields the stated verdicts (where, as in Proposition~\ref{prop:realform-ledger}, the Lean kernel certifies the inertia arithmetic, ledger consistency, and matrix witnesses, while the $248$-dimensional centraliser identifications inside $E_8(-24)$ follow from real-form root-space decomposition~\cite{Adams1996,Knapp2002}). For~(3), placing $\ii$ in the $(0,1)$ and $(1,0)$ entries gives a compact generator with $\tr(X^2) = -2$, whereas placing $1$ in the $(0,k)$ and $(k,0)$ entries for a negative-signature index $k$ of $\eta$ gives a boost generator satisfying $X^\dagger \eta + \eta X = 0$ (and violating $X^\dagger + X = 0$) with $\tr(X^2) = +2$.
+\end{proof}
+
+\begin{remark}[Why Lorentz geometry lives on the base, not inside the gauged fibre]
+\label{rem:base-fibre-separation}
+Theorem~\ref{thm:base-fibre-compactification} sharpens Remark~\ref{rem:cm-dg}. Once $\GSM \oplus \fraku(1)_{B-L}$ is gauged, its internal centraliser inside $E_8(-24)$ has zero non-compact directions in every pairing: the internal gauge fibre is strictly compact, while the non-compact Lorentz geometry $\SL_2(\CC)/\SU(2) \cong \HH^3$ lives independently on the projective observer base constructed in Section~\ref{sec:singular-founder} and developed in Sections~\ref{sec:h3-2pn}--\ref{sec:wigner-nobservers}.
+\end{remark}
+
+\subsection{\texorpdfstring{$\SO(10)$}{SO(10)} \texorpdfstring{$16$}{16}-multiplet anomaly cancellation and negative controls}
+\label{sec:so10-anomalies}
+
+Inside $E_8$, the maximal subalgebra $E_6' \times A_2(D)$ decomposes the adjoint representation as
+\[
+  248 = (78, 1) \oplus (1, 8) \oplus (27, 3) \oplus (\overline{27}, \bar 3),
+\]
+accounting for all $72 + 6 + 81 + 81 = 240$ roots and $6 + 2 = 8$ Cartan directions. Under $\mathrm{Spin}(10) \times \Ugrp(1) \subset E_6'$ (at Lie-algebra level, $\frakso(10) \oplus \fraku(1)$), the fundamental $27$ branches with traceless $\Ugrp(1)$ charge as $27 = 16_1 \oplus 10_{-2} \oplus 1_4$ ($16\cdot 1 + 10\cdot(-2) + 1\cdot 4 = 0$), where the chiral spinor $16$ contains one complete Standard Model fermion generation augmented by a right-handed neutrino $\nu^c$~\cite{74GeoGlaSU5,FritzschMinkowski1975,10BaeHueGUT}:
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Weyl multiplet & $\SU(3)_c \times \SU(2)_L$ & $A_3$ & $T_3$ & $T_2$ & $Y$ & $B - L$ \\
+\midrule
+$Q$ & $(3, 2)$ & $+1$ & $1/2$ & $1/2$ & $+1/6$ & $+1/3$ \\
+$u^c$ & $(\bar 3, 1)$ & $-1$ & $1/2$ & $0$ & $-2/3$ & $-1/3$ \\
+$d^c$ & $(\bar 3, 1)$ & $-1$ & $1/2$ & $0$ & $+1/3$ & $-1/3$ \\
+$L$ & $(1, 2)$ & $0$ & $0$ & $1/2$ & $-1/2$ & $-1$ \\
+$e^c$ & $(1, 1)$ & $0$ & $0$ & $0$ & $+1$ & $+1$ \\
+$\nu^c$ & $(1, 1)$ & $0$ & $0$ & $0$ & $0$ & $+1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Writing $A_3$ for the cubic $\SU(3)_c$ anomaly coefficient and $T_3, T_2$ for the quadratic Dynkin indices, every perturbative gauge, mixed gravitational, and $B-L$ anomaly reduces to an exact rational weighted sum over this six-row table.
+
+\begin{theorem}[Exact perturbative anomaly cancellation on one $16$ of $\mathrm{Spin}(10)$]
+\label{thm:so10-anomalies}
+On the $16$-state Weyl spectrum $16 = Q \oplus u^c \oplus d^c \oplus L \oplus e^c \oplus \nu^c$ arising from $27 = 16_1 \oplus 10_{-2} \oplus 1_4$ in $E_6' \times A_2(D) \subset E_8$:
+\begin{enumerate}
+  \item All nine Lean-certified gauge, gravitational, and $B-L$ anomaly sums vanish identically, together with the two mixed abelian traces $\tr(Y^2(B-L)) = \tr(Y(B-L)^2) = 0$ (all eleven perturbative anomalies):
+  \[
+    \begin{aligned}
+      \SU(3)^3 &= 0, & \SU(3)^2 Y &= 0, & \SU(2)^2 Y &= 0, & Y^3 &= 0, & \mathrm{grav}^2 Y &= 0, \\
+      \SU(3)^2(B-L) &= 0, & \SU(2)^2(B-L) &= 0, & (B-L)^3 &= 0, & \mathrm{grav}^2(B-L) &= 0.
+    \end{aligned}
+  \]
+  \item The total count of left-handed $\SU(2)_L$ doublets is $3 + 1 = 4$, which is even, cancelling Witten's global $\SU(2)$ anomaly~\cite{82WitSU2Anom}.
+  \item The electromagnetic and weak-isospin traces satisfy $\tr T_{3L} = \tr Y = \tr(B-L) = \tr(T_{3L} Y) = \tr(T_{3L}(B-L)) = 0$, $\tr(Y(B-L)) = 8/3$, and
+  \[
+    \tr Q_{\mathrm{em}} = 0, \qquad \tr Q_{\mathrm{em}}^2 = \frac{16}{3}, \qquad \tr Q_{\mathrm{em}}^3 = 0.
+  \]
+\end{enumerate}
+\leanrefs{\leanref{Physics/E8BaseFibreSeparationAndBianchi.lean}{e6\_a2d\_and\_27\_branching\_identities}, \leanref{Physics/SO10AnomaliesAndGenerationAction.lean}{so10\_16\_all\_anomalies\_zero}}
+\end{theorem}
+
+\begin{proof}
+Evaluating the nine weighted sums directly over the six multiplets gives exact rational cancellations; for instance,
+\[
+  \sum d_3 d_2 Y^3 = 6\left(\frac{1}{6}\right)^3 + 3\left(-\frac{2}{3}\right)^3 + 3\left(\frac{1}{3}\right)^3 + 2\left(-\frac{1}{2}\right)^3 + 1^3 + 0^3 = \frac{1 - 32 + 4 - 9 + 36}{36} = 0,
+\]
+and $\sum d_3 d_2 (B-L)^3 = 6(1/3)^3 + 6(-1/3)^3 + 2(-1)^3 + 1^3 + 1^3 = 0$. The remaining seven sums in the display and the charge traces are verified identically over $\QQ$ in the linked Lean certificates; direct evaluation on the same six rows also gives $\tr(Y^2(B-L)) = 6(1/36)(1/3) + 3(4/9)(-1/3) + 3(1/9)(-1/3) + 2(1/4)(-1) + 1(1) = 0$ and $\tr(Y(B-L)^2) = 6(1/6)(1/9) + 3(-2/3)(1/9) + 3(1/3)(1/9) + 2(-1/2)(1) + 1(1) = 0$.
+\end{proof}
+
+To verify that this cancellation is genuinely rigid rather than an algebraic tautology, we test three controlled deformations of the multiplet list.
+
+\begin{obstruction}[Fragility of anomaly cancellation under three negative controls]
+\label{obs:anomaly-controls}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Dropping $\nu^c$ ($15$ states).} Deleting the right-handed neutrino leaves all five hypercharge anomalies, $\SU(3)^2(B-L)$, $\SU(2)^2(B-L)$, the doublet count $4$, and all three $Q_{\mathrm{em}}$ traces unchanged, yet breaks both pure and gravitational $B-L$ cancellation:
+  \[
+    (B-L)^3 = -1 \ne 0, \qquad \mathrm{grav}^2(B-L) = -1 \ne 0.
+  \]
+  \item \emph{Perturbing $Y(e^c)$ from $1$ to $7/6$.} Keeping all colour and weak charges intact leaves $\SU(3)^3 = \SU(3)^2 Y = \SU(2)^2 Y = 0$, yet immediately breaks gravitational and cubic hypercharge cancellation:
+  \[
+    \mathrm{grav}^2 Y = \frac{1}{6} \ne 0, \qquad Y^3 = \frac{127}{216} \ne 0.
+  \]
+  \item \emph{One-sided $\SU(5)$ slice $4 \times 5_B \oplus 3 \times \overline{10}_B$ ($50$ states).} Even though $\mathrm{grav}^2 Y = 0$, five anomalies fail simultaneously: $\SU(5)^3 = 1$, $\SU(3)^3 = 1$, $\SU(3)^2 Y = -1/6$, $\SU(2)^2 Y = 1/4$, and $Y^3 = 5/36$.
+\end{enumerate}
+\leanrefs{\leanref{Physics/SO10AnomaliesAndGenerationAction.lean}{anomaly\_negative\_controls}}
+\end{obstruction}
+
+\begin{proof}
+Removing $\nu^c$ subtracts $1 \cdot 1^3 = 1$ from $(B-L)^3$ and $1 \cdot 1 = 1$ from $\mathrm{grav}^2(B-L)$ while leaving every $Y$-weighted sum untouched since $Y(\nu^c) = 0$. Replacing $Y(e^c) = 1$ by $7/6$ shifts $\mathrm{grav}^2 Y$ by $7/6 - 1 = 1/6$ and $Y^3$ by $(7/6)^3 - 1 = 127/216$. The one-sided $\SU(5)$ slice sums are verified directly over $\QQ$.
+\end{proof}
+
+Notice what Obstruction~\ref{obs:anomaly-controls}(1) enforces within this $15$-state chiral spectrum with fixed $B-L$ charges: if $B-L$ is gauged (as in Theorem~\ref{thm:base-fibre-compactification}), the right-handed neutrino $\nu^c$ is not an optional addition; omitting it leaves a non-vanishing $(B-L)^3 = \mathrm{grav}^2(B-L) = -1$ anomaly.
+
+The same six-multiplet $\mathrm{Spin}(10)$ spinor $16$ also fixes the exact rational one-loop gauge running coefficients (given the standard four-dimensional QFT inputs of three chiral generations plus one Higgs doublet for the SM, or two Higgs doublets and superpartners for the MSSM) and links directly to the universal two-loop asymptotic freedom of $\SU(N)$~\cite{GrossWilczek1973,Politzer1973,74CasAsymptDHF,82BanZakPhase}.
+
+\begin{theorem}[One-loop Standard Model vs.\ MSSM running and $\SU(N)$ two-loop asymptotic freedom]
+\label{thm:sm-running-two-loop-af}
+\leavevmode
+\begin{enumerate}
+  \item \emph{$\SO(10)$ $16$-traces and one-loop unification slope defect.} On one complete $16$ of $\mathrm{Spin}(10)$, $\tr T_3^2 = \tr T_{\mathrm{col}}^2 = 2$, $\tr Y^2 = 10/3$, and $\tr Q_{\mathrm{em}}^2 = 16/3$, fixing the hypercharge normalisation $k_1 = 3/5$ and bare $\sin^2\theta_W = 3/8$. For three generations (with one SM Higgs doublet, or two MSSM Higgs doublets and superpartners), the exact one-loop beta coefficients $(b_1, b_2, b_3)$ and unification slope ratio $(b_2 - b_3)/(b_1 - b_2)$ are
+  \[
+    b_{\mathrm{SM}} = \left(\frac{41}{10},\; -\frac{19}{6},\; -7\right), \quad r_{\mathrm{SM}} = \frac{115}{218},
+    \qquad
+    b_{\mathrm{MSSM}} = \left(\frac{33}{5},\; 1,\; -3\right), \quad r_{\mathrm{MSSM}} = \frac{5}{7},
+  \]
+  with strict separation defect $5/7 - 115/218 = 285/1526$. Adding complete vector-like $16 \oplus \overline{16}$ or $27 \oplus \overline{27}$ multiplets shifts $(b_1, b_2, b_3)$ uniformly and leaves the slope ratio invariant, whereas dropping $e^c$ distorts $k_1$ to $6/7 \ne 3/5$.
+  \item \emph{Exact $\SU(N)$ Casimir scaling and two-loop positive infrared-zero window.} For every $N \ge 2$, the quadratic Casimirs $C_A(N) = N$ and $C_F(N) = (N^2 - 1)/(2N)$ satisfy $C_A/C_F = 2N^2/(N^2 - 1) > 2$ with excess $2/(N^2 - 1)$, decreasing strictly toward $2$ ($8/3, 9/4, 32/15, 25/12$ at $N = 2, 3, 4, 5$). For $n_f$ Dirac flavours, the one- and two-loop coefficients $b_0 = \frac{11}{3} C_A - \frac{2}{3} n_f$ and $b_1 = \frac{34}{3} C_A^2 - \frac{10}{3} C_A n_f - 2 C_F n_f$ (in loop-normalised units absorbing $(4\pi)^2$ into $g^2$) obey the exact windows
+  \[
+    b_0 > 0 \iff 2 n_f < 11 N, \qquad
+    b_1 < 0 \iff 34 N^3 < n_f(13 N^2 - 3).
+  \]
+  Whenever $b_0 > 0 > b_1$, the two-loop Caswell--Banks--Zaks zero $g_*^2 = -b_0/b_1 > 0$ of $\beta_{2\mathrm{L}}(g^2) = -b_0 g^4 - b_1 g^6$ is unique, infrared-attractive ($\beta_{2\mathrm{L}}$ flips from negative on $(0, g_*^2)$ to positive on $(g_*^2, \infty)$), and strictly decreasing in $n_f$. At $\SU(3)$, $b_1 > 0$ at $n_f = 8$, the two-loop positive-zero window spans $9 \le n_f \le 16$ with loop-normalised values $g_*^2 = 5/12 > 13/74 > 3/50 > 1/302$ at $n_f = 9, 10, 12, 16$ (weakly coupled near the upper edge $n_f = 16$ and strongly coupled near $n_f = 9$), and asymptotic freedom fails at $n_f = 17$ ($b_0 = -1/3$); at $\SU(2)$, the window spans $6 \le n_f \le 10$ and closes at $n_f = 11$ ($b_0 = 0$).
+\end{enumerate}
+\leanrefs{\leanref{Physics/SMRunningAndSUNTwoLoopAF.lean}{so10\_16\_traces\_and\_weinberg}, \leanref{Physics/SMRunningAndSUNTwoLoopAF.lean}{sm\_and\_mssm\_beta\_and\_unification\_ratios}, \leanref{Physics/SMRunningAndSUNTwoLoopAF.lean}{uniform\_shift\_and\_complete\_generation\_invariance}, \leanref{Physics/SMRunningAndSUNTwoLoopAF.lean}{sm\_rg\_negative\_controls}, \leanref{Physics/SMRunningAndSUNTwoLoopAF.lean}{sun\_casimir\_ratio\_scaling\_and\_limit}, \leanref{Physics/SMRunningAndSUNTwoLoopAF.lean}{sun\_two\_loop\_beta\_casimir\_and\_windows}, \leanref{Physics/SMRunningAndSUNTwoLoopAF.lean}{cbz\_fixed\_point\_and\_monotonicity}, \leanref{Physics/SMRunningAndSUNTwoLoopAF.lean}{su3\_and\_su2\_two\_loop\_witnesses}}
+\end{theorem}
+
+\begin{proof}
+Direct rational evaluation over the six multiplets of the $16$ gives $\tr T_3^2 = \tr T_{\mathrm{col}}^2 = 2$, $\tr Y^2 = 10/3$, and $k_1 = \tr T_3^2 / \tr Y^2 = 3/5$, fixing $b_{\mathrm{SM}}$, $b_{\mathrm{MSSM}}$, and the slope difference $5/7 - 115/218 = 285/1526$; uniform shifts $(b_i + c)$ cancel identically in $(b_2 - b_3)/(b_1 - b_2)$. In~(2), substituting $C_A = N$ and $C_F = (N^2 - 1)/(2N)$ yields $b_1 = (34 N^3 - n_f(13 N^2 - 3))/(3N)$, giving both windows immediately; factoring $\beta_{2\mathrm{L}}(g^2) = -g^4(b_0 + b_1 g^2)$ establishes sign reversal across $g_*^2 = -b_0/b_1$, and since $b_0$ decreases while $-b_1 > 0$ increases with $n_f$, $g_*^2 = b_0 / (-b_1)$ decreases strictly with $n_f$.
+\end{proof}
+
+Theorem~\ref{thm:sm-running-two-loop-af}(1) shows that minimal Standard Model running misses one-loop unification ($r_{\mathrm{SM}} = 115/218 \approx 0.5275$ against the empirical coupling slope $B_{\mathrm{emp}} = (\alpha_2^{-1} - \alpha_3^{-1})/(\alpha_1^{-1} - \alpha_2^{-1}) \approx 0.7172$), and adding complete $\SO(10)$ or $E_6$ multiplets cannot move $115/218$ at all. Introducing a single intermediate threshold at logarithmic fraction $t_I = \ln(M_I/M_Z)/\ln(M_U/M_Z) \in (0, 1)$ with above-$M_I$ beta shift $\Delta b = (\Delta b_1, \Delta b_2, \Delta b_3)$ replaces $(b_2 - b_3)/(b_1 - b_2)$ by the effective slope
+\[
+  b_{\mathrm{eff}}(t_I;\, b, \Delta b)
+    = \frac{(b_2 - b_3) + (1 - t_I)(\Delta b_2 - \Delta b_3)}{(b_1 - b_2) + (1 - t_I)(\Delta b_1 - \Delta b_2)},
+\]
+with closed-form inverse $t_I = 1 - \bigl(B(b_1 - b_2) - (b_2 - b_3)\bigr)/\bigl((\Delta b_2 - \Delta b_3) - B(\Delta b_1 - \Delta b_2)\bigr)$. Testing both Pati--Salam / left--right intermediate stages ($G_{422} = \SU(4)_c \times \SU(2)_L \times \SU(2)_R$ and $G_{3221} = \SU(3)_c \times \SU(2)_L \times \SU(2)_R \times \Ugrp(1)_{B-L}$~\cite{74PatSalLepton,ChangMohapatraParida1984}) and every non-singlet SM representation inside $E_8$'s $248$~\cite{81SlaGrouptVOB} yields an exact rational classification.
+
+\begin{theorem}[Intermediate-scale $E_8 \to \SO(10)$ RG, $G_{422}$ $D$-parity locking, and $248$ split-multiplet classification]
+\label{thm:e8-so10-intermediate-rg}
+Set $b_{\mathrm{SM}} = (41/10, -19/6, -7)$ and rational empirical proxy $B_{\mathrm{emp}} = 7172/10000$.
+\begin{enumerate}
+  \item \emph{Two-stage matching, complete-multiplet invariance, and $G_{422}$ $D$-parity pin.} For two-stage one-loop running from $M_Z$ to $M_I$ ($t_I L_U$, slopes $b_i$) and $M_I$ to $M_U$ ($(1 - t_I)L_U$, slopes $b_i + \Delta b_i$) meeting at $\alpha_U^{-1}$, the $M_Z$ ratio $(\alpha_2^{-1} - \alpha_3^{-1})/(\alpha_1^{-1} - \alpha_2^{-1})$ equals $b_{\mathrm{eff}}(t_I; b, \Delta b)$ identically, with exact inverse $t_I = \mathrm{solveTI}(B_{\mathrm{target}})$. Complete adjoints of $\SU(5)$ ($24$), $\SO(10)$ ($45$), $E_6$ ($78$), and $E_8$ ($248$) have uniform $k_1 = 3/5$-normalised Dynkin indices $5, 8, 12, 30$ across all three SM factors and therefore leave $b_{\mathrm{eff}}(t_I) = 115/218$ invariant for every $t_I$ and multiplicity $k$. Under $G_{422}$ matching $\bigl(\tfrac{3}{5} b_{2R} + \tfrac{2}{5} b_4,\, b_{2L},\, b_4\bigr)$, conserving $D$-parity ($b_{2L} = b_{2R}$, $b_4 \ne b_{2L}$) locks the above-$M_I$ slope ratio identically to $-5/2$, enforcing $5\alpha_1^{-1}(M_I) - 3\alpha_2^{-1}(M_I) - 2\alpha_3^{-1}(M_I) = 0$ and pinning
+  \[
+    L_I = \frac{5\alpha_1^{-1}(M_Z) - 3\alpha_2^{-1}(M_Z) - 2\alpha_3^{-1}(M_Z)}{44}
+  \]
+  independently of scalar content. Breaking $D$-parity or descending via $G_{3221}$ yields positive above-$M_I$ slopes ($35/16$ for $A_4$, $5/4$ for $B_0$, $20/19$ for $B_3$, vs.\ $-5/2$ for $D$-conserving $A_0$) and exact solutions $t_I \in (0, 1)$ at $B_{\mathrm{emp}} = 7172/10000$.
+  \item \emph{Direct $240$-root $E_8$ SM branching census.} Grading all $240$ explicit roots of $E_8$ by $y_{12} = -2(x_0 + x_1 + x_2) + 3(x_3 + x_4) = 12 Y$ yields exact root multiplicities $6$ in $(8, 1, 0)$, $2$ in $(1, 3, 0)$, $12$ in $|y_{12}| = 10$, $60$ in $|y_{12}| = 2$, $30$ in $|y_{12}| = 8$, $60$ in $|y_{12}| = 4$, $40$ in $|y_{12}| = 6$, $10$ in $|y_{12}| = 12$, and $20$ neutral roots outside $\fraksu(3)_c \oplus \fraksu(2)_L$, with \emph{zero} roots in the exotic representation $(3, 3, -1/3)$.
+  \item \emph{Colour-octet obstruction and unique single-copy Weyl classification in $248$.} Across the eight non-singlet SM irreps in $E_8$'s $248$:
+  \begin{itemize}
+    \item Every colour-octet $(8, 1, 0)$ addition $\Delta b = (0, 0, 3c)$ ($c > 0$, $t_I \in [0, 1)$) strictly \emph{lowers} the unification slope:
+    \[
+      b_{\mathrm{eff}}(t_I;\, b_{\mathrm{SM}}, (0, 0, 3c))
+        = \frac{23/6 - 3c(1 - t_I)}{218/30}
+        < \frac{115}{218} < B_{\mathrm{emp}}.
+    \]
+    \item Among single-copy Weyl fermions ($w = 2/3$), the weak triplet $(1, 3, 0)$ ($\Delta b = (0, 4/3, 0)$) is the \emph{unique} irrep in $248$ reaching $B_{\mathrm{emp}}$: it lifts $b_{\mathrm{eff}}(0) = 155/178 > 72/100 > B_{\mathrm{emp}}$ with exact threshold $t_I \in (39/100,\, 40/100)$. The irreps $(3, 2, 1/6)$ and $(1, 2, 1/2)$ raise $b_{\mathrm{eff}}(0)$ above $115/218$ yet stay below $71/100 < B_{\mathrm{emp}}$ (giving negative $\mathrm{solveTI}$), while the remaining five irreps---$(8, 1, 0)$, $(3, 2, -5/6)$, $(3, 1, 2/3)$, $(3, 1, -1/3)$, $(1, 1, 1)$---strictly reduce $b_{\mathrm{eff}}(0) < 115/218$.
+  \end{itemize}
+  \item \emph{Negative controls.} Dropping $k_1 = 3/5$ to $k_1 = 1$ shifts $B_{\mathrm{SM}}$ from $115/218$ to $23/60$ and destroys uniform-shift invariance on $\SO(10)$'s $10$; setting $t_I = 1$ erases all split-multiplet shifts, returning $115/218$.
+\end{enumerate}
+\leanrefs{\leanref{Physics/E8SO10IntermediateScaleRGClassification.lean}{bEff\_shift\_law\_and\_uniform\_invariance}, \leanref{Physics/E8SO10IntermediateScaleRGClassification.lean}{two\_stage\_rg\_matching\_and\_inverse}, \leanref{Physics/E8SO10IntermediateScaleRGClassification.lean}{g422\_d\_parity\_locking\_and\_scale\_pin}, \leanref{Physics/E8SO10IntermediateScaleRGClassification.lean}{intermediate\_model\_benchmarks}, \leanref{Physics/E8SO10IntermediateScaleRGClassification.lean}{complete\_gut\_multiplet\_dynkin\_and\_invariance}, \leanref{Physics/E8SO10IntermediateScaleRGClassification.lean}{e8\_240\_roots\_sm\_branching\_census}, \leanref{Physics/E8SO10IntermediateScaleRGClassification.lean}{e8\_nonsinglet\_delta\_beta\_table}, \leanref{Physics/E8SO10IntermediateScaleRGClassification.lean}{colour\_octet\_obstruction}, \leanref{Physics/E8SO10IntermediateScaleRGClassification.lean}{single\_copy\_weyl\_classification}, \leanref{Physics/E8SO10IntermediateScaleRGClassification.lean}{rg\_negative\_controls}, \leanref{Physics/E8SO10IntermediateScaleRGClassification.lean}{e8\_so10\_intermediate\_scale\_rg\_headline}}
+\end{theorem}
+
+\begin{proof}
+In~(1), cancelling the common factor $L_U \ne 0$ from $(\alpha_2^{-1}(M_Z) - \alpha_3^{-1}(M_Z))/(\alpha_1^{-1}(M_Z) - \alpha_2^{-1}(M_Z))$ produces $b_{\mathrm{eff}}(t_I; b, \Delta b)$ identically, and solving the resulting linear equation for $1 - t_I$ yields $\mathrm{solveTI}$. Under $G_{422}$ with $b_{2L} = b_{2R}$, the matched slopes satisfy $b_2 - b_3 = -(b_4 - b_{2L})$ and $b_1 - b_2 = \tfrac{2}{5}(b_4 - b_{2L})$, cancelling $b_4 - b_{2L} \ne 0$ to lock the ratio at $-5/2$; taking $5\alpha_1^{-1} - 3\alpha_2^{-1} - 2\alpha_3^{-1}$ cancels $\alpha_U^{-1}$ and the entire above-$M_I$ running, leaving $(5\cdot\tfrac{41}{10} - 3\cdot(-\tfrac{19}{6}) - 2\cdot(-7)) L_I = 44 L_I$. Parts~(2)--(4) follow by exact rational evaluation of the Dynkin sums, the $240$-root $E_8$ census, and $b_{\mathrm{eff}}(0)$ across all eight non-singlet irreps in the linked Lean certificate.
+\end{proof}
+
+One-loop unification tests leave open how two-loop Yukawa/gauge cross-couplings and $\overline{\mathrm{DR}} \leftrightarrow \overline{\mathrm{MS}}$ threshold matching shift intermediate-scale $\SO(10)$ chains. Formalising the exact rational Machacek--Vaughn two-loop beta-function engine~\cite{83MacVau2Loop,84MacVau2LoopII,85MacVau2LoopIII} across the Standard Model and seven $\SO(10) \to G_{422}/G_{3221}$ breaking models isolates four structural laws.
+
+\begin{theorem}[Two-loop Machacek--Vaughn $\SO(10)$ RG, Killing reciprocity, leptoquark Casimir deficit, and Weinberg--Hall telescoping]
+\label{thm:two-loop-mv-rg}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Exact SM and $G_{422}/G_{3221}$ two-loop matrices.} From the universal spin weights $(w_1, w_G, w_C) = (2/3, 10/3, 2)$ (Weyl fermions), $(1/3, 2/3, 4)$ (complex scalars), and $(1/6, 1/3, 2)$ (real scalars), every representation factor satisfies the Casimir--Dynkin identity $d(R_i) C_2(R_i) = \dim(G_i) S_2(R_i)$, deriving directly for the Standard Model ($3 \times 16 + H_{\CC}$) $b_{\mathrm{SM}} = (41/10, -19/6, -7)$,
+  \[
+    B_{\mathrm{SM}} = \begin{pmatrix} 199/50 & 27/10 & 44/5 \\ 9/10 & 35/6 & 12 \\ 11/10 & 9/2 & -26 \end{pmatrix},
+  \]
+  and Yukawa gauge coefficients $C^u = (17/10, 3/2, 2)$, $C^d = (1/2, 3/2, 2)$, $C^e = (3/2, 1/2, 0)$, together with the exact rational two-loop matrices for the three $G_{422}$ models ($A_4, A_5, A_8$) and four $G_{3221}$ models ($B_0, B_3, B_4, B_5$).
+  \item \emph{General Killing-dimension reciprocity.} For any gauge product $\prod_i G_i$ and matter spectrum satisfying Casimir--Dynkin, the off-diagonal two-loop matrix satisfies exact Killing-dimension reciprocity
+  \[
+    \dim(G_i)\, B_{ij} = \dim(G_j)\, B_{ji} \qquad (i \ne j),
+  \]
+  verified across all eight RG systems, whereas raw matrix symmetry $B_{ij} = B_{ji}$ fails on asymmetric pairs (e.g.\ $B_{12}^{\mathrm{SM}} = 27/10 \ne 9/10 = B_{21}^{\mathrm{SM}}$).
+  \item \emph{$\SU(4)_c \to \SU(3)_c \times \Ugrp(1)_{B-L}$ leptoquark Casimir deficit.} On bare $3 \times 16$ fermion content, removing the $\SU(4)_c$ leptoquark generators lowers the $\SU(2)_{L,R}$ cross-couplings by an exact integer deficit of $9$:
+  \[
+    B_{2L, 4C}^{\mathrm{bare}} - \bigl(B_{2L, 3C}^{B_0} + B_{2L, BL}^{B_0}\bigr) = 9, \qquad
+    B_{2R, 4C}^{\mathrm{bare}} - \bigl(B_{2R, 3C}^{B_0} + B_{2R, BL}^{B_0}\bigr) = 9,
+  \]
+  tracing directly to the per-$4_c$ quadratic Casimir drop $15/8 - 9/8 = 3/4$.
+  \item \emph{Weinberg--Hall $\overline{\mathrm{DR}} \leftrightarrow \overline{\mathrm{MS}}$ telescoping and diagonal sign contrast.} Across both $\SO(10) \to G_{422} \to \GSM$ and $\SO(10) \to G_{3221} \to \GSM$, the intermediate one-loop Weinberg--Hall matching shifts~\cite{Weinberg1980,Hall1981} telescope identically to $-(8, 6, 5)/(12\pi) = -(8, 8, 8)/(12\pi) + (0, 2, 3)/(12\pi)$ (matching $\alpha_i^{-1,\overline{\mathrm{DR}}}(M_Z) = \alpha_i^{-1,\overline{\mathrm{MS}}}(M_Z) - C_2(G_i)/(12\pi)$ identically, with opposite-sign negative control). Finally, the colour diagonal two-loop entry reverses sign cleanly between breaking chains: $B_{4C, 4C} > 0$ across all three $G_{422}$ models ($643/6$, $643/6$, $289/2$) versus $B_{3C, 3C} = -26 < 0$ across all four $G_{3221}$ models.
+\end{enumerate}
+\leanrefs{\leanref{Physics/TwoLoopSO10G422G3221RGAndProtonDecay.lean}{irrepBeta2Mat\_reciprocity}, \leanref{Physics/TwoLoopSO10G422G3221RGAndProtonDecay.lean}{mvBeta2\_killing\_reciprocity}, \leanref{Physics/TwoLoopSO10G422G3221RGAndProtonDecay.lean}{casimir\_dynkin\_all\_factors}, \leanref{Physics/TwoLoopSO10G422G3221RGAndProtonDecay.lean}{sm\_exact\_beta\_and\_yukawa}, \leanref{Physics/TwoLoopSO10G422G3221RGAndProtonDecay.lean}{g422\_models\_exact\_beta}, \leanref{Physics/TwoLoopSO10G422G3221RGAndProtonDecay.lean}{g3221\_models\_exact\_beta}, \leanref{Physics/TwoLoopSO10G422G3221RGAndProtonDecay.lean}{all\_eight\_systems\_killing\_reciprocity}, \leanref{Physics/TwoLoopSO10G422G3221RGAndProtonDecay.lean}{su4\_leptoquark\_casimir\_deficit}, \leanref{Physics/TwoLoopSO10G422G3221RGAndProtonDecay.lean}{rg\_structural\_negative\_controls}, \leanref{Physics/TwoLoopSO10G422G3221RGAndProtonDecay.lean}{weinberg\_hall\_telescoping}, \leanref{Physics/TwoLoopSO10G422G3221RGAndProtonDecay.lean}{two\_loop\_sign\_contrast\_and\_cited\_b5\_order}, \leanref{Physics/TwoLoopSO10G422G3221RGAndProtonDecay.lean}{two\_loop\_so10\_g422\_g3221\_rg\_and\_proton\_decay\_headline}}
+\end{theorem}
+
+\begin{proof}
+For~(2), each matter irrep $R$ contributes to $B_{ij}$ ($i \ne j$) the product $w_C \cdot \mathrm{mult} \cdot \bigl(\prod_{k \ne i} d(R_k)\bigr) S_2(R_i) C_2(R_j)$; multiplying by $\dim(G_i)$ and substituting $\dim(G_i) S_2(R_i) = d(R_i) C_2(R_i)$ produces the symmetric expression $w_C \cdot \mathrm{mult} \cdot \bigl(\prod_k d(R_k)\bigr) C_2(R_i) C_2(R_j)$, invariant under $i \leftrightarrow j$. Parts~(1), (3), and~(4) follow by direct rational evaluation in the linked Lean certificate. (Outside Lean's exact $\QQ$ scope, externally computed Arb two-loop ODE benchmarks show that this $B_{4C,4C} > 0$ vs.\ $B_{3C,3C} = -26 < 0$ contrast drives a qualitative proton-decay shift: for example, $B_5$ satisfies the Super-Kamiokande bound $\log_{10}(M_U/\mathrm{GeV}) \ge 15.5$ at one loop ($15.7594$) yet drops below it at two loops ($15.3544 < 15.5$).)
+\end{proof}
+
+\subsection{Order-\texorpdfstring{$2$}{2} chiral no-go, order-\texorpdfstring{$3$}{3} \texorpdfstring{$E_6' \times A_2(D)$}{E6' x A2(D)} three-generation projection, baryon triality \texorpdfstring{$B_3$}{B3}, and \texorpdfstring{$\Gamma_3^{\mathrm{pw}}$}{Gamma3pw}}
+\label{sec:chiral-gamma-pw}
+
+Inside $E_8$, the order-$432$ phase-ladder group $\Gamma_3 = (\ZZ/3\ZZ)^3 \rtimes (Q_8 \times C_2)$ constructed in Proposition~\ref{prop:joint-galois-ladder} contains involutions---such as the three exchanges and their central-twist product $R_{\mathrm{elt}}$---that exchange a chiral spinor sector $S_{16}$ with its conjugate $S_{\overline{16}}$. More generally, any order-$2$ grading fails to separate a complex representation from its conjugate, because $-1 \equiv +1 \pmod 2$. Order~$3$ is the unique minimal cyclic order that breaks self-conjugacy---and inside $E_8$, an exhaustive classification of all affine Kac order-$3$ gradings~\cite{90KacInfiniTGV} shows that $K_1 = E_6' \times A_2(D)$ is the \emph{unique} chiral, $\SU(5)^3$-anomaly-free choice, forcing three generations $N_g = 3$.
+
+\begin{proposition}[Chiral index obstruction and index-$2$ chiral subgroup]
+\label{prop:chiral-index-subgroup}
+\leavevmode
+\begin{enumerate}
+  \item If a finite permutation involution $R$ ($R^2 = 1$) satisfies $x \in S_{16} \iff R(x) \in S_{\overline{16}}$ on finite sets $S_{16}, S_{\overline{16}}$, then $|S_{16}| = |S_{\overline{16}}|$ and the chiral index $|S_{16}| - |S_{\overline{16}}|$ vanishes. Likewise, for any finite set $\iota$ with involution $\theta$, antisymmetric $\ZZ/2\ZZ$-grading $g(\theta x) = -g(x)$, and chirality predicate swapped by $\theta$, the odd eigenspace $g = 1$ is strictly self-conjugate with chiral index $0$.
+  \item For any finite group $G$ equipped with a nontrivial chirality character $\chi : G \to \{\pm 1\}$, the chirality-preserving kernel $\ker\chi$ has exact index $2$ ($|G| = 2|\ker\chi|$). In particular, passing from $\Gamma_3$ ($|\Gamma_3| = 432$) to its chiral subgroup $\Gamma_3^+$ removes the swapping coset ($|\Gamma_3^+| = 216 = 27 \cdot 8$), containing the order-$72$ pointwise stabiliser $\Gamma_3^{\mathrm{pw}} = C_3^2 \rtimes Q_8$ ($72 = 9 \cdot 8$).
+\end{enumerate}
+\leanrefs{\leanref{Physics/E8BaseFibreSeparationAndBianchi.lean}{finite\_group\_chirality\_index\_zero}, \leanref{Physics/E8BaseFibreSeparationAndBianchi.lean}{chiral\_subgroup\_index\_two}, \leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{order2\_chiral\_index\_zero}}
+\end{proposition}
+
+\begin{proof}
+In~(1), $R$ (respectively $\theta$ restricted to $g = 1$, since $-1 = 1$ in $\ZZ/2\ZZ$) gives a bijection between chiral and anti-chiral states, forcing equal cardinalities. In~(2), any nontrivial homomorphism into the two-element group is surjective, so $|G/\ker\chi| = 2$ and $|G| = 2|\ker\chi|$.
+\end{proof}
+
+To see why order~$3$ escapes Proposition~\ref{prop:chiral-index-subgroup}(1) and what it produces on the $240$ roots of $E_8$, introduce the simple roots $s_0 = (2, 0, -2, 0, 0, 0, 0, 0)$, $s_1 = (0, 2, 2, 0, 0, 0, 0, 0)$ of $A_2(D)$ in the $2\times$-scaled $\ZZ^8$ model, the Kac-label-$3$ dominant coweight $v_3 = s_0 + 2s_1 = (2, 4, 2, 0, 0, 0, 0, 0)$ (with $\omega_7 = -v_3$), and the two Kac-label-$2$ control vectors $\omega_8 = (-2, -2, 0, 0, 0, 0, 0, 0)$ and $\omega_1 = (-2, -2, -2, 0, 0, 0, 0, 2)$.
+
+\begin{theorem}[Minimal order-$3$ separation and exact $240$-root $E_8 \to E_6' \times A_2(D)$ chiral $3 \times 27$ projection]
+\label{thm:order3-e6-a2-chiral}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Universal $\ZZ/m\ZZ$ parity dichotomy and unique minimality of $m = 3$.} For all $m \ge 1$ and $r \in \ZZ/m\ZZ$, $r = -r \iff 2r = 0$: odd $m$ has zero nontrivial self-conjugate residues, while even $m$ has the unique residue $m/2$. Consequently, $m = 3$ is the unique minimal cyclic order $m \ge 2$ admitting a nontrivial conjugate pair $r \ne 0$, $r \ne -r$, separated in $\CC$ by $\|\omega - \omega^2\| = \sqrt{3}$ for $\omega = \ee^{2\pi\ii/3}$.
+  \item \emph{Exact $240$-root Kac-label-$3$ grading of $E_8$.} With $\langle u, v \rangle_{E_8} = \langle u, v \rangle_4 / 4$, the vector $v_3 = s_0 + 2s_1$ ($\langle v_3, v_3 \rangle_4 = 24$) grades all $240$ roots of $E_8$ inside $[-3, +3]$ with exact raw histogram
+  \[
+    (-3 : 2,\quad -2 : 27,\quad -1 : 54,\quad 0 : 74,\quad +1 : 54,\quad +2 : 27,\quad +3 : 2).
+  \]
+  Reducing modulo $3$ partitions the $240$ roots into:
+  \begin{itemize}
+    \item $\text{grade } 0$ ($78$ roots) $= 72\;(E_6') \sqcup 6\;(A_2(D))$, with all $72 \times 6 = 432$ cross inner products vanishing and closed under $E_8$ root sums;
+    \item $\text{grade } 1$ ($81$ roots) decomposing into three disjoint $E_6'$-invariant $27$-root slices at $A_2(D)$ weights $(-1, 1)$, $(0, -1)$, and $(1, 0)$, containing \emph{zero} conjugate roots ($\alpha \in \text{grade } 1 \implies -\alpha \notin \text{grade } 1$, chiral index $+3$); and
+    \item $\text{grade } 2$ ($81$ roots) $= -\text{grade } 1$ (swapped with $\text{grade } 1$ under $v_3 \mapsto \omega_7 = -v_3$, flipping the chiral index to $-3$).
+  \end{itemize}
+  Moreover, the order-$3$ $A_2(D)$ Weyl element $r_{s_0} r_{s_1}$ acts on $\ZZ^8$ as $(x_0, x_1, x_2, \dots) \mapsto (-x_1, -x_2, x_0, \dots)$ and permutes the three $27$-slices transitively: $(-1, 1) \mapsto (0, -1) \mapsto (1, 0) \mapsto (-1, 1)$.
+  \item \emph{Kac-label-$2$ vector-like negative controls.} Grading the same $240$ roots modulo $2$ by $\omega_8$ ($E_7 \times A_1$: $\text{grade } 0 = 128 = 126 + 2$, $\text{grade } 1 = 112 = 56_{-1} + 56_{+1}$) or by $\omega_1$ ($D_8$: $\text{grade } 0 = 112$, $\text{grade } 1 = 128 = 64_{-1} + 64_{+1}$) yields strictly negation-closed odd eigenspaces ($\chi = 0$).
+\end{enumerate}
+\leanrefs{\leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{zmod\_self\_conj\_iff}, \leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{zmod\_self\_conj\_parity\_dichotomy}, \leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{m3\_unique\_minimal\_conjugate\_pair}, \leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{zmod\_conjugacy\_census\_1\_to\_6}, \leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{omega\_primitive\_cube\_root\_separation}, \leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{kac\_vectors\_and\_a2d\_basics}, \leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{kac3\_raw\_histogram\_240}, \leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{kac3\_mod3\_partition\_and\_chiral\_slices}, \leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{e6p\_a2d\_orthogonality\_closure\_and\_3cycle}, \leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{kac2\_controls\_e7a1\_and\_d8\_self\_conjugate}}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is immediate from $r = -r \iff 2r = 0$ in $\ZZ/m\ZZ$ and $\omega - \omega^2 = \ii\sqrt{3}$. In~(2), the $240$-root histogram, mod-$3$ partition ($74 + 2 + 2 = 78$, $54 + 27 = 81$, $54 + 27 = 81$), and three $27$-root $A_2(D)$-weight slices are checked directly on the $240$ roots in the linked Lean certificate; since $\langle v_3, -\alpha \rangle = -\langle v_3, \alpha \rangle$, negating any grade-$1$ root lands in grade~$2$ (never grade~$1$), while every $r \in E_6'$ satisfies $\langle s_0, r \rangle = \langle s_1, r \rangle = 0$ and hence preserves all three $A_2(D)$ weights under root addition. Composing the reflections in $s_0$ and $s_1$ gives $(-x_1, -x_2, x_0, x_3, \dots, x_7)$, whose cube is the identity and which maps $(w_0, w_1) \mapsto (-w_0 - w_1, w_0)$, cycling the three weights transitively. Part~(3) follows identically because $-1 \equiv +1 \pmod 2$.
+\end{proof}
+
+Theorem~\ref{thm:order3-e6-a2-chiral} exhibited one order-$3$ grading of $E_8$; we now prove that it is the \emph{only} chiral, $\SU(5)^3$-anomaly-free primitive order-$3$ grading of $E_8$ in Kac's complete classification~\cite{90KacInfiniTGV}, and contrast this elliptic order-$3$ torsion against the bare non-invertible positive return monoid $\{L, R\}^*$.
+
+\begin{theorem}[Complete Kac order-$3$ classification of $E_8$, uniqueness of $K_1 = E_6 \times A_2$, and return-monoid contrast]
+\label{thm:kac3-uniqueness-return-monoid}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Exhaustive Kac order-$3$ census of affine $\widetilde{E}_8$.} On the affine $\widetilde{E}_8$ Dynkin diagram with Kac marks $a = (1, 2, 3, 4, 5, 6, 4, 2, 3)$ ($\sum_{i=0}^8 a_i = 30$, $\sum_i a_i \alpha_i = 0$, $\det C_{\mathrm{fin}} = 1$, $C_{\mathrm{aff}} a = 0$), the integer equation $\sum_{i=0}^8 a_i s_i = 3$ ($s_i \in \NN$) has exactly $5$ solutions: the non-primitive $(3, 0, \dots, 0)$ and exactly $4$ pairwise distinct primitive solutions evaluated directly across all $240$ roots of $E_8$:
+  \begin{itemize}
+    \item $K_1$ ($s_2 = 1$, $E_6 \times A_2$): $78 / 81 / 81$ roots ($\dim\frakg_0 = 86$); $\SO(10)$ content $3\cdot 16 \oplus 3\cdot 10 \oplus 3\cdot 1$ (net $+3$); $\SU(5)$ content $3\cdot 10 \oplus 3\cdot 5 \oplus 6\cdot \bar 5 \oplus 6\cdot 1$ ($N_{10} - N_{\overline{10}} = N_{\bar 5} - N_5 = +3$, $A(\SU(5)^3) = 0$); with nonzero flavour cubic anomaly $A(\SU(3)_F^3) = +27$ on $(27, 3) \subset \frakg_1$ (and $-27$ on $\frakg_2$);
+    \item $K_2$ ($s_8 = 1$, $A_8 = \SU(9)$): $72 / 84 / 84$ roots ($\dim\frakg_0 = 80$); $\Lambda^3(9) = 4\cdot 10 \oplus \overline{10} \oplus 6\cdot 5 \oplus 4\cdot 1$ has $N_{10} - N_{\overline{10}} = +3$ yet $N_{\bar 5} - N_5 = -6$ and nonzero cubic anomalies $A(\SU(5)^3) = A(\SU(9)^3) = +9 \ne 0$ (verified directly via $\sum_{i<j<k}(h_i + h_j + h_k)^3 = -54 = -6 \cdot 9$); moreover, no $A_n$ diagram contains a $D_4$ star, ruling out $\SO(10) \subset A_n$;
+    \item $K_3$ ($s_0 = s_1 = 1$, $E_7 \times \Ugrp(1)$): $126 / 57 / 57$ roots ($\dim\frakg_0 = 134$); vector-like $\SO(10)$ content $16 \oplus \overline{16} \oplus 2\cdot 10 \oplus 5\cdot 1$ (net $0$, $\sum Q = 54$, $\sum Q^3 = 48$);
+    \item $K_4$ ($s_0 = s_7 = 1$, $D_7 \times \Ugrp(1)$): $84 / 78 / 78$ roots ($\dim\frakg_0 = 92$); vector-like $\SO(10)$ content $2\cdot 16 \oplus 2\cdot \overline{16} \oplus 10 \oplus 4\cdot 1$ (net $0$, $\sum Q = 36$, $\sum Q^3 = -48$).
+  \end{itemize}
+  Hence, among all four primitive order-$3$ gradings of $E_8$, $K_1 = E_6 \times A_2$ is the \emph{unique} chiral ($N_{10} - N_{\overline{10}} = N_{\bar 5} - N_5 \ne 0$), $\SU(5)^3$-anomaly-free grading, forcing $N_g = 3$ (while leaving the $\SU(3)_F^3 = +27$ flavour anomaly visible).
+  \item \emph{Return-monoid contrast: why order-$3$ torsion requires inversion.} On the positive unimodular return monoid $\{L, R\}^*$ generated by $L = \bigl(\begin{smallmatrix} 1 & 0 \\ 1 & 1 \end{smallmatrix}\bigr)$ and $R = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)$, evaluation $w \mapsto \mathrm{eval}_{LR}(w)$ is injective across \emph{all} word lengths (a free monoid), with $\det = 1$, non-negative entries, and $\tr(w) \ge 2$ for every word $w$---hence zero elliptic elements. On the $\fraksl_2(\ZZ)$ Killing basis $(H, E, F)$ (Gram determinant $-2$, signature $(2, 1)$), every $w \in \{L, R\}^*$ fixes $X_w = 2w - \tr(w)I$ with $\tr(X_w^2) = 2(\tr(w)^2 - 4) \ge 0$ (null or spacelike, never timelike). Only after adjoining inversion to reach $\SL_2(\ZZ)$ ($R^{-1} L R^{-1} = L R^{-1} L = S$, $S^2 = -I$) do the elliptic order-$3$ elements $U = SR$ and $U' = RS$ ($U^3 = (U')^3 = -I$, $\tr U = 1$) appear, fixing the \emph{timelike} vector $X_U = H + 2E - 2F$ ($\tr(X_U^2) = -6 < 0$). Independently, the non-invertible binary-shift monoid $\{A_0, A_1\}^*$ is likewise free at all word lengths with $\det(w) = 2^{|w|}$.
+\end{enumerate}
+\leanrefs{\leanref{Physics/Kac3E8UniquenessAndReturnMonoid.lean}{affine\_e8\_marks\_null\_relation\_and\_coweights}, \leanref{Physics/Kac3E8UniquenessAndReturnMonoid.lean}{kac3\_exhaustive\_classification}, \leanref{Physics/Kac3E8UniquenessAndReturnMonoid.lean}{kac3\_five\_solutions\_distinct}, \leanref{Physics/Kac3E8UniquenessAndReturnMonoid.lean}{kac3\_four\_gradings\_root\_counts\_240}, \leanref{Physics/Kac3E8UniquenessAndReturnMonoid.lean}{an\_has\_no\_d4\_star}, \leanref{Physics/Kac3E8UniquenessAndReturnMonoid.lean}{su9\_lambda3\_weight\_cube\_anomaly\_9}, \leanref{Physics/Kac3E8UniquenessAndReturnMonoid.lean}{kac3\_direct\_e8\_cubic\_anomalies}, \leanref{Physics/Kac3E8UniquenessAndReturnMonoid.lean}{kac3\_unique\_chiral\_anomaly\_free\_3gen}, \leanref{Physics/Kac3E8UniquenessAndReturnMonoid.lean}{evalLR\_det\_nonneg\_rowsums}, \leanref{Physics/Kac3E8UniquenessAndReturnMonoid.lean}{evalLR\_free\_monoid\_all\_length}, \leanref{Physics/Kac3E8UniquenessAndReturnMonoid.lean}{evalLR\_trace\_ge\_two\_no\_elliptic}, \leanref{Physics/Kac3E8UniquenessAndReturnMonoid.lean}{sl2z\_inversion\_collapse\_and\_braid}, \leanref{Physics/Kac3E8UniquenessAndReturnMonoid.lean}{adjoint\_so12\_killing\_dichotomy}, \leanref{Physics/Kac3E8UniquenessAndReturnMonoid.lean}{evalA\_free\_noninvertible\_all\_length}, \leanref{Physics/Kac3E8UniquenessAndReturnMonoid.lean}{kac3\_e8\_uniqueness\_and\_return\_monoid\_headline}}
+\end{theorem}
+
+\begin{proof}
+In~(1), since $a_i \ge 1$ and only $a_0 = 1$, $a_1 = a_7 = 2$, $a_2 = a_8 = 3$ satisfy $a_i \le 3$, all non-negative integer solutions to $\sum a_i s_i = 3$ have $s_3 = s_4 = s_5 = s_6 = 0$, reducing immediately to the five tuples $(3, 0, \dots)$, $(0, 0, 1, \dots)$, $(0, \dots, 0, 1)$, $(1, 1, 0, \dots)$, and $(1, 0, \dots, 1, 0)$. Evaluating the corresponding fundamental coweights $\omega_2^\vee, \omega_8^\vee, \omega_1^\vee, \omega_7^\vee$ across all $240$ roots yields the root partitions, $\SO(10)/\SU(5)$ branchings, and cubic weight sums directly; $K_3, K_4$ have net chiral index $0$, while $K_2$ has $A(\SU(5)^3) = +9 \ne 0$, leaving $K_1$ unique. In~(2), induction on word length tracks strict inequalities between the row sums of $L w$ and $R w$ (since $L$ strictly increases row $2$ over row $1$ while $R$ strictly increases row $1$ over row $2$), proving injectivity across all lengths; every entry of $w \in \{L, R\}^*$ is a non-negative integer with diagonal entries $\ge 1$, giving $\tr(w) \ge 2$ and $\tr(X_w^2) = 2(\tr(w)^2 - 4) \ge 0$, whereas direct matrix multiplication checks $S = R^{-1} L R^{-1}$, $U = SR$, and $\tr(X_U^2) = -6 < 0$.
+\end{proof}
+
+Figure~\ref{fig:kac3-e8-and-24cell} visualises the four primitive order-$3$ Kac deletions on the affine $\widetilde{E}_8$ Dynkin diagram alongside the exact $24$-cell $D_4$ torus descent and base--fibre separation established above.
+
+\input{figures/fig-kac3-e8-and-24cell}
+
+Independently of the $E_8$ root system, the same order-$3$ arithmetic constrains the number of Standard Model fermion generations $N_g$ through Ib\'a\~nez--Ross discrete gauge anomaly cancellation~\cite{IbanezRoss1991,IbanezRoss1992}.
+
+\begin{proposition}[Ib\'a\~nez--Ross baryon triality $B_3$ and generation divisibility $3 \mid N_g$]
+\label{prop:ibanez-ross-b3}
+Assign $\ZZ/3\ZZ$ baryon-triality charges $B_3 = (0, 2, 1, 2, 2, 0;\, 1, 2) \pmod 3$ to $(Q, u^c, d^c, L, e^c, \nu^c;\, H_u, H_d)$.
+\begin{enumerate}
+  \item \emph{Selection rules and proton stability.} All Yukawa couplings ($Q u^c H_u$, $Q d^c H_d$, $L e^c H_d$, $L \nu^c H_u$), the $\mu$-term ($H_u H_d$), and the Weinberg neutrino operator ($L^2 H_u^2$) vanish modulo~$3$, whereas all $\Delta B = 1$ proton-decay operators are strictly forbidden ($Q^3 L \equiv 2$, $u^c u^c d^c e^c \equiv 1$, $u^c d^c d^c \equiv 1 \pmod 3$). Shifting $H_u \mapsto H_u + 1$ immediately breaks $Q u^c H_u$.
+  \item \emph{Exact anomaly divisibility $3 \mid N_g$.} For $N_g \in \NN$ generations, the discrete gauge, gravitational, and cubic anomaly sums evaluate to
+  \[
+    A_{33} = 3 N_g, \qquad A_{22} = 2 N_g, \qquad A_{\mathrm{grav}} = 15 N_g, \qquad A_{ZZZ} = 51 N_g,
+  \]
+  where $A_{ZZZ} \bmod 9$ is strictly invariant under integer representative shifts $q_i \mapsto q_i + 3k_i$. Consequently, each of $A_{22} \equiv 0 \pmod 3$, simultaneous linear cancellation, Green--Schwarz universality $A_{33} \equiv A_{22} \equiv A_{\mathrm{grav}} \pmod 3$, and cubic cancellation $A_{ZZZ} \equiv 0 \pmod 9$ holds if and only if $3 \mid N_g$.
+  \item \emph{Full $\ZZ_3^2$ classification.} Across all $9$ Yukawa-preserving $\ZZ_3^2$ charge assignments without $\nu^c$, all $9$ cancel anomalies if and only if $3 \mid N_g$, whereas only the trivial assignment $(0, 0)$ survives whenever $3 \nmid N_g$.
+\end{enumerate}
+\leanrefs{\leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{b3\_selection\_rules\_and\_proton\_stability}, \leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{anomAZZZ\_shift\_invariant\_mod9}, \leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{ibanez\_ross\_b3\_anomaly\_iff\_dvd3}, \leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{ibanez\_ross\_full\_z3sq\_classification}, \leanref{Physics/Order3E6A2ChiralThreeGenAndOrder2NoGo.lean}{order3\_e6\_a2\_chiral\_3gen\_and\_order2\_nogo\_headline}}
+\end{proposition}
+
+\begin{proof}
+Part~(1) is immediate mod-$3$ arithmetic. In~(2), expanding $(q_i + 3k_i)^3 - q_i^3 = 9(q_i^2 k_i + 3 q_i k_i^2 + 3 k_i^3)$ makes $A_{ZZZ} \bmod 9$ shift-invariant; substituting the $B_3$ charges gives $2\cdot 0 + 2 + 1 = 3$, $3\cdot 0 + 2 = 2$, $6\cdot 0 + 3\cdot 2 + 3\cdot 1 + 2\cdot 2 + 2 = 15$, and $3\cdot 8 + 3\cdot 1 + 2\cdot 8 + 8 = 51$, and since $\gcd(2, 3) = 1$ and $51 = 3 \cdot 17$, both $2 N_g \equiv 0 \pmod 3$ and $51 N_g \equiv 0 \pmod 9$ are equivalent to $3 \mid N_g$. Part~(3) checks all nine pairs $(a, b) \in (\ZZ/3\ZZ)^2$ directly.
+\end{proof}
+
+Whereas the Kac-label-$3$ grading of Theorems~\ref{thm:order3-e6-a2-chiral} and~\ref{thm:kac3-uniqueness-return-monoid} projects out three chiral $27$s inside $E_6' \times A_2(D)$, the unweighted $128$ spinor roots of $D_8 \subset E_8$ decompose as $4 \cdot 16 + 4 \cdot \overline{16}$, giving the spinor $16$ a four-dimensional multiplicity space. To model how the order-$72$ pointwise stabiliser $\Gamma_3^{\mathrm{pw}} = C_3^2 \rtimes Q_8 \subset \Gamma_3^+$ from Propositions~\ref{prop:joint-galois-ladder} and~\ref{prop:chiral-index-subgroup}(2) acts on this four-dimensional multiplicity space $M_{16}$, work over the Eisenstein integer ring $\ZZ[\omega]$ ($\omega^2 = -1 - \omega$, $\omega^3 = 1$) and define the four $4 \times 4$ monomial matrices (noting that the two linked Lean certificates use equivalent $Q_8$ presentations conjugate under $D = \diag(-1, 1, 1, 1)$):
+\[
+  h_1 = \diag(\omega^2, \omega^2, \omega, \omega), \qquad
+  h_5 = \diag(\omega, \omega^2, \omega^2, \omega),
+\]
+\[
+  U = \begin{pmatrix} 0 & 0 & 0 & -1 \\ 0 & 0 & -1 & 0 \\ 0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 0 \end{pmatrix}, \qquad
+  V = \begin{pmatrix} 0 & -1 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & -1 \\ 0 & 0 & 1 & 0 \end{pmatrix}.
+\]
+
+\begin{theorem}[Irreducibility of $\Gamma_3^{\mathrm{pw}} = C_3^2 \rtimes Q_8$ on $M_{16}$ and $Q_8 \times S_3$ decomposition]
+\label{thm:gamma-pw-irred}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Faithful semidirect action.} The diagonal generators $h_1, h_5$ commute, have order $3$, and realise the four distinct, pairwise orthonormal $C_3^2$ eigencharacters $\{(\omega^2,\omega),\, (\omega^2,\omega^2),\, (\omega,\omega^2),\, (\omega,\omega)\}$. The matrices $U, V$ generate $Q_8$ ($U^2 = V^2 = -I$, $UV = -VU$) and conjugate $C_3^2$ via
+  \[
+    U h_1 (-U) = h_1^2, \quad U h_5 (-U) = h_5, \qquad V h_1 (-V) = h_1, \quad V h_5 (-V) = h_5^2,
+  \]
+  so $V_4 = Q_8/\{\pm I\}$ permutes the four eigenlines transitively and the $72$ matrices $h_1^a h_5^b q$ ($a, b \in \ZZ/3\ZZ$, $q \in Q_8$) form a faithful representation of $\Gamma_3^{\mathrm{pw}} = C_3^2 \rtimes Q_8$ on $M_{16}$.
+  \item \emph{Subgroup reducibility vs.\ semidirect irreducibility.} Let $\chi_{M_{16}}(g) = \tr(g)$ be the character of $M_{16}$. Its exact squared norms are
+  \[
+    \langle \chi_{M_{16}}, \chi_{M_{16}} \rangle_{C_3^2} = \frac{36}{9} = 4, \qquad
+    \langle \chi_{M_{16}}, \chi_{M_{16}} \rangle_{Q_8} = \frac{32}{8} = 4, \qquad
+    \langle \chi_{M_{16}}, \chi_{M_{16}} \rangle_{\Gamma_3^{\mathrm{pw}}} = \frac{72}{72} = 1.
+  \]
+  Thus $M_{16}$ splits into four one-dimensional lines under $C_3^2$ and into $2 \oplus 2$ under $Q_8$ (with $\langle \chi_{M_{16}}, \chi_{1_a} \rangle_{Q_8} = 0$, $\langle \chi_{M_{16}}, \chi_2 \rangle_{Q_8} = 2$), yet is \emph{irreducible} as a four-dimensional representation of $\Gamma_3^{\mathrm{pw}}$.
+  \item \emph{$Q_8 \times S_3$ companion.} On the order-$48$ product $Q_8 \times S_3$, the $4$-dimensional tensor representation $2 \otimes 2_{\mathrm{std}}$ is likewise irreducible ($\langle \chi, \chi \rangle_{Q_8 \times S_3} = 1$), and its endomorphism space carries multiplicity $1$ on each of the $12$ irreducible products $\{1, 1_i, 1_j, 1_k\} \times \{1, \sgn, 2_{\mathrm{std}}\}$.
+\end{enumerate}
+\leanrefs{\leanref{Physics/E8BaseFibreSeparationAndBianchi.lean}{gamma\_pw\_semidirect\_and\_irreducibility}, \leanref{Physics/SO10AnomaliesAndGenerationAction.lean}{gamma\_pw\_semidirect\_faithful}, \leanref{Physics/SO10AnomaliesAndGenerationAction.lean}{gamma\_pw\_q8\_c3sq\_characters}, \leanref{Physics/SO10AnomaliesAndGenerationAction.lean}{q8\_times\_s3\_character\_decomp}}
+\end{theorem}
+
+\begin{proof}
+Direct $4 \times 4$ matrix multiplication over $\ZZ[\omega]$ verifies the $Q_8$ relations and the conjugation identities on $h_1, h_5$. Because $U, V, UV$ are off-diagonal monomial matrices with zero trace, every element of $\Gamma_3^{\mathrm{pw}}$ outside the $18$-element diagonal subgroup $C_3^2 \times \{\pm I\}$ has $\chi_{M_{16}}(g) = 0$. On $C_3^2$, the four diagonal characters are pairwise distinct and hence orthonormal, giving $\sum_{p \in C_3^2} |\chi_{M_{16}}(p)|^2 = 4 \cdot 9 = 36$. Multiplying by $-I$ negates the trace and preserves $|\chi_{M_{16}}|^2$, so $\sum_{g \in \Gamma_3^{\mathrm{pw}}} |\chi_{M_{16}}(g)|^2 = 2 \cdot 36 = 72 = |\Gamma_3^{\mathrm{pw}}|$. By Schur orthogonality, $\langle \chi_{M_{16}}, \chi_{M_{16}} \rangle_{\Gamma_3^{\mathrm{pw}}} = 1$, proving irreducibility. On $Q_8$, only $\pm I$ have nonzero trace ($\pm 4$), giving $\sum_{q \in Q_8} |\chi_{M_{16}}(q)|^2 = 16 + 16 = 32$ and $\langle \chi_{M_{16}}, \chi_{M_{16}} \rangle_{Q_8} = 4$, matching $M_{16} \cong 2 \oplus 2$. The $Q_8 \times S_3$ character inner products follow identically from the $2 \times 2$ standard representation of $S_3$.
+\end{proof}
+
+This finishes the $E_8$ chiral generation structure; we now trace the cubic Yukawa couplings carried by the three chiral $27$s of $E_6'$.
+
+\subsection{\texorpdfstring{$E_6$}{E6} cubic Yukawa selection, \texorpdfstring{$\Gamma(3) \cong A_4$}{Gamma(3) = A4} orbifold hierarchy, and Jarlskog CP violation}
+\label{sec:e6-yukawas-cp}
+
+Once the order-$3$ Kac grading of Theorem~\ref{thm:order3-e6-a2-chiral} isolates three chiral $27$s of $E_6'$, renormalisable Yukawa couplings come from the symmetric $E_6$ cubic invariant $27^3$. Three algebraic constraints govern the resulting three-generation mass matrices: first, gauge neutrality inside $27^3$ admits only Dirac Yukawas and forbids all singlet cubics; second, purely antisymmetric $\varepsilon_{ijk}$ contractions across the three generations are algebraically incapable of producing a non-degenerate three-family hierarchy; third, lifting flavour couplings to the level-$3$ finite modular group $\Gamma(3) \cong A_4$ near the orbifold point $\tau = \omega = \ee^{2\pi\ii/3}$~\cite{Feruglio2019} naturally generates a $1 : |\delta| : |\delta|^2$ hierarchy while sharply separating CP-conserving shared-spurion textures from genuinely CP-violating modular triplets~\cite{85JarCommut}.
+
+\begin{proposition}[$E_6$ $27^3$ cubic selection and skew-symmetric $\varepsilon_{ijk}$ Yukawa no-go]
+\label{prop:e6-cubic-skew-nogo}
+\leavevmode
+\begin{enumerate}
+  \item \emph{$\SO(10) \times \Ugrp(1)_\psi$ and $\SU(5) \times \Ugrp(1)_\chi \times \Ugrp(1)_\psi$ cubic selection.} On $27 = 16_1 \oplus 10_{-2} \oplus 1_4$, $\sum\dim = 27$, $\tr Q_\psi = \tr Q_\psi^3 = \sum T_i Q_\psi = 0$, and $\tr Q_\psi^2 = 72$ (broken immediately if $1_4 \mapsto 1_3$); out of $10$ unordered cubic triples, exactly $2$ are $\Ugrp(1)_\psi$-neutral: $16 \cdot 16 \cdot 10$ and $10 \cdot 10 \cdot 1$. Refining to $\SU(5) \times \Ugrp(1)_\chi \times \Ugrp(1)_\psi$ gives $\tr Q_\chi = \tr(Q_\chi Q_\psi) = 0$ and canonical normalisation ratio $\tr Q_\chi^2 / \tr Q_\psi^2 = 120/72 = 5/3$; out of $56$ unordered triples, exactly $4$ survive---$10 \cdot 10 \cdot 5$, $10 \cdot \bar 5 \cdot \bar 5$, $\bar 5 \cdot 1_{\nu^c} \cdot 5$, and $5 \cdot \bar 5 \cdot 1_S$---while all four singlet triples $1 \cdot 1 \cdot 1$ are forbidden.
+  \item \emph{General skew-symmetric $\varepsilon_{ijk}$ no-go.} Over any commutative ring $R$, the $3 \times 3$ skew-symmetric matrix $A = \mathrm{skew}(a, b, c)$ ($A^\top = -A$) satisfies $\det A = 0$, $A w = 0$ for $w = (c, -b, a)$, and $\chi_A(X) = X(X^2 + a^2 + b^2 + c^2)$. Over $\CC$, setting $s = |a|^2 + |b|^2 + |c|^2$, its Gram matrix satisfies
+  \[
+    A^\dagger A = s I - w w^\dagger, \qquad
+    \chi_{A^\dagger A}(X) = X(X - s)^2,
+  \]
+  forcing a strictly degenerate singular-value spectrum $(\sqrt{s}, \sqrt{s}, 0)$ for every nonzero complex triple $(a, b, c) \in \CC^3$. By contrast, the diagonal symmetric control $\diag(2, 3, 6)$ has Gram characteristic polynomial $(X - 4)(X - 9)(X - 36)$ with three distinct squared singular values (versus $X(X - 49)^2$ for $\mathrm{skew}(2, 3, 6)$).
+\end{enumerate}
+\leanrefs{\leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{so10\_dim\_and\_anomalies}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{so10\_qpsi\_shift\_control}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{so10\_cubic\_classification}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{su5\_dim\_traces\_and\_norm\_ratio}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{su5\_cubic\_classification}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{skewMat\_algebraic\_nogo}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{skewMat\_conjTranspose\_mul\_and\_charpoly}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{skewMat\_complex\_spectrum}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{skewMat\_236\_vs\_sym\_control}}
+\end{proposition}
+
+\begin{proof}
+Part~(1) is verified exhaustively over the $10$ and $56$ unordered triples in the linked Lean certificate. For~(2), expanding the $3 \times 3$ determinant gives $\det A = 0$ and $Aw = 0$; direct multiplication verifies $(A^\dagger A)_{ij} = s\delta_{ij} - w_i \bar w_j$, whose eigenvalues are $0$ (along $w$) and $s$ with multiplicity $2$ (on $w^\perp$), yielding $\chi_{A^\dagger A}(X) = X(X - s)^2$.
+\end{proof}
+
+To evade the skew-symmetric no-go of Proposition~\ref{prop:e6-cubic-skew-nogo}(2) without introducing arbitrary free parameters, consider the standard three-dimensional triplet representation of $\Gamma(3) \cong A_4$ generated by $(\rho_S)_{ij} = -\tfrac{1}{3}\delta_{ij} + \tfrac{2}{3}(1 - \delta_{ij})$ and $\rho_T = \diag(1, \omega, \omega^2)$~\cite{Feruglio2019}. Define the Jarlskog CP invariant of two $3 \times 3$ Hermitian mass-squared matrices $H_u, H_d$ by~\cite{85JarCommut}
+\[
+  J_{\mathrm{inv}}(H_u, H_d) = \ImPart\det\bigl([H_u, H_d]\bigr).
+\]
+
+\begin{theorem}[$\Gamma(3) \cong A_4$ $ST$-eigenbasis hierarchy and Jarlskog CP dichotomy]
+\label{thm:a4-orbifold-jarlskog}
+\leavevmode
+\begin{enumerate}
+  \item \emph{$A_4$ presentation, $ST$-eigenbasis, and nonlinear Cayley-disc constraint.} The triplet matrices obey $\rho_S^2 = \rho_T^3 = (\rho_S\rho_T)^3 = I$, and the explicit unitary matrix
+  \[
+    U_{ST} = \frac{1}{3}\begin{pmatrix} 2 & 2 & -1 \\ 2\omega & -\omega & 2\omega \\ -\omega^2 & 2\omega^2 & 2\omega^2 \end{pmatrix}
+  \]
+  diagonalises $\rho_{ST} = \rho_S\rho_T$ as $U_{ST}^\dagger \rho_{ST} U_{ST} = \diag(\omega^2, \omega, 1)$. Any $\omega^2$-eigenvector satisfies $Y_1 = \omega Y_0$ and $Y_2 = -\tfrac{1}{2}\omega^2 Y_0$. Under $Y' = U_{ST}^\dagger Y$, the Feruglio quadratic relation transforms covariantly as
+  \[
+    (Y'_1)^2 + 2 Y'_0 Y'_2 = \omega\bigl(Y_1^2 + 2 Y_0 Y_2\bigr),
+  \]
+  so in $\CC\llbracket X \rrbracket$, any Cayley-disc expansion $y_0 = a_0 + O(X)$, $y_1 = a_1 X + O(X^2)$, $y_2 = a_2 X^2 + O(X^3)$ solving $y_1^2 + 2 y_0 y_2 = 0$ with $a_0 \ne 0$ obeys $a_2 = -a_1^2/(2 a_0)$ (hence $a_1 \ne 0 \implies a_2 \ne 0$).
+  \item \emph{Orbifold Eisenstein identities and $1 : |\delta| : |\delta|^2$ hierarchy.} In the $ST$-eigenbasis, $E_4(U_{ST} Y') = (Y'_2)^2 + 2 Y'_0 Y'_1$; at $Y(\omega) = y_1(1, \omega, -\tfrac{1}{2}\omega^2)$, both the nonlinear constraint and $E_4(Y(\omega))$ vanish while $E_6(Y(\omega)) = \tfrac{27}{8} y_1^3$. The leading diagonal texture $M(\delta) = \diag(1, c_1 \delta, c_2 \delta^2)$ has Gram spectrum $(1, |c_1|^2|\delta|^2, |c_2|^2|\delta|^4)$; at $c_1 = 3/2$, $c_2 = 11/10$, and $\delta = 3/1000$, the hierarchy ratio satisfies $1/(c_2 \delta^2) > 10^5$ while $\sqrt{3}/2 + 3/1000 < 1$.
+  \item \emph{Jarlskog CP dichotomy: shared-spurion vanishing vs.\ complex $A_4$ triplet witness.} For all $3 \times 3$ Hermitian $H_u, H_d$, $\RePart\det([H_u, H_d]) = 0$, and $J_{\mathrm{inv}}(H_u, H_d) = 0$ for every real symmetric pair. More strongly, for \emph{all} real matrices $C_u, C_d \in \Mat_3(\RR)$ and \emph{every} complex diagonal spurion $D = \diag(d_0, d_1, d_2)$, setting $M_q = C_q D$ forces
+  \[
+    J_{\mathrm{inv}}(M_u M_u^\dagger,\, M_d M_d^\dagger) = 0
+    \qquad\text{and}\qquad
+    J_{\mathrm{inv}}(M_u^\dagger M_u,\, M_d^\dagger M_d) = 0.
+  \]
+  Likewise, every real $A_4$ circulant triplet Yukawa $Y_q = \diag(d_q)\,\mathrm{circ}(y_0, y_2, y_1)$ has $J_{\mathrm{inv}} = 0$. By contrast, evaluating on the constrained complex triplet $(y_0, y_1, y_2) = (1, 1 + \ii, -\ii)$ (satisfying $y_1^2 + 2 y_0 y_2 = 0$) with $d_u = (1, 2, 5)$ and $d_d = (3, 1, 7)$ yields
+  \[
+    J_{\mathrm{inv}}(Y_u^\dagger Y_u,\, Y_d^\dagger Y_d) = -109{,}549{,}440 \ne 0.
+  \]
+\end{enumerate}
+\leanrefs{\leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{a4\_presentation}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{uST\_unitary\_and\_diag\_rhoST}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{rhoST\_eigenvector\_omega\_sq}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{nonlinear\_constraint\_eigenbasis\_equiv}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{cayley\_disk\_a2\_relation}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{e4\_e6\_orbifold\_identities}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{orbifold\_hierarchy\_scaling\_and\_witness}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{jarlskog\_comm\_det\_re\_zero}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{real\_symm\_jarlskog\_zero}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{shared\_spurion\_jarlskog\_zero}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{a4\_triplet\_jarlskog\_real\_zero\_and\_complex\_witness}, \leanref{Physics/E6CubicYukawaAndOrbifoldHierarchy.lean}{e6\_cubic\_yukawa\_and\_orbifold\_hierarchy\_headline}}
+\end{theorem}
+
+\begin{proof}
+Parts~(1) and~(2) follow by direct $3 \times 3$ matrix algebra over $\ZZ[\omega]$, extracting the $X^2$-coefficient of $y_1^2 + 2 y_0 y_2 = 0$ in $\CC\llbracket X \rrbracket$, and checking $3 < (997/500)^2$ for $\sqrt{3}/2 + 3/1000 < 1$. In~(3), $K = [H_u, H_d]$ is skew-Hermitian ($K^\dagger = -K$), so $\overline{\det K} = (-1)^3 \det K = -\det K$ forces $\RePart\det K = 0$; when $H_u, H_d$ are real symmetric, $K$ is real skew-symmetric of odd dimension $3$ and hence $\det K = 0$. For $M_q = C_q D$, $M_q M_q^\dagger = C_q\,\diag(|d_i|^2)\,C_q^\top$ is already real symmetric; for $M_q^\dagger M_q$, factor $D = R P$ with real diagonal $R = \diag(|d_i|)$ and unitary diagonal $P$ ($P_{ii} = d_i/|d_i|$ for $d_i \ne 0$, else $1$), so $M_q^\dagger M_q = P^\dagger (R C_q^\top C_q R) P$, and unitary conjugation leaves $\det([H_u, H_d])$ strictly invariant, reducing again to the real symmetric case. The explicit complex triplet $(1, 1 + \ii, -\ii)$ satisfies $(1 + \ii)^2 + 2(1)(-\ii) = 0$ and gives $\det([Y_u^\dagger Y_u, Y_d^\dagger Y_d]) = -109{,}549{,}440\,\ii$.
+\end{proof}
+
+Push the single-modulus $\Gamma(3) \cong A_4$ analysis one step further around the orbifold point $\tau = \omega$: tracking exact symmetric ($Y_S$), skew-symmetric ($Y_A$), singlet-pairing ($P_1$), and triplet--singlet ($M_{A_4}$) contractions exposes four rigid CKM, seesaw, and PMNS obstructions---including exact CP conservation along the entire strong-CP line $\RePart\tau = -1/2$ that reappears in Section~\ref{sec:nobserver-cauchy-symplectic}.
+
+\begin{proposition}[$\Gamma(3) \cong A_4$ orbifold degeneracies, seesaw poles, exact $+2$ Jarlskog sign, and $\RePart\tau = -1/2$ CP conservation]
+\label{prop:a4-orbifold-obstructions}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Weight-$2/4/6$ $A_4$ covariance and determinant locks.} The symmetric and skew triplet contractions $Y_S(Y), Y_A(Y)$ and triplet--singlet Yukawa $M_{A_4}(Y)$ transform covariantly under $\rho_S, \rho_T$ ($\rho_S^\top M(\rho_S Y)\rho_S = M(Y)$, $\rho_T^\top M(\rho_T Y)\rho_T = M(Y)$ for $Y_S, Y_A$; $\rho_T^\top M_{A_4}(\rho_T Y) = M_{A_4}(Y)\diag(1, \omega, \omega^2)$), satisfy $\det Y_S(Y) = -2 E_6(Y)$ and $\det M_{A_4}(Y) = E_6(Y)$, and at $Y(\omega) = y_1(1, \omega, -\tfrac{1}{2}\omega^2)$ give weight-$4$ singlet $Y^{(4)}_{1'} = \tfrac{9}{4}\omega y_1^2$ and $ST$-eigenvalues $\omega$ (weight-$4$ triplet) and $1$ (weight-$6$ triplet), with sign-flip negative controls breaking $S$- and $T$-covariance.
+  \item \emph{Full-rank doubly-degenerate $Y_S(\omega)$ and orthogonal $M_{A_4}(\omega)$.} At $\tau = \omega$, the Gram matrix $Y_S(Y(\omega))\, Y_S(Y(\omega))^\dagger$ has exact characteristic polynomial
+  \[
+    \chi(X) = \left(X - \frac{9}{4}|y_1|^2\right)^{\!2}\!\bigl(X - 9|y_1|^2\bigr),
+  \]
+  full rank $3$ for $y_1 \ne 0$ with doubly-degenerate singular values $(\tfrac{3}{2}, \tfrac{3}{2}, 3)|y_1|$ (forcing $r_{\Delta m^2}(\omega) = 0$), while $M_{A_4}(Y(\omega))$ has mutually orthogonal columns of equal squared norm $\tfrac{9}{4}|y_1|^2$ and determinant $\tfrac{27}{8} y_1^3 \ne 0$.
+  \item \emph{$A_4$-invariant seesaw $g P_1$ vs.\ $T$-breaking $g I_3$.} The singlet matrix $P_1$ is strictly invariant under both $\rho_S$ and $\rho_T$, giving exact seesaw determinant $\det(Y_S(Y(\omega)) + g P_1) = -(g^3 + \tfrac{27}{4} y_1^3)$ (and $\chi_{P_1 Y_S(\omega)}(X) = X^3 - \tfrac{27}{4} y_1^3$). By contrast, $\rho_T^\top I_3 \rho_T \ne I_3$, so adding $g I_3$ breaks $T$-covariance for every $g \ne 0$, with characteristic polynomial $\chi_{Y_S(\omega)}(X) = X^3 + 3\omega^2 y_1 X^2 + \tfrac{27}{4}\omega y_1^2 X + \tfrac{27}{4} y_1^3$ and exact seesaw poles at $g = \tfrac{3}{2}\omega^2 y_1$ and $g = \tfrac{3}{4}(1 \pm \ii\sqrt{7})\omega^2 y_1$.
+  \item \emph{Exact $+2$ Jarlskog sign, left/right spurion vanishing, and $\RePart\tau = -1/2$ CP conservation.} For any $3 \times 3$ unitaries $U_u, U_d$ and real diagonals $d_u, d_d$ with $V = U_u^\dagger U_d$ and $\Delta_q = (d_{q,0} - d_{q,1})(d_{q,1} - d_{q,2})(d_{q,2} - d_{q,0})$,
+  \[
+    J_{\mathrm{inv}}(H_u, H_d) = +2\,\Delta_u \Delta_d\,\ImPart\!\bigl(V_{01} V_{12} \overline{V_{02}} \overline{V_{11}}\bigr)
+  \]
+  (verified against the $3 \times 3$ DFT unitary control giving $J_{\mathrm{CP}} = \sqrt{3}/18$ and $J_{\mathrm{inv}} = 4\sqrt{3}/3$). Both right-acting ($M_q = C_q D$) and left-acting ($M_q = D C_q$) real shared-spurion textures enforce $J_{\mathrm{inv}} = 0$ under both $M_q M_q^\dagger$ and $M_q^\dagger M_q$. More generally, if a unitary $P$ implements CP symmetry $P H_q P^\dagger = H_q^\top$ ($q \in \{u, d\}$), then $\det([H_u, H_d]) = 0$; along the strong-CP line $\RePart\tau = -1/2$ (where $\overline{Y_i} = (\rho_T Y)_i$), every real linear combination $a_q Y_S(Y) + b_q Y_A(Y)$ satisfies this symmetry with $P = \rho_T$ and therefore forces $J_{\mathrm{inv}} = 0$ identically.
+\end{enumerate}
+\leanrefs{\leanref{Physics/OrbifoldTauOmegaCKMSeesawPMNSObstructions.lean}{ys\_ya\_ma4\_symmetry\_and\_dets}, \leanref{Physics/OrbifoldTauOmegaCKMSeesawPMNSObstructions.lean}{a4\_covariance\_ys\_ya\_ma4}, \leanref{Physics/OrbifoldTauOmegaCKMSeesawPMNSObstructions.lean}{ys\_sign\_flip\_controls}, \leanref{Physics/OrbifoldTauOmegaCKMSeesawPMNSObstructions.lean}{weight4\_weight6\_orbifold\_identities}, \leanref{Physics/OrbifoldTauOmegaCKMSeesawPMNSObstructions.lean}{ys\_omega\_gram\_charpoly\_and\_rank}, \leanref{Physics/OrbifoldTauOmegaCKMSeesawPMNSObstructions.lean}{ma4\_omega\_orthogonal\_and\_det}, \leanref{Physics/OrbifoldTauOmegaCKMSeesawPMNSObstructions.lean}{p1\_invariant\_vs\_id\_breaks\_T}, \leanref{Physics/OrbifoldTauOmegaCKMSeesawPMNSObstructions.lean}{seesaw\_poles\_at\_omega}, \leanref{Physics/OrbifoldTauOmegaCKMSeesawPMNSObstructions.lean}{jarlskog\_exact\_identity\_plus\_two}, \leanref{Physics/OrbifoldTauOmegaCKMSeesawPMNSObstructions.lean}{common\_spurion\_jarlskog\_zero}, \leanref{Physics/OrbifoldTauOmegaCKMSeesawPMNSObstructions.lean}{jarlskog\_dft3\_control}, \leanref{Physics/OrbifoldTauOmegaCKMSeesawPMNSObstructions.lean}{cp\_symmetry\_det\_comm\_zero}, \leanref{Physics/OrbifoldTauOmegaCKMSeesawPMNSObstructions.lean}{cp\_line\_re\_tau\_minus\_half\_jarlskog\_zero}, \leanref{Physics/OrbifoldTauOmegaCKMSeesawPMNSObstructions.lean}{orbifold\_tau\_omega\_ckm\_seesaw\_pmns\_obstructions\_headline}}
+\end{proposition}
+
+\begin{proof}
+Parts~(1)--(3) follow by direct $3 \times 3$ matrix algebra over $\ZZ[\omega]$. For~(4), unitary invariance of $\det([H_u, H_d])$ conjugates $H_u$ to $\diag(d_u)$ and $H_d$ to $V\diag(d_d)V^\dagger$, whose $3 \times 3$ commutator determinant evaluates directly to $2\ii\Delta_u\Delta_d J_{\mathrm{CP}}$. Whenever $P H_q P^\dagger = H_q^\top$ for unitary $P$, conjugating $[H_u, H_d]$ by $P$ gives $P[H_u, H_d]P^\dagger = [H_u^\top, H_d^\top] = -[H_u, H_d]^\top$, so taking determinants gives $\det([H_u, H_d]) = (-1)^3 \det([H_u, H_d]) = -\det([H_u, H_d])$, forcing $\det([H_u, H_d]) = 0$. On $\RePart\tau = -1/2$, $\bar Y = \rho_T Y$ and $\rho_T$-covariance of $Y_S, Y_A$ give $\rho_T H_q \rho_T^\dagger = H_q^\top$, killing $J_{\mathrm{inv}}$ identically.
+\end{proof}
+
+This finishes the internal gauge, Lorentz-signature, RG, anomaly, three-generation chirality, and Yukawa analysis inside $E_8$. Because Theorem~\ref{thm:base-fibre-compactification} shows that the gauged internal centraliser is strictly compact, we now turn to the non-compact hyperbolic observer base $\HH^3 \cong \SL_2(\CC)/\SU(2)$ to examine radial gauge breaking, Blaschke clocks, and the exact static vacuum Einstein geometry.

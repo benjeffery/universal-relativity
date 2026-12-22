@@ -1,0 +1,46 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\footnotesize},line cap=round,line join=round]
+  \begin{scope}[shift={(-5.05,0)}]
+    \node[font=\small\bfseries,InkDark] at (0,2.25) {Eight successive ticks};
+    \draw[InkMuted!60] (0,0) circle (1.4);
+    \draw[AccentTeal!65,line width=4pt] (54:1.4) arc (54:126:1.4);
+    \draw[AccentOchre!75,line width=4pt] (234:1.4) arc (234:306:1.4);
+    \foreach \k in {0,...,7}{
+      \pgfmathsetmacro{\ang}{90-360*mod(\k*(sqrt(5)-1)/2,1)}
+      \fill[AccentNavy] (\ang:1.4) circle (2pt);
+      \node[AccentNavy] at (\ang:1.73) {$\k$};
+    }
+    \node[InkDark] at (0,0) {$\{i/\varphi\}$};
+  \end{scope}
+  \begin{scope}[shift={(-1.85,0)}]
+    \node[font=\small\bfseries,InkDark] at (4,2.25) {The cut $c=2$};
+    \foreach \i in {0,...,7}{
+      \ifnum\i=0 \def\shadeface{AccentBurgundy!14}
+      \else\ifnum\i=7 \def\shadeface{AccentBurgundy!14}
+      \else\def\shadeface{TintNavy}\fi\fi
+      \draw[draw=AccentNavy,fill=\shadeface,line width=.7pt]
+        (\i,-.30) -- (\i,.30) -- (\i+.5,.60) -- (\i+1,.30)
+        -- (\i+1,-.30) -- (\i+.5,-.60) -- cycle;
+      \ifnum\i=0 \node[AccentBurgundy] at (\i+.5,0) {$-1$};
+      \else\ifnum\i=7 \node[AccentBurgundy] at (\i+.5,0) {$-1$};
+      \else\node[InkMuted] at (\i+.5,0) {$+1$};\fi\fi
+    }
+    \foreach \i in {0,...,8}{
+      \pgfmathtruncatemacro{\tick}{\i-4}
+      \node[InkDark] at (\i,1.52) {$\tick$};
+      \fill[AccentNavy] (\i,-.30) circle (1.6pt);
+      \draw[AccentNavy,fill=white] (\i,.30) circle (1.6pt);
+      \ifnum\i=0 \node[AccentOchre] at (\i,.94) {$3$};
+      \else\ifnum\i=8 \node[AccentOchre] at (\i,.94) {$3$};
+      \else\node[AccentTeal] at (\i,.94) {$2$};\fi\fi
+    }
+    \node[anchor=east,InkMuted] at (-.22,1.52) {$i$};
+    \node[anchor=east,InkMuted] at (-.22,.94) {$j_h(i)$};
+    \draw[AccentBurgundy,|<->|] (.5,-1.02) -- (7.5,-1.02)
+      node[midway,below=3pt] {Seven column spacings};
+  \end{scope}
+\end{tikzpicture}
+\caption[The golden walk and charged faces]{\emph{Left.} Each coloured arc has length one fifth of a turn. Every translate of the eight observations meets both arcs. \emph{Right.} The middle seven ticks see the same window class. Each hexagon carries the sign of the product of its six overlaps. The two shaded faces attain the largest possible separation between consecutive changes.}
+\label{fig:golden-honeycomb}
+\end{figure}

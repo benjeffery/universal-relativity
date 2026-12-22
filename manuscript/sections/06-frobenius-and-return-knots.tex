@@ -1,0 +1,270 @@
+\section[Frobenius intersections and return knots]{Frobenius ordered intersections, primorial idempotents, and native return knots}
+\label{sec:frobenius-knots}
+
+We now bring the finite arithmetic of the covering levels $N = 30, 210, 2310$ into contact with low-dimensional topology. Three finite algebraic structures unfold directly from modular scaling and cyclic return operators. First, at level $30$ the next omitted prime $7$ acts as an order-$4$ Frobenius operator swapping the two golden scales, tying fixed-frame locality to scale commutation and ramifying six-to-one at level $210$, while a general prime-power idempotent criterion singles out the fifth primorial $P_5 = 2310$ among all primorials (Section~\ref{sec:frob7-and-2310}). Second, ordered two-step Frobenius paths commute at their endpoints yet retain traversal order at their midpoints (Section~\ref{sec:ordered-midpoints}). Third, cyclic return matrices recover Seifert pairings, Alexander polynomials, the $B_3$ reduced Burau representation, and the $264$-state relative gluing algebra of the torus knot $T(2, 11)$ (Section~\ref{sec:native-knots}).
+
+\subsection{Degree-thirty Frobenius-seven locality, level-210 ramification, and uniqueness of \texorpdfstring{$P_5 = 2310$}{P\_5 = 2310}}
+\label{sec:frob7-and-2310}
+
+Return to the unique degree-$30$ lattice $H_{30} = V_{30} + V_{30}^\top \cong E_8$ of Theorems~\ref{thm:degree30-uniqueness} and~\ref{thm:octonions-and-e8}. Let $B_{30} \in \Mat_{30 \times 8}(\ZZ)$ be the Chinese-remainder consecutive-difference basis ($d_m(r) = \delta_{r, m} - \delta_{r, m + 1 \bmod p}$ tensored over $p \in \{2, 3, 5\}$), with ambient sheet Gram matrix $G_{30} = B_{30}^\top B_{30}$, cyclic shift $T_{30}$, partial $5$-reversal $R_5$, complementary transposed-$V_5$ pairing $H_{30}^- = V_{30}^- + (V_{30}^-)^\top$, and golden-scale operator $I_\infty = I + S_5 + S_5^4$ (where $S_5$ is the $5$-cycle shift). Each unit $q \in U_{30} = \{1, 7, 11, 13, 17, 19, 23, 29\}$ induces a sheet permutation $P_q \in \Mat_{30}(\ZZ)$ ($x \mapsto qx \bmod 30$) and a reduced matrix $F_q \in \Mat_8(\ZZ)$ intertwining $B_{30} F_q = P_q B_{30}$.
+
+The first prime omitted from $30 = 2 \cdot 3 \cdot 5$ is $7$, whose action on $H_{30}$ exhibits an exact four-fold orbit governed by golden-scale commutation.
+
+\begin{theorem}[Degree-$30$ Frobenius-$7$ orbit, $U_{30}$ locality equivalence, and level-$210$ ramification]
+\label{thm:frob7-and-210}
+Write $H^{[q]} = F_q^\top H_{30} F_q$ for $q \in U_{30}$, and $H^{(j)} = (F_7^j)^\top H_{30} F_7^j = H^{[7^j \bmod 30]}$ (so $H^{(0)} = H^{[1]} = H_{30}$, $H^{(1)} = H^{[7]}$, and $H^{(3)} = H^{[13]}$).
+\begin{enumerate}
+  \item \emph{Order-$4$ Frobenius-$7$ orbit.} The operator $F_7 \in \SL_8(\ZZ)$ satisfies $\det F_7 = 1$, $F_7^4 = I$, $F_7 T_{30} = T_{30}^7 F_7$, $F_7 I_\infty = (I - I_\infty) F_7$, $F_7^2 = R_5$, $(F_7^2)^\top H_{30} F_7^2 = H_{30}^-$, and $2(H^{(1)} + H^{(3)}) = G_{30}$.
+  \item \emph{Covariant invariance and exact $U_{30}$ locality equivalence.} Against the fixed shift $T_{30}$ and base vector $e_0$, the rotated pairings $H^{(1)}, H^{(3)}$ have lag values $e_0^\top H^{(1)} T_{30}^k e_0 = (2, -1, 1, 0, 0)$ and $e_0^\top H^{(3)} T_{30}^k e_0 = (2, 0, -1, 0, 1)$ ($k = 0, \dots, 4$). Transporting both the vector $b_1 = F_7^3 e_0$ and shift $T_1 = F_7^3 T_{30} F_7$ restores exact covariant locality $b_1^\top H^{(1)} T_1^k b_1 = (2, -1, 0, 0, 0)$, whereas keeping $e_0$ fixed yields the lag-$3$ defect $e_0^\top H^{(1)} T_1^3 e_0 = 1$. Across all eight units $q \in U_{30}$,
+  \[
+    \bigl(e_0^\top H^{[q]} T_{30}^2 e_0 = 0 \ \wedge\ e_0^\top H^{[q]} T_{30}^3 e_0 = 0\bigr)
+      \iff q \bmod 5 \in \{1, 4\}
+      \iff F_q I_\infty = I_\infty F_q.
+  \]
+  \item \emph{Level-$210$ ramification.} Passing to $\ZZ/210\ZZ$ ($|\ker(\times 7)| = 7$, $|(\ZZ/210\ZZ)^\times| = 48$), $7^4 \equiv 91 \pmod{210}$ is an idempotent ($91^2 \equiv 91 \pmod{210}$) projecting the $48$ units $6$-to-$1$ onto $8$ nonunits in the corner ring $91(\ZZ/210\ZZ)$ (each congruent to $0 \pmod 7$, a unit modulo $30$, and of exact additive order $30$). By contrast, the mod-$30$ lift $37 \equiv 7 \pmod{30}$ is coprime to $210$ yet satisfies $37^4 \not\equiv 91 \pmod{210}$.
+\end{enumerate}
+\leanrefs{\leanref{Knots/FrobeniusOrderedIntersections.lean}{frobenius\_orbit\_locality\_iff\_and\_level210}, \leanref{Knots/FrobeniusOrderedIntersections.lean}{level210\_ramification}}
+\end{theorem}
+
+\begin{proof}
+Parts~(1) and~(2) follow from the CRT tensor splitting $B_{30} F_q = P_q B_{30}$: because $7 \equiv 1 \pmod 2$, $7 \equiv 1 \pmod 3$, and $7 \equiv 2 \pmod 5$ (a primitive root of order $4$ mod $5$), $F_7$ acts trivially on the $2$- and $3$-factors and as the order-$4$ Galois automorphism on the $5$-factor, swapping the two golden scales $I_\infty \leftrightarrow I - I_\infty$ and squaring to $R_5$ (reversing the $5$-factor and exchanging $H_{30}$ with $H_{30}^-$). The quadratic identities, lag tables, and full $8$-unit equivalence are certified over $\ZZ$ in \leanref{Knots/FrobeniusOrderedIntersections.lean}{frobenius\_orbit\_locality\_iff\_and\_level210}. For~(3), $91 \equiv 1 \pmod{30}$ and $91 \equiv 0 \pmod{7}$ give $91^2 \equiv 91 \pmod{210}$, and $7^4 = 2401 = 11 \cdot 210 + 91$; multiplying by $91$ projects $(\ZZ/210\ZZ)^\times \cong (\ZZ/30\ZZ)^\times \times (\ZZ/7\ZZ)^\times$ ($48 = 8 \times 6$) onto the $8$ elements of the corner ring $91(\ZZ/210\ZZ) \cong \ZZ/30\ZZ$ that are congruent to $0 \pmod 7$ and units modulo $30$, whereas $37^4 \equiv 2^4 = 16 \equiv 2 \not\equiv 0 \pmod 7$.
+\end{proof}
+
+\begin{remark}[Fivefold Penrose inflation and the $A_4 \oplus A_4$ split]
+\label{rem:penrose-inflation}
+On the reduced $5$-cycle factor ($1 + S_5 + S_5^2 + S_5^3 + S_5^4 = 0$), the golden-scale operator $I_\infty = I + S_5 + S_5^4$ satisfies $I_\infty^2 = I_\infty + I$: its eigenvalues $\varphi, 1 - \varphi$ are exchanged by the order-$4$ Frobenius operator $F_7$~\cite{Penrose1974,Penrose1979,deBruijn1981,MoodyPatera1993,BaakeMoody2000}. This fivefold symmetry mirrors the orthogonal index-$5$ sublattice splitting $A_4 \oplus A_4 \subset E_8$ used (with an explicit integral root basis) in Section~\ref{sec:e8-gauge-charge}, without needing to mark a single root to pass through the $126$-root $E_7$ fibre. To pass from this operator to a walk we shall mark the five directions and specify the cut in Section~\ref{sec:golden-walk}.
+\end{remark}
+
+The idempotent $7^4 \equiv 91 \pmod{210}$ in Theorem~\ref{thm:frob7-and-210}(3) prompts two general arithmetic questions. First, for an arbitrary modulus $N \ge 1$ and multiplier $a \in \ZZ$, when does the fixed subgroup $\{z \in \ZZ/N\ZZ : az = z\}$ arise as the image $\{z : ez = z\}$ of an idempotent $e^2 = e$ in $\ZZ/N\ZZ$? Second, what singles out the fifth primorial $P_5 = 2310 = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 11$ (the modulus of $\RR\PP^3 = D^\circ(2310)/\iota$ in Theorem~\ref{thm:rp3-twisted-hodge}) among \emph{all} primorials $P_n = \prod_{i=1}^n p_i$? Both have clean exact answers.
+
+For any base $b \in \NN$ and prime $p$, classify $p$ under the odd-power return map $k \mapsto b^{2k + 1} \bmod p$ ($k \in \NN$) as \emph{always fixed} if $b^{2k + 1} \equiv 1 \pmod p$ for all $k$, \emph{periodic} if $b^{2k + 1} \equiv 1 \pmod p$ for some $k$ but not all, and \emph{never fixed} if $b^{2k + 1} \not\equiv 1 \pmod p$ for all $k$.
+
+\begin{theorem}[Universal fixed-subgroup idempotent criterion and uniqueness of $P_5 = 2310$]
+\label{thm:universal-idempotent-2310}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Universal prime-power iff criterion and uniqueness.} For every $N \ge 1$ and $a \in \ZZ$, there exists an idempotent $e \in \ZZ/N\ZZ$ ($e^2 = e$) satisfying $\{z : ez = z\} = \{z : az = z\}$ if and only if for every prime $p \mid N$ with maximal power $p^{v_p(N)} \parallel N$,
+  \[
+    p \nmid (a - 1) \qquad \text{or} \qquad p^{v_p(N)} \mid (a - 1).
+  \]
+  Whenever such an idempotent exists, it is unique. In particular, every squarefree $N$ admits a unique fixed-subgroup idempotent for every $a \in \ZZ$. On non-squarefree multiples of $2310$ for powers of $b = 11$, the criterion produces sharp prime-power obstructions and healing: failure for all odd $11^{2k+1}$ with recovery at all even powers $11^{2k}$ for $N = 4620$ ($2^2$, $e = 4081$ at $11^2$), echoed by the auxiliary $2^3$-control $N = 120$ (failure for all odd powers, recovery to $e = 1$ at $11^2$); success for all odd $11^{2k+1}$ with failure at $11^2$ for $N = 6930$ ($3^2$, since $11^2 \equiv 4 \pmod 9$ while $11^6 \equiv 1 \pmod 9$); failure at $11^1, 11^3, 11^2$ with healing at $11^5$ ($e = 4851$) for $N = 11550$ ($5^2$); selective cube failure at $N = 16170$ ($7^2$, $e = 15631$ at $11^2$); and universal existence at $N = 25410$ ($11^2$, $e = 11011$ at $11^2$).
+  \item \emph{All-primorial uniqueness of $P_5 = 2310$.} For base $b = 11$, a prime $p$ is always fixed if and only if $p \in \{2, 5\}$, whereas $\{3, 11, 13\}$ are never fixed and $7$ is periodic ($11^3 \equiv 1 \pmod 7$). Consequently, every prime set containing $\{2, 3, 5, 7, 11, 13\}$ obeys $\mathrm{always} = 2 < 3 \le \mathrm{never}$, and among \emph{all} primorials $P_n = \prod_{i=1}^n p_i$ ($n \ge 1$, with no upper bound on $n$),
+  \[
+    \bigl(\mathrm{always}(P_n) = \mathrm{never}(P_n) \ \wedge\ \mathrm{periodic}(P_n) \ge 1\bigr)
+      \iff n = 5 \quad (P_5 = 2310).
+  \]
+  \item \emph{Base comparison at $P_5 = 2310$.} On $\{2, 3, 5, 7, 11\}$, the balanced count triple $(\mathrm{always}, \mathrm{periodic}, \mathrm{never}) = (2, 1, 2)$ is shared by $b = 11$ ($\{2, 5\}, \{7\}, \{3, 11\}$), $b = 15$ ($\{2, 7\}, \{11\}, \{3, 5\}$), and $b = 23$ ($\{2, 11\}, \{7\}, \{3, 5\}$). Among $\{11, 15, 23\}$, $b = 11$ is strictly minimal and uniquely realises the partition $(\{2, 5\}, \{7\}, \{3, 11\})$.
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/UniversalIdempotentAnd2310Uniqueness.lean}{has\_fix\_idem\_iff\_prime\_powers}, \leanref{Arithmetic/UniversalIdempotentAnd2310Uniqueness.lean}{fix\_idem\_unique}, \leanref{Arithmetic/UniversalIdempotentAnd2310Uniqueness.lean}{has\_fix\_idem\_of\_squarefree}, \leanref{Arithmetic/UniversalIdempotentAnd2310Uniqueness.lean}{eval\_4620\_odd\_fail\_even\_succeed}, \leanref{Arithmetic/UniversalIdempotentAnd2310Uniqueness.lean}{eval\_6930\_odd\_succeed\_sq\_fail}, \leanref{Arithmetic/UniversalIdempotentAnd2310Uniqueness.lean}{eval\_11550\_heal\_at\_five}, \leanref{Arithmetic/UniversalIdempotentAnd2310Uniqueness.lean}{eval\_16170\_cube\_fail\_others\_succeed}, \leanref{Arithmetic/UniversalIdempotentAnd2310Uniqueness.lean}{eval\_25410\_all\_succeed}, \leanref{Arithmetic/UniversalIdempotentAnd2310Uniqueness.lean}{eval\_120\_odd\_fail\_sq\_identity}, \leanref{Arithmetic/UniversalIdempotentAnd2310Uniqueness.lean}{always\_fixed\_eq\_two\_five}, \leanref{Arithmetic/UniversalIdempotentAnd2310Uniqueness.lean}{classification\_counts\_and\_universal\_bound}, \leanref{Arithmetic/UniversalIdempotentAnd2310Uniqueness.lean}{primorial\_balanced\_iff\_eq\_five}, \leanref{Arithmetic/UniversalIdempotentAnd2310Uniqueness.lean}{base\_comparison\_2310}}
+\end{theorem}
+
+\begin{proof}
+For~(1), by the Chinese remainder theorem $\ZZ/N\ZZ \cong \prod_{p \mid N} \ZZ/p^{v_p(N)}\ZZ$, both idempotents and fixed subgroups split componentwise. In the local ring $\ZZ/p^k\ZZ$ ($k \ge 1$), $e(e - 1) \equiv 0 \pmod{p^k}$ forces $e \equiv 0$ or $1$ (since $e$ and $e - 1$ are coprime), whose fixed sets are $\{0\}$ and $\ZZ/p^k\ZZ$, respectively. Meanwhile, $\{z : (a - 1)z \equiv 0 \pmod{p^k}\}$ equals $\{0\}$ if and only if $p \nmid (a - 1)$, and equals all of $\ZZ/p^k\ZZ$ if and only if $p^k \mid (a - 1)$. Uniqueness follows immediately because $e_1 e_2 = e_2$ and $e_2 e_1 = e_1$ for commuting idempotents with the same fixed set; when $N$ is squarefree ($v_p(N) = 1$), the dichotomy is tautological.
+
+For~(2), specialising $11^{2k+1} \equiv 1 \pmod p$ to $k = 0$ gives $p \mid (11 - 1) = 10$, so $p \in \{2, 5\}$ (conversely $11 \equiv 1 \pmod{2, 5}$ fixes every odd power). Modulo $3$, $11^{2k+1} \equiv (-1)^{2k+1} = -1 \not\equiv 1$; modulo $11$, $11^{2k+1} \equiv 0$; modulo $13$, $11 \equiv -2$ has odd powers cycling through $\{11, 5, 7, 2, 8, 6\} \not\ni 1$; modulo $7$, $11 \equiv 4$ has $11^3 \equiv 1$. Thus $n \le 3$ has no periodic prime, $n = 4$ has count $(2, 1, 1)$ (unbalanced), $n = 5$ achieves $(2, 1, 2)$, and every $n \ge 6$ includes $13$, forcing $\mathrm{always} = 2 < 3 \le \mathrm{never}$. Part~(3) follows by direct mod-$p$ evaluation on $\{2, 3, 5, 7, 11\}$ for $b \in \{11, 15, 23\}$.
+\end{proof}
+
+\subsection{Ordered Frobenius intersection midpoints}
+\label{sec:ordered-midpoints}
+
+A recurring theme of this monograph is that passing to a composite readout can erase genuine intermediate distinctions. Even in the commutative modular ring $\ZZ/N\ZZ$, composing two Frobenius scalings $a \mapsto pa$ and $a \mapsto qa$ arrives at the same terminal point $qpa = pqa$ regardless of order, yet the ordered two-step path
+\[
+  \gamma_N(p, q; a) = (a,\ pa,\ qpa) \in (\ZZ/N\ZZ)^3
+\]
+retains traversal order whenever the intermediate midpoints differ.
+
+\begin{proposition}[Ordered Frobenius intersection paths and midpoint separation]
+\label{prop:ordered-midpoints}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Endpoint commutativity and midpoint separation.} For all $N, p, q \in \NN$ and $a \in \ZZ/N\ZZ$, the paths $\gamma_N(p, q; a)$ and $\gamma_N(q, p; a)$ share the terminal endpoint $qpa = pqa$, yet $\gamma_N(p, q; a) \ne \gamma_N(q, p; a)$ whenever $pa \ne qa$ in $\ZZ/N\ZZ$ (in particular, whenever $a \in (\ZZ/N\ZZ)^\times$ and $p \not\equiv q \pmod N$).
+  \item \emph{Concrete witnesses at $N = 5$ and $N = 90$.} At $a = 1$, on the five-fold factor $\ZZ/5\ZZ$ (the locality modulus of Theorem~\ref{thm:frob7-and-210}) with $(p, q) = (7, 19)$ we have
+  \[
+    \gamma_5(7, 19; 1) = (1, 2, 3) \ne (1, 4, 3) = \gamma_5(19, 7; 1),
+  \]
+  and on the triplicated modulus $\ZZ/90\ZZ$ ($90 = 3 \cdot 30$) with $(p, q) = (11, 41)$ we have
+  \[
+    \gamma_{90}(11, 41; 1) = (1, 11, 1) \ne (1, 41, 1) = \gamma_{90}(41, 11; 1).
+  \]
+\end{enumerate}
+\leanrefs{\leanref{Knots/FrobeniusOrderedIntersections.lean}{frobPath\_endpoint\_comm}, \leanref{Knots/FrobeniusOrderedIntersections.lean}{frobPath\_midpoint\_separates}, \leanref{Knots/FrobeniusOrderedIntersections.lean}{frobPath\_unit\_separates}, \leanref{Knots/FrobeniusOrderedIntersections.lean}{frobPath\_penrose\_and\_eisenstein\_witnesses}}
+\end{proposition}
+
+\begin{proof}
+Commutativity of $\ZZ/N\ZZ$ gives $q(pa) = p(qa)$, while comparing the second coordinate distinguishes $\gamma_N(p, q; a)$ from $\gamma_N(q, p; a)$ whenever $pa \ne qa$ (which follows from $p \not\equiv q \pmod N$ when $a$ is a unit). Direct arithmetic gives $7 \cdot 19 = 133 \equiv 3 \pmod 5$ with $7 \equiv 2 \ne 4 \equiv 19 \pmod 5$, and $11 \cdot 41 = 451 \equiv 1 \pmod{90}$ with $11 \ne 41 \pmod{90}$.
+\end{proof}
+
+\subsection{Native return knots, \texorpdfstring{$B_3$}{B\_3} reduced Burau, and the 264-state \texorpdfstring{$T(2, 11)$}{T(2,11)} gluing theorem}
+\label{sec:native-knots}
+
+Finally, we connect cyclic return operators to knot invariants via Seifert matrices, Alexander polynomials, braid representations, and linear Alexander quandles~\cite{Alexander1928,Seifert1934,Burau1935,Rolfsen1976,Lickorish1997,17KauColoriD2N} (echoing the arithmetic knots--primes analogy~\cite{25ConKnotsp9R4}). Just as the degree-$30$ first-return matrix $V_{30}$ in Section~\ref{sec:octonions-and-e8} produced $H_{30} = V_{30} + V_{30}^\top \cong E_8$, the alternating cyclotomic return polynomials and bidiagonal Seifert pairings yield both the classic low-crossing return knots and the $264$-state gluing module of the torus knot $T(2, 11)$ (matching the prime $11$ that completed $P_5 = 2310$ in Theorem~\ref{thm:universal-idempotent-2310}).
+
+For a $2 \times 2$ Seifert matrix $V \in \Mat_2(\ZZ)$ with $\det(V - V^\top) = 1$, write $\Delta_V(X) = -\det(X V - V^\top) \in \ZZ[X]$ for its normalised Alexander polynomial, and over any commutative ring $R$ define the $3$-strand reduced Burau matrices~\cite{Burau1935,Lickorish1997}
+\[
+  \sigma_1(t) = \begin{pmatrix} -t & 1 \\ 0 & 1 \end{pmatrix}, \qquad
+  \sigma_2(t) = \begin{pmatrix} 1 & 0 \\ t & -t \end{pmatrix} \qquad (t \in R).
+\]
+
+\begin{proposition}[Odd torus knots, genus-$1$ Seifert pairings, and $B_3$ reduced Burau]
+\label{prop:return-knots-burau}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Odd torus-knot family $T(2, 2m + 1)$.} For every $m \in \NN$, the alternating polynomial $\Delta_m(X) = \sum_{j=0}^{2m} (-1)^j X^j \in \ZZ[X]$ satisfies $(X + 1)\Delta_m(X) = X^{2m+1} + 1$, with exact evaluations $\Delta_m(1) = 1$, $\Delta_m(-1) = 2m + 1$, $\Delta_m(-2) = 2^{2m+1} - 1$, and $3\Delta_m(2) = 2^{2m+1} + 1$. Specialising $m = 1, 2, 5$ recovers the Alexander polynomials of the trefoil $3_1$ ($X^2 - X + 1$), the cinquefoil $5_1$ ($X^4 - X^3 + X^2 - X + 1$), and $T(2, 11)$ ($\Phi_{22}(X)$).
+  \item \emph{Figure-eight $4_1$ and the polynomial-identical pair $9_{46}$ vs.\ $6_1$.} The Seifert matrix $V_{4_1} = \bigl(\begin{smallmatrix} 1 & 0 \\ -1 & -1 \end{smallmatrix}\bigr)$ satisfies $\det(V_{4_1} - V_{4_1}^\top) = 1$ and gives $\Delta_{V_{4_1}}(X) = X^2 - 3X + 1$ (determinant $5$, discriminant $5$). By contrast, the distinct genus-$1$ Seifert matrices
+  \[
+    V_{9_{46}} = \begin{pmatrix} 0 & 1 \\ 2 & 0 \end{pmatrix}, \qquad
+    V_{6_1} = \begin{pmatrix} 1 & 0 \\ 1 & -2 \end{pmatrix}
+  \]
+  both have $\det(V - V^\top) = 1$ and yield the identical Alexander polynomial $2X^2 - 5X + 2 = (2X - 1)(X - 2)$ (determinant $9$, square discriminant $3^2$, with root set $\{2, 2^{-1}\}$ in every field of characteristic $\ne 2$, in particular every odd prime field $\FF_q$, collapsing to the double root $2 = 2^{-1}$ in characteristic~$3$).
+  \item \emph{$B_3$ reduced Burau representation.} Over every commutative ring $R$ and $t \in R$, $\sigma_1(t)\sigma_2(t)\sigma_1(t) = \sigma_2(t)\sigma_1(t)\sigma_2(t)$ and $(\sigma_1(t)\sigma_2(t))^3 = t^3 I$. For every unit $t \in R^\times$, $\sigma_1(t)$ and $\sigma_2(t)$ have explicit inverses, and the figure-eight braid closure $(\sigma_1 \sigma_2^{-1})^2$ satisfies
+  \[
+    \det\bigl(I - (\sigma_1(t)\sigma_2(t)^{-1})^2\bigr)
+      = -t^{-2}(t^2 + t + 1)(t^2 - 3t + 1).
+  \]
+\end{enumerate}
+\leanrefs{\leanref{Knots/NativeReturnKnotsAndGlue.lean}{alexPoly\_mul\_X\_add\_one}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{alexPoly\_eval\_one}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{alexPoly\_eval\_neg\_one}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{alexPoly\_eval\_neg\_two}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{alexPoly\_eval\_two\_mul\_three}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{alexPoly\_trefoil\_cinquefoil\_torus211}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{figure\_eight\_alexander\_and\_seifert}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{knots\_946\_and\_61\_share\_alexander\_poly}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{alex946\_and\_61\_roots\_field}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{alex946\_and\_61\_roots\_zmod}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{burau\_b3\_braid\_and\_full\_twist}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{burau\_b3\_inverses\_and\_figure\_eight}}
+\end{proposition}
+
+\begin{proof}
+Part~(1) telescopes $(X + 1)\sum_{j=0}^{2m} (-1)^j X^j = X^{2m+1} + 1$, from which the evaluations at $X = 1, -2, 2$ follow immediately upon substitution, while $\Delta_m(-1) = \sum_{j=0}^{2m} (-1)^j (-1)^j = 2m + 1$ follows directly from the alternating sum. Part~(2) is direct $2 \times 2$ determinant evaluation, with $2a^2 - 5a + 2 = (2a - 1)(a - 2)$ giving roots $a \in \{2, 2^{-1}\}$ whenever $2 \ne 0$ in a field. Part~(3) follows by explicit $2 \times 2$ matrix multiplication over $R$, noting $\sigma_1 \sigma_2 = \bigl(\begin{smallmatrix} 0 & -t \\ t & -t \end{smallmatrix}\bigr)$ cubes to $t^3 I$, and $\sigma_1 \sigma_2^{-1} = \bigl(\begin{smallmatrix} 1 - t & -t^{-1} \\ 1 & -t^{-1} \end{smallmatrix}\bigr)$.
+\end{proof}
+
+At $m = 5$---the torus knot $T(2, 11)$ with cyclotomic polynomial $\Phi_{22}(X) = \sum_{j=0}^{10} (-1)^j X^j$---the integral Alexander module $M_{2, 11} \simeq \ZZ[t, t^{-1}]/(\Phi_{22}(t))$ carries an exact $10 \times 10$ Seifert pairing and an order-$22$ cyclic phase orbit; reducing modulo~$4$ to the finite quotient ring $\calR_4 = (\ZZ/4\ZZ)[t]/(\Phi_{22}(t)) \simeq M_{2,11}/4M_{2,11}$ exhibits an explicit $12$-element unit subgroup $C_6 \times C_2 \subset \calR_4^\times$ disjoint from the $22$-element phase orbit $\langle t \rangle$, yielding $264$ pairwise distinct ring elements.
+
+\begin{theorem}[$T(2, 11)$ Seifert module, quandle primes, and $264$-state separation in $M_{2,11}/4M_{2,11}$]
+\label{thm:torus211-gluing}
+Let $A_{10}$ be the $A_{10}$ Cartan matrix, $V \in \Mat_{10}(\ZZ)$ the upper-bidiagonal Seifert matrix of $T(2, 11)$ ($V_{ii} = 1$, $V_{i, i+1} = -1$), and $T \in \Mat_{10}(\ZZ)$ the signed companion matrix of $\Phi_{22}(X)$ acting on the standard basis $d_0, \dots, d_9$ by $T d_i = -d_{i+1}$ ($0 \le i < 9$) and $T d_9 = \sum_{i=0}^9 d_i$ (conjugate to the standard Frobenius companion of $\Phi_{22}$ via the signed cyclic basis $b_k = T^k d_0 = (-1)^k d_k$).
+\begin{enumerate}
+  \item \emph{Integral Seifert form and order-$22$ monodromy.} $V + V^\top = A_{10}$, $VT = V^\top$, $V \in \GL_{10}(\ZZ)$ with explicit upper-triangular inverse $V^{-1}$, $\det(V - V^\top) = 1$ (from the general skew-bidiagonal determinant $\det(\mathrm{skewBidiag}_n) = 1$ for even $n$ and $0$ for odd $n$), $V^{-1}(XV - V^\top) = XI - T$, $T^{11} = -I$, $T^{22} = I$, and $\Phi_{22}(T) = 0$.
+  \item \emph{Eleven-crossing Alexander quandle primes.} Over every commutative ring $R$ and $a \in R$, the two-strand linear matrix $B_a = \bigl(\begin{smallmatrix} 0 & 1 \\ a & 1 - a \end{smallmatrix}\bigr)$ (which defines the linear Alexander quandle crossing operator whenever $a \in R^\times$~\cite{17KauColoriD2N}) satisfies
+  \[
+    B_a^{11} - I = \Phi_{22}(a)\begin{pmatrix} -1 & 1 \\ a & -a \end{pmatrix}.
+  \]
+  Exact evaluation yields the Fox prime~\cite{CrowellFox1963} $\Phi_{22}(-1) = 11$ and the signed doubling primes $\Phi_{22}(-2) = 2047 = 23 \cdot 89$ and $\Phi_{22}(2) = 683$, with $11, 23, 89, 683$ all prime.
+  \item \emph{Subgroup and $12$-class phase-orbit separation in $M_{2,11}/4M_{2,11}$.} Form the quotient ring $\calR_4 = (\ZZ/4\ZZ)[t]/(\Phi_{22}(t)) \simeq M_{2,11}/4M_{2,11}$ (matching the $T$-action on $(\ZZ/4\ZZ)^{10}$ in the signed cyclic basis $b_k = (-1)^k d_k$), where $t^{11} = -1$ and $t^{22} = 1$. Writing $R(f) = f(t)/f(t^{-1})$ with certified unit denominators in $\calR_4$, the three explicit Laurent-ratio units
+  \[
+    u = R(1 - t - t^8), \qquad
+    v = t^{-2} R(2 - t), \qquad
+    w = t^{-2} R(-2 - t)\,u^{-1}
+  \]
+  satisfy $u^6 = v^2 = uvw = 1$ and $uv = vu$, generating a subgroup $C_6 \times C_2 \subset \calR_4^\times$. All $264 = 22 \times 6 \times 2$ elements $t^i u^j v^k$ ($0 \le i < 22$, $0 \le j < 6$, $0 \le k < 2$) are pairwise distinct in $\calR_4$. Consequently, the $12$ coset representatives $(j, k) \in \ZZ/6\ZZ \times \ZZ/2\ZZ$ remain pairwise inequivalent modulo the full $22$-element phase orbit $\langle t \rangle \subset \calR_4^\times$.
+\end{enumerate}
+\leanrefs{\leanref{Knots/NativeReturnKnotsAndGlue.lean}{det\_skewBidiag}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{torus211\_seifert\_and\_alexander\_module}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{companionT211\_order\_22\_and\_phi22}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{quandle\_step\_pow\_eleven}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{torus211\_quandle\_evaluations\_and\_primes}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{tR4\_order\_22}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{gluing\_units\_certified\_and\_relations}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{gluing\_states\_264\_distinct}, \leanref{Knots/NativeReturnKnotsAndGlue.lean}{twelve\_gluings\_distinct\_mod\_phase\_orbit}}
+\end{theorem}
+
+\begin{proof}
+For~(1), expanding $\det(\mathrm{skewBidiag}_n)$ along the first row gives the two-term recurrence $d_{n+2} = d_n$ with $d_0 = 1$, $d_1 = 0$, proving $\det(V - V^\top) = d_{10} = 1$. The matrix identities $V + V^\top = A_{10}$, $VT = V^\top$, $V V^{-1} = I$, and $\Phi_{22}(T) = 0$ are direct $10 \times 10$ integer verifications; from $(T + I)\Phi_{22}(T) = T^{11} + I = 0$ we get $T^{11} = -I$ and $T^{22} = I$, while multiplying $XV - V^\top = XV - VT$ on the left by $V^{-1}$ gives $XI - T$.
+
+For~(2), induction on $n \ge 1$ shows $B_a^n = \bigl(\begin{smallmatrix} a S_{n-1} & S_n \\ a S_n & 1 - a S_n \end{smallmatrix}\bigr)$ with $S_n = \sum_{j=0}^{n-1} (-a)^j$; at $n = 11$, $S_{11} = \Phi_{22}(a)$ and $a S_{10} = 1 - \Phi_{22}(a)$, yielding $B_a^{11} - I = \Phi_{22}(a)\bigl(\begin{smallmatrix} -1 & 1 \\ a & -a \end{smallmatrix}\bigr)$. The prime evaluations follow from Proposition~\ref{prop:return-knots-burau}(1) at $m = 5$ ($2^{11} - 1 = 2047 = 23 \cdot 89$ and $(2^{11} + 1)/3 = 683$).
+
+For~(3), explicit denominator inverses in $\calR_4$ certify that $u, v, w$ satisfy the defining Laurent ratios and the commuting relations $u^6 = v^2 = uvw = 1$, $uv = vu$. Representing each element of $\calR_4$ in its normal-form basis $\{1, t, \dots, t^9\}$ over $\ZZ/4\ZZ$, an exact strictly sorted $264$-key verification (\leanref{Knots/NativeReturnKnotsAndGlue.lean}{gluing\_states\_264\_distinct}) proves all $264$ products $t^i u^j v^k$ pairwise distinct, so $u^{j_1} v^{k_1} = t^i u^{j_2} v^{k_2}$ forces $i = 0$ and $(j_1, k_1) = (j_2, k_2)$.
+\end{proof}
+
+\input{figures/fig-ordered-midpoints-and-gluing}
+
+\subsection{From the six phases to a golden walk}
+\label{sec:golden-walk}
+
+There are two integers to account for here. Six specifies where the return meets a mesh. Five specifies an angle between its generators. One can get the first calculation right and draw the wrong rhombus.
+
+\begin{proposition}[Midpoints, centres and transverse position]
+\label{prop:hexagon-centres}
+Take the six phases $w^6=-1$ of Proposition~\ref{prop:incidence-hexagon}. In the two circle coordinates of the $(2,3)$ torus knot put $(u,v)=(w^2,w^3)$. Exchange the two roles of the first angle by the integral involution
+\[
+ M=\begin{pmatrix}-1&1\\0&1\end{pmatrix},
+ \qquad (u,v)\longmapsto (v/u,v)=(w,w^3).
+\]
+On the equal mesh of order $N$ based at $(1,1)$, all six images are centres precisely for $N\equiv6\pmod{12}$. Before the exchange they lie at edge midpoints when $N=6$. At this resolution the other thirty centres form five further sets of six, distinguished by the transverse phase.
+\leanrefs{\leanref{Frontiers/RomanHexagonMidpointGrid.lean}{edge\_iff}, \leanref{Frontiers/RomanHexagonMidpointGrid.lean}{transverse\_obstruction}, \leanref{Frontiers/RomanHexagonMidpointGrid.lean}{exchange\_transport}, \leanref{Frontiers/RomanHexagonMidpointGrid.lean}{sheared\_centre\_iff}, \leanref{Frontiers/RomanHexagonMidpointGrid.lean}{origin\_free\_bound}, \leanref{Frontiers/RomanHexagonMidpointGrid.lean}{centre\_walk}, \leanref{Frontiers/RomanHexagonMidpointGrid.lean}{defect\_index}, \leanref{Frontiers/RomanHexagonMidpointGrid.lean}{all\_centres}, \leanref{Frontiers/RomanHexagonMidpointGrid.lean}{shear\_control}}
+\end{proposition}
+
+\begin{proof}
+An arc midpoint has $N$th power $-1$. At order six $u^6=1$ and $v^6=-1$. Indeed $u^3/v^2=1$ excludes two simultaneous midpoints on \emph{any} equal mesh based at $(1,1)$, since the $N$th power of their quotient would be $-1$. Unequal resolutions $3,2$ already suffice. After applying $M$, the first coordinate includes a primitive twelfth root, and the second is its cube. This proves the congruence. Even moving the origins leaves $6\mid N$, by taking ratios of consecutive first coordinates.
+
+Write $x_i=\ee^{2\pi\ii(i+1/2)/6}$, $y_j=\ee^{2\pi\ii(j+1/2)/6}$. Undoing the involution gives
+\[
+ \frac{u^3}{v^2}=\frac{y_j}{x_i^3}
+   =\ee^{2\pi\ii(j-3i-1)/6}.
+\]
+Thus $(i,j)\mapsto(i,j-3i-1)$ is an invertible change of indices modulo six. The original walk has $j=3i+1$, alternating between rows $1$ and $4$. The exchange commutes with every power map. The centre test alone would also admit $v^3/u$ in place of $v/u$, although the two phases disagree at every stop.
+\end{proof}
+
+\input{figures/fig-roman-grid}
+
+The exchange in Figure~\ref{fig:roman-grid} has a projective description. In the frame $0,1,\infty$ of Example~\ref{ex:harmonic-flags}, the unique transformation interchanging $0,1$ and fixing $\infty$ is $X\mapsto1-X$. Its integral representative $M$ acts on the angle torus because it preserves $\ZZ^2$. Using that representative on a fixed mesh is an extra comparison. Transporting the mesh with the points would preserve incidence.
+
+At order $6m$ the marked midpoints survive precisely for odd $m$. The least proper equal subdivision preserving them is consequently $3\times3$. In centred coordinates every child has a unique expression $3p+d$ with $p\in\ZZ^2$ and $d\in\{-1,0,1\}^2$. This specifies addresses. A law deciding when a child is visited would require more.
+\leanrefs{\leanref{Frontiers/FiveObserverShearDescentAndVonMangoldt.lean}{role\_exchange\_shear\_passive\_vs\_relative\_and\_golden\_distortion}, \leanref{Frontiers/TriadicModularRefinement.lean}{least\_split}, \leanref{Frontiers/TriadicModularRefinement.lean}{refinement}}
+
+
+The matrix $M$ acts on the two lifted angles. Its action on a pair of unit generators $e_1,e_2$ gives $-e_1,e_1+e_2$, of lengths $1,\sqrt{2+2\langle e_1,e_2\rangle}$. An orthogonal pair gives $\sqrt2$ for the second length. Among the one-turn angles $2\pi/d$ with $d\ge2$, the second length is $\varphi=(1+\sqrt5)/2$ precisely at $d=5$. We next recover this metric from the action in Remark~\ref{rem:penrose-inflation}.
+
+\begin{proposition}[The two fivefold planes]
+\label{prop:golden-normal}
+Mark the five cyclic directions and take the quotient $\ZZ^5/\ZZ{\bf1}$. Write $S$ for the cyclic shift, $T=I+S+S^{-1}$ and $c(n)=\sum_i n_i\bmod 5$. Pair the centred normal $(2,a,-1-a,-1-a,a)$ with the normal obtained by doubling the indices. Order the pair by $2a\ge-1$. The absolute product of their readings is preserved by $T$ on the class $c=0$ if and only if $a=\varphi-1$.
+\leanrefs{\leanref{Frontiers/RomanHexagonMidpointGrid.lean}{golden\_side\_test}, \leanref{Frontiers/RomanHexagonMidpointGrid.lean}{fifth\_return\_iff}, \leanref{Frontiers/PenroseWallClearance.lean}{reduce\_step}, \leanref{Frontiers/PenroseWallClearance.lean}{conserved\_iff}, \leanref{Frontiers/PenroseWallClearance.lean}{two\_scales}, \leanref{Frontiers/PenroseWallClearance.lean}{norm\_identity}, \leanref{Frontiers/PenroseWallClearance.lean}{fifth\_normal}, \leanref{Frontiers/PenroseWallClearance.lean}{shift\_iff}}
+\end{proposition}
+
+\begin{proof}
+Set $x=n_1+n_4-2n_0$, $y=n_2+n_3-2n_0$, $s=a^2+a$. The product is $xy-s(x-y)^2$ and $T$ sends $(x,y)$ to $(y-x,2y-x)$. The single displacement $e_1-e_2$ therefore requires $|1+4s|=|6-s|$. Since $s\ge-1/4$, this forces $s=1$. Conversely the two readings then scale by $\varphi$ and $1-\varphi$, so their product changes sign. The row coefficients are $2\cos(2\pi/5)$ and $2\cos(4\pi/5)$.
+\end{proof}
+
+Use these two planes for the fivefold projection~\cite{deBruijn1981,BaakeMoody2000}. We retain the choice of mirror and of integral lift $h$ of the shift. In particular a projection of a marked lattice onto this quotient need not distinguish its lifts. The product just found is
+\[
+ 5xy-(x+y)^2\equiv -c(n)^2\pmod 5 .
+\]
+Compare a candidate $n$ with a window vertex $v$ of the same class. Applying the congruence to $n-v-h$ in each cyclic frame excludes every supporting line if $c(h)\ne0$. For $c(h)=0$ take $n=v+h$. This proves the regularity test for integral shifts. Inflation multiplies the class by three, permuting the regular classes in the order $1,3,4,2$.
+
+\begin{remark}[Moving the cut and moving the point]
+The discrete step $h\mapsto Th$ preserves regularity. A continuous change of one normal coordinate of the cut meets a window edge. Indeed the normal readings of the class-zero lattice are dense, since they contain the integer span of two incommensurable lengths. Having matched the normal coordinate, one may translate along the edge by integer steps of its length to reach the closed segment. The witnessing candidate can be far away in the physical plane. We shall instead keep the windows fixed and move the point.
+\leanrefs{\leanref{Frontiers/PenroseWallClearance.lean}{cut\_transport}, \leanref{Frontiers/PenroseWallClearance.lean}{dense\_offsets}, \leanref{Frontiers/PenroseWallClearance.lean}{moving\_cut\_hit}}
+\end{remark}
+
+\begin{proposition}[The fixed-cut mirror walk]
+\label{prop:golden-mirror}
+Put $p=\sum_i h_i/5$, $R_h(n)=n-h+p{\bf1}$. The four open windows are the images of the slices of $(0,1)^5$ of sums $1,2,3,4$ under the internal coordinates
+\[
+ U(z)=2z_0-\varphi(z_1+z_4)+(\varphi-1)(z_2+z_3),\qquad
+ V(z)=z_4-z_1+\varphi(z_2-z_3).
+\]
+Accept an integral lift $n$ if $R_h(n)$ has the same sum and internal coordinates as a point of the open cube. Suppose $c(h)\ne0$. The mirror line $d_a(t)=(0,t,at,-at,-t)$ can be followed with bounded error, i.e.
+\[
+ \sup_{k\in\NN}\|R_h(n(k))-d_a(k)\|_\infty<\infty
+\]
+for some choice of accepted $n(k)$ precisely when $a=\varphi-1$. At this speed the walk
+\[
+ n_i(t)=h_i-\lfloor p-d_a(t)_i\rfloor
+\]
+moves by single coordinate steps. Its increments have no period. It visits three window classes, of which every integer observation misses the same one.
+\leanrefs{\leanref{Frontiers/PenroseFixedCutWalk.lean}{same\_projection}, \leanref{Frontiers/PenroseFixedCutWalk.lean}{mirror\_line}, \leanref{Frontiers/PenroseFixedCutWalk.lean}{escape\_bound}, \leanref{Frontiers/PenroseFixedCutWalk.lean}{persists\_iff}, \leanref{Frontiers/PenroseFixedCutWalk.lean}{tick\_free}, \leanref{Frontiers/PenroseFixedCutWalk.lean}{single\_event}, \leanref{Frontiers/PenroseFixedCutWalk.lean}{edge\_crossing}, \leanref{Frontiers/PenroseFixedCutWalk.lean}{tick\_displacement}, \leanref{Frontiers/PenroseFixedCutWalk.lean}{no\_period}, \leanref{Frontiers/PenroseFixedCutWalk.lean}{physical\_escape}, \leanref{Frontiers/PenroseFixedCutWalk.lean}{three\_classes}}
+\end{proposition}
+
+\begin{proof}
+If the tracking error is at most $C$, the cube bounds $V(R_h(n))$. Since $V(d_a(t))=2(\varphi a-1)t$, we obtain
+\[
+ |\varphi a-1|\,|t|\le(1+\varphi)(1+C).
+\]
+At the selected speed both internal readings of $d_a$ vanish. The five fractional parts $\{p-d_a(t)_i\}$ supply a cube witness between events, with error less than one. At integer times none vanishes. Two simultaneous events at opposite velocities would give $2p\in\ZZ$, and events at the two different speeds would make $a$ rational. Hence each crossing changes one coordinate by a unit. Both neighbours are accepted, as the open intervals on either side show. At tick $k$ the displacement in coordinate $1$ is $k$ and that in coordinate $2$ differs from $ak$ by less than one. A periodic increment sequence would have rational mean.
+
+Take $c=c(h)\in\{1,2,3,4\}$, $r=c/5$, $\alpha=\varphi-1$ and $F_r(t)=\lfloor r-t\rfloor+\lfloor r+t\rfloor$. Summing the five floors gives
+\begin{equation}\label{eq:golden-slice}
+ j_h(t)=\sum_i n_i(t)=c-F_r(t)-F_r(\alpha t).
+\end{equation}
+Each floor pair is $0$ or $-1$ for $c=1,2$, and $0$ or $1$ for $c=3,4$. At integer times the first pair is zero. The following times attain all possibilities, in the order displayed.
+\[
+\begin{array}{c|c|c|c}
+ c & t=0,3/2,5/2 & t=0,4 & \text{missed at all integer ticks}\\ \hline
+ 1&1,2,3&1,2&3\\
+ 2&2,3,4&2,3&4\\
+ 3&3,2,1&3,2&1\\
+ 4&4,3,2&4,3&2
+\end{array}
+\]
+\end{proof}
+
+Figure~\ref{fig:penrose-walk} draws the walk in the physical plane. Give the $i$th coordinate vector the image $(\sin(2\pi i/5),\cos(2\pi i/5))$ and take $h$ as origin. Each region of the five grids gives a vertex by the floor rule. Two crossing grid lines give four adjacent regions, hence a rhombus. Following the mirror line through successive regions traces the edges shown.
+
+\input{figures/fig-penrose-walk}
+
+Over four successive inflated cuts the tick sets therefore contain the four classes with multiplicities $(1,3,3,1)$, counting each class once per cut. The complete walks give $(2,4,4,2)$. These are counts of observations across cuts, not time averages. Two complete walks separated by two inflations suffice to see all four classes. Section~\ref{sec:ym-honeycomb} will ask how long a single fixed walk can go without changing class.
+\leanrefs{\leanref{Frontiers/PenroseFrontierSampling.lean}{missing\_class}, \leanref{Frontiers/PenroseFrontierSampling.lean}{reversal\_pairs}, \leanref{Frontiers/BSD/InflationAndKummer.lean}{half\_cycle}, \leanref{Frontiers/BSD/InflationAndKummer.lean}{full\_cycle}, \leanref{Frontiers/BSD/InflationAndKummer.lean}{three\_insufficient}, \leanref{Frontiers/BSD/InflationAndKummer.lean}{multiplicities}}

@@ -1,0 +1,88 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % ---- Left panel: Spontaneous repelling Julia circle |w| = R_* ----
+  \begin{scope}[shift={(-3.8,0)}]
+    % Faint axes
+    \draw[RuleGray, line width=0.4pt] (-2.4,0) -- (2.4,0);
+    \draw[RuleGray, line width=0.4pt] (0,-2.2) -- (0,2.2);
+
+    % Contraction disk and repelling Julia circle
+    \fill[TintTeal!75] (0,0) circle (1.28);
+    \draw[AccentTeal, line width=1.25pt] (0,0) circle (1.28);
+
+    % Inward contraction arrows (0 < R < R_*)
+    \foreach \ang in {35, 145, 215, 325} {
+      \draw[-{Stealth[length=4pt,width=2.8pt]}, AccentNavy!80, line width=0.7pt]
+        (\ang:1.08) -- (\ang:0.42);
+    }
+    % Outward expansion arrows (R > R_*)
+    \foreach \ang in {35, 145, 215, 325} {
+      \draw[-{Stealth[length=4pt,width=2.8pt]}, AccentBurgundy!85, line width=0.7pt]
+        (\ang:1.45) -- (\ang:2.05);
+    }
+
+    % Ramified origin 0
+    \fill[AccentNavy] (0,0) circle (2.2pt);
+    \node[font=\scriptsize, text=InkDark, anchor=north west] at (0.04,-0.02) {$0$};
+
+    % Colliding preimages R_* and R_* e^{2 pi i / n}
+    \fill[AccentBurgundy] (0:1.28) circle (2.3pt);
+    \fill[AccentBurgundy] (120:1.28) circle (2.3pt);
+    \node[font=\scriptsize, text=AccentBurgundy, anchor=south west] at (1.30,0.06) {$R_*$};
+    \node[font=\scriptsize, text=AccentBurgundy, anchor=south east] at (-0.68,1.16) {$R_* \ee^{2\pi\ii/n}$};
+
+    % Radius and basin labels
+    \node[font=\scriptsize, text=AccentTeal, fill=white, inner sep=1.5pt]
+      at (0,-1.65) {$R_* = |c|^{-1/(n-1)}$};
+    \node[font=\scriptsize, text=AccentNavy] at (0,-0.74) {$|c|R^n < R$};
+    \node[font=\scriptsize, text=AccentBurgundy] at (1.58,1.88) {$|c|R^n > R$};
+
+    \node[font=\footnotesize, text=InkMuted] at (0,-2.65) {(a) Spontaneous repelling Julia circle ($n \ge 2$)};
+  \end{scope}
+
+  % ---- Right panel: Sheared circle |w - 1| = 1 -> cardioid under w -> w^2 ----
+  \begin{scope}[shift={(3.5,0)}]
+    \begin{scope}[shift={(-0.75,0.05)}, scale=0.60]
+      \draw[RuleGray, line width=0.4pt] (-1.4,0) -- (4.7,0);
+      \draw[RuleGray, line width=0.4pt] (0,-3.3) -- (0,3.3);
+
+      % Sheared circle |w - 1| = 1
+      \draw[AccentNavy, dashed, line width=0.95pt] (1,0) circle (1);
+
+      % Exact cardioid r(t) = 2(1 + cos t), x = r cos t, y = r sin t
+      \draw[AccentBurgundy, line width=1.15pt, domain=0:360, samples=160, smooth]
+        plot ({2*(1 + cos(\x))*cos(\x)}, {2*(1 + cos(\x))*sin(\x)});
+
+      % Source points on |w - 1| = 1
+      \foreach \x/\y in {0/0, 2/0, 1/1, 1/-1} {
+        \fill[AccentNavy] (\x,\y) circle (2.8pt);
+      }
+      \node[font=\scriptsize, text=AccentNavy, fill=white, inner sep=0.8pt, anchor=north east] at (-0.20,-0.16) {$0$};
+      \node[font=\scriptsize, text=AccentNavy, anchor=south west] at (2.02,0.10) {$2$};
+      \node[font=\scriptsize, text=AccentNavy, anchor=west] at (1.14,1.12) {$1+\ii$};
+      \node[font=\scriptsize, text=AccentNavy, anchor=north] at (1.12,-1.14) {$1-\ii$};
+
+      % Image points on cardioid: 0, 4, 2i, -2i
+      \foreach \x/\y in {4/0, 0/2, 0/-2} {
+        \fill[AccentBurgundy] (\x,\y) circle (3.0pt);
+      }
+      \node[font=\scriptsize, text=AccentBurgundy, anchor=south west] at (4.05,0.10) {$4$};
+      \node[font=\scriptsize, text=AccentBurgundy, anchor=south east] at (-0.12,2.04) {$2\ii$};
+      \node[font=\scriptsize, text=AccentBurgundy, anchor=north east] at (-0.12,-2.04) {$-2\ii$};
+
+      % Mapping arrow from (1,1) to (0,2)
+      \draw[-{Stealth[length=4pt,width=2.8pt]}, AccentTeal, line width=0.75pt, bend right=20]
+        (0.88,1.14) to node[midway, above right, xshift=1pt, yshift=1pt, font=\scriptsize, text=AccentTeal] {$w \mapsto w^2$} (0.12,1.96);
+
+      % Clean exterior labels
+      \node[font=\scriptsize, text=AccentBurgundy, anchor=west] at (2.85,2.60) {cardioid};
+      \node[font=\scriptsize, text=InkMuted, anchor=west] at (1.75,-3.35) {$(0,4;2\ii,-2\ii) = -\frac{3+4\ii}{5}$};
+    \end{scope}
+
+    \node[font=\footnotesize, text=InkMuted] at (0.35,-2.65) {(b) Cardioid breaks circle preservation};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: for every $c \in \CC^\times$ and $n \ge 2$, the non-invertible cover $w \mapsto c w^n$ spawns a unique repelling Julia circle $|w| = R_* = |c|^{-1/(n-1)}$ separating contraction to $0$ from escape to $\infty$. Right: the sheared circle $|w - 1| = 1$ (dashed, cross-ratio $-1$) is mapped by $w \mapsto w^2$ onto the cardioid $r = 2(1 + \cos\theta)$ (solid), whose four marked image points have non-real cross-ratio $-(3 + 4\ii)/5$.}
+\label{fig:julia-and-cardioid}
+\end{figure}

@@ -1,0 +1,138 @@
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\footnotesize, line cap=round, line join=round]
+
+  % --- Panel (a): Dual 2-torus T^2 vs. Mellin irrational line ---
+  \begin{scope}[shift={(0,0.55)}]
+    \node[font=\footnotesize\bfseries, text=AccentNavy] at (1.95, 4.72)
+      {(a) $L^2(\Sigma) \perp L^2(\RR_+^\times)$ on $\TT^2$};
+
+    % Fundamental square [0, 2pi]^2 (side L = 3.2cm: x in [0.35, 3.55], y in [0.65, 3.85])
+    \fill[TintTeal] (0.35, 0.65) rectangle (3.55, 3.85);
+    \draw[AccentTeal, line width=0.9pt] (0.35, 0.65) rectangle (3.55, 3.85);
+
+    % Subtle torus edge-identification chevrons (single on top/bottom, double on left/right)
+    \draw[AccentTeal, line width=0.8pt] (1.88, 3.77) -- (2.00, 3.85) -- (1.88, 3.93);
+    \draw[AccentTeal, line width=0.8pt] (1.88, 0.57) -- (2.00, 0.65) -- (1.88, 0.73);
+    \draw[AccentTeal, line width=0.8pt] (0.27, 2.15) -- (0.35, 2.27) -- (0.43, 2.15);
+    \draw[AccentTeal, line width=0.8pt] (0.27, 2.29) -- (0.35, 2.41) -- (0.43, 2.29);
+    \draw[AccentTeal, line width=0.8pt] (3.47, 2.15) -- (3.55, 2.27) -- (3.63, 2.15);
+    \draw[AccentTeal, line width=0.8pt] (3.47, 2.29) -- (3.55, 2.41) -- (3.63, 2.29);
+
+    % Axis labels
+    \node[below, font=\scriptsize, text=InkMuted] at (0.35, 0.56) {$0$};
+    \node[below, font=\scriptsize, text=InkMuted] at (3.55, 0.56) {$2\pi$};
+    \node[below, font=\scriptsize, text=AccentTeal] at (1.95, 0.42) {$\theta_2$ (prime $2$)};
+    \node[left, font=\scriptsize, text=InkMuted] at (0.28, 0.65) {$0$};
+    \node[left, font=\scriptsize, text=InkMuted] at (0.28, 3.85) {$2\pi$};
+    \node[left, rotate=90, anchor=south, font=\scriptsize, text=AccentTeal] at (0.14, 2.25) {$\theta_3$ (prime $3$)};
+
+    % Irrational Mellin line of slope log(3)/log(2) approx 1.585 wrapped on [0, 3.2]^2
+    % L = 3.2, L/m = 2.019
+    % Seg 1: (0,0) -> (2.019, 3.2) => (0.35, 0.65) -> (2.369, 3.85)
+    % Seg 2: (2.019, 0) -> (3.2, 1.872) => (2.369, 0.65) -> (3.55, 2.522)
+    % Seg 3: (0, 1.872) -> (0.838, 3.2) => (0.35, 2.522) -> (1.188, 3.85)
+    % Seg 4: (0.838, 0) -> (2.857, 3.2) => (1.188, 0.65) -> (3.207, 3.85)
+    % Seg 5: (2.857, 0) -> (3.2, 0.544) => (3.207, 0.65) -> (3.55, 1.194)
+    \begin{scope}
+      \clip (0.35, 0.65) rectangle (3.55, 3.85);
+      \draw[AccentBurgundy, line width=0.95pt,
+            postaction={decorate, decoration={markings, mark=at position 0.30 with {\arrow{Stealth[length=4.5pt]}}}}]
+        (0.35, 0.65) -- (2.369, 3.85);
+      \draw[AccentBurgundy, line width=0.95pt] (2.369, 0.65) -- (3.55, 2.522);
+      \draw[AccentBurgundy, line width=0.95pt] (0.35, 2.522) -- (1.188, 3.85);
+      \draw[AccentBurgundy, line width=0.95pt] (1.188, 0.65) -- (3.207, 3.85);
+      \draw[AccentBurgundy, line width=0.95pt] (3.207, 0.65) -- (3.55, 1.194);
+    \end{scope}
+
+    % Origin dot (only intersection with trivial character)
+    \fill[AccentNavy] (0.35, 0.65) circle (2.3pt);
+
+    % Compact legend below panel (a) so the torus itself stays uncluttered
+    \node[font=\scriptsize, text=AccentTeal, anchor=west] at (0.20, -0.18)
+      {\rule[0.5pt]{7pt}{5pt}\; $L^2(\Sigma)$: $\mathrm{vol}(\TT^2) = (2\pi)^2$};
+    \node[font=\scriptsize, text=AccentBurgundy, anchor=west] at (0.20, -0.56)
+      {\rule[2pt]{7pt}{1.1pt}\; $\calO_{\mathrm{Mellin}}$: slope $\tfrac{\log 3}{\log 2}\notin\QQ$, $\mathrm{vol}=0$};
+  \end{scope}
+
+  % --- Panel (b): Bost-Connes beta_c = 1 phase curve & finite vs. Type III_1 boundary ---
+  \begin{scope}[shift={(5.05,0.55)}]
+    \node[font=\footnotesize\bfseries, text=AccentNavy] at (3.25, 4.72)
+      {(b) Bost--Connes threshold $\beta_c = 1$};
+
+    % Plot region: beta in [0, 3.2] -> x in [0.55, 6.15] (scale 1.75)
+    %              y in [0, 6]      -> y_plot in [0.65, 3.85] (scale 0.5333)
+    % Mapping: X(b) = 0.55 + 1.75*b, Y(v) = 0.65 + 0.5333*v
+    % beta = 1 -> X = 2.30; beta = 2 -> X = 4.05; beta = 3 -> X = 5.80
+
+    % Shaded Type III_1 region 0 <= beta <= 1
+    \fill[TintBurgundy!80] (0.55, 0.65) rectangle (2.30, 3.85);
+
+    % Shaded Type I_inf Gibbs region 1 < beta <= 3.2
+    \fill[TintNavy!45] (2.30, 0.65) rectangle (6.15, 3.85);
+
+    % Axes
+    \draw[cp-arrow, InkMuted] (0.55, 0.65) -- (6.35, 0.65) node[right, font=\scriptsize] {$\beta$};
+    \draw[cp-arrow, InkMuted] (0.55, 0.65) -- (0.55, 4.02) node[above, font=\scriptsize] {$\sum n^{-\beta}$};
+
+    % Beta ticks
+    \node[below, font=\scriptsize, text=InkMuted] at (0.55, 0.60) {$0$};
+    \node[below, font=\scriptsize\bfseries, text=AccentBurgundy] at (2.30, 0.58) {$\beta_c = 1$};
+    \node[below, font=\scriptsize, text=AccentNavy] at (4.05, 0.60) {$2$};
+    \node[below, font=\scriptsize, text=InkMuted] at (5.80, 0.60) {$3$};
+    \draw[AccentBurgundy, line width=0.6pt] (2.30, 0.60) -- (2.30, 0.70);
+    \draw[AccentNavy, line width=0.6pt] (4.05, 0.60) -- (4.05, 0.70);
+    \draw[InkMuted, line width=0.5pt] (5.80, 0.60) -- (5.80, 0.70);
+
+    % Y ticks: 1, 2, 4, 6
+    \node[left, font=\scriptsize, text=InkMuted] at (0.50, 1.183) {$1$};
+    \node[left, font=\scriptsize, text=InkMuted] at (0.50, 1.717) {$2$};
+    \node[left, font=\scriptsize, text=InkMuted] at (0.50, 2.783) {$4$};
+    \node[left, font=\scriptsize, text=InkMuted] at (0.50, 3.850) {$6$};
+    \draw[InkMuted, line width=0.5pt] (0.51, 1.183) -- (0.59, 1.183);
+    \draw[InkMuted, line width=0.5pt] (0.51, 1.717) -- (0.59, 1.717);
+    \draw[InkMuted, line width=0.5pt] (0.51, 2.783) -- (0.59, 2.783);
+    \draw[InkMuted, line width=0.5pt] (0.51, 3.850) -- (0.59, 3.850);
+
+    % Vertical phase walls: beta = 1 (bold dashed burgundy), beta = 2 (dotted navy)
+    \draw[AccentBurgundy, dashed, line width=0.95pt] (2.30, 0.65) -- (2.30, 3.88);
+    \draw[AccentNavy, dotted, line width=0.8pt] (4.05, 0.65) -- (4.05, 3.85);
+    \draw[RuleGray, dotted, line width=0.6pt] (2.30, 1.183) -- (6.15, 1.183);
+
+    % Cauchy condensation bound y = (1 - 2^(1 - beta))^-1 for beta in [1.26, 3.2]
+    \begin{scope}
+      \clip (2.30, 0.65) rectangle (6.15, 3.86);
+      \draw[AccentTeal, line width=1.15pt, smooth, domain=1.26:3.2, samples=70]
+        plot ({0.55 + 1.75*\x}, {0.65 + 0.5333/(1 - pow(2, 1-\x))});
+    \end{scope}
+
+    % Exact point (beta=2, bound=2)
+    \fill[AccentNavy] (4.05, 1.717) circle (2.2pt);
+    \node[above right, font=\scriptsize, text=AccentNavy, xshift=1pt]
+      at (4.05, 1.72) {$\sum n^{-2} \le 2$};
+
+    % Curve label (cleanly in the open space to the right of the beta=2 line)
+    \node[right, font=\scriptsize, text=AccentTeal]
+      at (4.16, 2.52) {$\bigl(1 - 2^{1-\beta}\bigr)^{-1}$};
+
+    % Region annotations
+    \node[font=\scriptsize, align=center, text=AccentBurgundy] at (1.42, 2.52)
+      {\textbf{Type $\mathrm{III}_1$}\\$0 < \beta \le 1$\\$\sum n^{-\beta} = \infty$\\[2pt]{\fontsize{6}{7}\selectfont $\mathrm{III}_1{\rtimes}\RR{\to}\mathrm{II}_\infty$}};
+
+    \node[font=\scriptsize, align=center, text=InkMuted] at (5.25, 3.38)
+      {\textbf{Type $\mathrm{I}_\infty$ Gibbs}\\finite moments};
+
+    \node[font=\scriptsize, align=center, text=InkMuted] at (3.18, 1.00)
+      {$\langle n \rangle = \infty$};
+
+    % Compact horizontal layer bar underneath Panel (b)
+    \node[font=\scriptsize, text=AccentNavy, anchor=west] at (0.35, -0.18)
+      {\textbf{Layers 0--2} (classical KL, finite $\Mat_n(\CC)$ $\sigma_t^p$, $\CC^2$ toy BGL $K_W$)};
+    \node[font=\scriptsize, text=AccentBurgundy, anchor=west] at (0.35, -0.56)
+      {\textbf{Layer 3} (dilation test, Gibbs threshold, crossed product)};
+  \end{scope}
+
+\end{tikzpicture}
+\caption{Left: on the two-prime dual torus $\TT^2 = [0, 2\pi]^2/(2\pi\ZZ)^2$, the nonzero $\QQ_+^\times$-rays of $L^2(\Sigma)$ carry full two-dimensional Haar area $(2\pi)^2$, whereas the Mellin orbit $\calO_{\mathrm{Mellin}}$ of $L^2(\RR_+^\times)$ winds with irrational slope $\log 3 / \log 2$ and zero measure, forcing every bounded intertwiner to vanish (Theorem~\ref{thm:spectral-singularity}). Right: the Dirichlet partition-sum threshold at $\beta_c = 1$ separates the divergent Bost--Connes Type~$\mathrm{III}_1$ regime ($0 < \beta \le 1$, where Takesaki/CLPW crossed products restore a trace; $\beta = 0$ is tracial) from the Type~$\mathrm{I}_\infty$ Gibbs phase ($\beta > 1$, bounded by $(1 - 2^{1-\beta})^{-1}$, with divergent degree mean $\langle n \rangle = \infty$ on $1 < \beta \le 2$ and passing through $(2, 2)$ at $\beta = 2$; Theorems~\ref{thm:layers-0-1} and~\ref{thm:layers-2-3}).}
+\label{fig:spectral-singularity-and-layers}
+\end{figure}

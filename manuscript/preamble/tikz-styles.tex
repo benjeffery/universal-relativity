@@ -1,0 +1,83 @@
+% ============================================================================
+% Unified TikZ and tikz-cd Visual Style System
+% ============================================================================
+
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{
+  arrows.meta,
+  backgrounds,
+  calc,
+  decorations.markings,
+  decorations.pathreplacing,
+  fit,
+  positioning,
+  shapes.geometric
+}
+
+\tikzset{
+  >=Stealth,
+  cp-node/.style={
+    draw=AccentNavy,
+    fill=TintNavy,
+    rounded corners=3pt,
+    line width=0.65pt,
+    inner sep=6pt,
+    align=center,
+    font=\small,
+    text=InkDark
+  },
+  cp-highlight/.style={
+    cp-node,
+    draw=AccentTeal,
+    fill=TintTeal,
+    line width=0.8pt
+  },
+  cp-obstruction/.style={
+    cp-node,
+    draw=AccentBurgundy,
+    fill=TintBurgundy,
+    dashed,
+    line width=0.7pt
+  },
+  cp-muted/.style={
+    cp-node,
+    draw=RuleGray,
+    fill=white,
+    text=InkMuted
+  },
+  cp-arrow/.style={
+    -{Stealth[length=5pt,width=3.5pt]},
+    draw=AccentNavy,
+    line width=0.75pt
+  },
+  cp-dashed/.style={
+    cp-arrow,
+    dashed,
+    draw=InkMuted
+  },
+  cp-dual/.style={
+    {Stealth[length=4.5pt,width=3pt]}-{Stealth[length=4.5pt,width=3pt]},
+    draw=AccentTeal,
+    line width=0.75pt
+  },
+  cp-label/.style={
+    font=\scriptsize,
+    text=InkMuted,
+    fill=white,
+    inner sep=1.5pt
+  },
+  cp-group/.style={
+    draw=RuleGray,
+    fill=TintNavy!45,
+    rounded corners=5pt,
+    inner sep=9pt,
+    line width=0.5pt
+  }
+}
+
+\tikzcdset{
+  arrow style=tikz,
+  diagrams={>={Stealth[length=4.5pt,width=3pt]}},
+  every arrow/.append style={line width=0.65pt, draw=AccentNavy}
+}

@@ -1,0 +1,18 @@
+# Temporary LaTeX build directories and auxiliary files
+manuscript/.build.*/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Lean build cache and downloaded Mathlib packages
+certificates/lean/.lake/
+
+# Python bytecode
+__pycache__/
+*.py[cod]

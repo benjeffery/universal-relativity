@@ -1,0 +1,250 @@
+\section[Hyperbolic geometry, 2PN clocks, and isotropic vacuum Einstein]{Hyperbolic tetrahedron geometry, radial gauge breaking, Blaschke clocks, and exact isotropic vacuum Einstein equations}
+\label{sec:h3-2pn}
+
+Sections~\ref{sec:e8-gauge-charge}--\ref{sec:lorentz-so10-chirality} extracted internal gauge, charge, RG, anomaly, three-generation chirality, and Yukawa structure from the degree-$30$ lattice $E_8$ and showed that gauging $\fraku(1)_{B-L}$ leaves the internal centraliser strictly compact; we now return to the hyperbolic $3$-ball $B^3 \subset \PP(\Herm_2(\CC))$ and degree-$2$ Blaschke clocks of Section~\ref{sec:singular-founder} to test their exact algebraic invariants against relativistic radial geometry and static four-dimensional vacuum gravity~\cite{Will2014,Lichnerowicz1944}.
+
+Four linked results follow cleanly. First, the overlapping-triple centre $H_1 \in B^3$ from Proposition~\ref{prop:projective-centre-curvature} sits at exact Poincar\'e radius $r = 1/\sqrt{13}$ and Klein speed $v = \sqrt{13}/7$, strictly distinct from the $4/3$ polar boost (Section~\ref{sec:h3-tetrahedron}). Second, a unimodular diagonal radial gauge cannot reproduce the Poincar\'e hyperbolic factor except at the single crossover radius $r = \sqrt{2} - 1$, and any non-unit radial lift breaks shared Hermitian rigidity (Section~\ref{sec:radial-gauge-obstruction}). Third, at $r = u/2$, the degree-$2$ Blaschke clock ratio $N = v_1(u/2, -1)/v_1(u/2, +1)$ reproduces isotropic Schwarzschild $g_{00}$ and agrees with $\ee^{-2u}$ through 2PN before separating by $-1/6$ at $u^3$, while the naive reciprocal spatial factor $N^{-2}$ peels away from isotropic $g_{rr}^{\mathrm{iso}} = (1 + u/2)^4$ already at 2PN by $-1/2$, and the rationalised algebraic entropy deficit obeys $u^2/16 \le D_{\mathrm{alg}}(u/2) \le u^2/8$ (Section~\ref{sec:2pn-blaschke-test}). Fourth, the very same degree-$2$ Blaschke potential $v_1$ supplies the conformal factor $\psi(R) = 2/v_1(u/2, -1) = 1 + m/(2R)$ directly: replacing the naive spatial metric $N^{-2}\delta_{ij}$ by the Lichnerowicz conformal factor $\psi^4 \delta_{ij}$ cures the $-1/2 u^2$ 2PN defect identically, solves all four nonlinear $4\mathrm{D}$ vacuum Einstein equations $R_{\mu\nu} = 0$, recovers Schwarzschild areal radius, Einstein--Rosen inversion, and Kretschmann curvature $K = 48 m^2/r^6$, and extends directly to the unique $p = 4$ conformal-power rigidity, exact $N$-body Brill--Lindquist binding energy $-\sum_{i<j} m_i m_j / d_{ij}$, discrete $2\mathrm{D}/3\mathrm{D}$ harmonic Gauss flux, and unique $O(k^4)$/$O(k^6)$ isotropy of the $24$-cell $D_4$ and $F_4$ root Laplacians (Section~\ref{sec:lichnerowicz-einstein}).
+
+\subsection{Klein--Poincar\'e correspondence for the \texorpdfstring{$\HH^3$}{H3} tetrahedron centre}
+\label{sec:h3-tetrahedron}
+
+Recall from Proposition~\ref{prop:projective-centre-curvature} the primitive cube root $\omega = (-1 + \ii\sqrt{3})/2$ and the overlapping-triple centre $H_1 \in B^3 \subset \PP(\Herm_2(\CC))$ with invariants $\det H_1 = 1$ and $\tr H_1 = 7/3$, written explicitly as
+\[
+  H_1 = \begin{pmatrix} 2/3 & -\omega^2 / 3 \\ -\omega / 3 & 5/3 \end{pmatrix}.
+\]
+In the upper-half-space / hyperboloid model of $\HH^3 \simeq B^3$, the hyperbolic distance $\rho$ of a unit-determinant positive-definite centre $H$ from the basepoint $I$ satisfies $\cosh\rho = \tfrac{1}{2}\tr H$.
+
+\begin{proposition}[Exact Klein--Poincar\'e invariants of $H_1$ and polar-boost separation]
+\label{prop:h3-klein-poincare}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Positive-definite $\HH^3$ centre.} $H_1^\dagger = H_1$, $\det H_1 = 1$, $\tr H_1 = 7/3$, $H_1$ is strictly positive definite, and $\cosh\rho = \tfrac{1}{2}\tr H_1 = 7/6$.
+  \item \emph{Exact Klein--Poincar\'e correspondence.} Setting $r = 1/\sqrt{13} \in (0, 1)$ (Poincar\'e radius) and $v = \sqrt{13}/7 \in (0, 1)$ (Klein speed) gives
+  \[
+    \frac{1 + r^2}{1 - r^2} = \frac{7}{6}, \qquad
+    v^2 = 1 - \left(\frac{6}{7}\right)^2, \qquad
+    \frac{v}{1 + \sqrt{1 - v^2}} = r, \qquad
+    1 - r^2 = \frac{12}{13}.
+  \]
+  \item \emph{Polar-boost separation.} The $4/3$ equatorial-to-polar boost $\cosh\eta = 7/(4\sqrt{3})$ satisfies $\cosh^2\eta = 49/48 \ne 49/36 = (7/6)^2$, strictly separating $\cosh\eta \ne 7/6$.
+\end{enumerate}
+\leanrefs{\leanref{Physics/RadialGaugeH3And2PNTest.lean}{h1\_in\_H3}, \leanref{Physics/RadialGaugeH3And2PNTest.lean}{klein\_poincare\_1\_over\_13}, \leanref{Physics/RadialGaugeH3And2PNTest.lean}{polar\_boost\_ne\_h3\_cosh}}
+\end{proposition}
+
+\begin{proof}
+For~(1), $\bar\omega = \omega^2$ gives $H_1^\dagger = H_1$, $\det H_1 = 10/9 - \omega^3/9 = 1$, and $\tr H_1 = 7/3$; since $H_{00} = 2/3 > 0$ and $\det H_1 = 1 > 0$, Sylvester's criterion makes $H_1$ strictly positive definite. For~(2), $r^2 = 1/13$ gives $(1 + 1/13)/(1 - 1/13) = 14/12 = 7/6$ and $1 - r^2 = 12/13$, while $1 - v^2 = 1 - 13/49 = (6/7)^2$ yields $v/(1 + \sqrt{1 - v^2}) = (\sqrt{13}/7)/(13/7) = 1/\sqrt{13} = r$. Part~(3) follows directly by squaring: $49/48 \ne 49/36$.
+\end{proof}
+
+\subsection{Radial-gauge obstruction and Hermitian-rigidity breaking}
+\label{sec:radial-gauge-obstruction}
+
+Can a diagonal scaling transformation reproduce the Poincar\'e hyperbolic factor $(1 + r^2)/(1 - r^2)$, or preserve a shared Hermitian centre across unequal radii? For $r > 0$, define the unimodular diagonal radial gauge and off-diagonal radial lift
+\[
+  G(r) = \begin{pmatrix} r^{-1/2} & 0 \\ 0 & r^{1/2} \end{pmatrix}, \qquad
+  L(r) = \begin{pmatrix} 0 & r \\ r^{-1} & 0 \end{pmatrix}.
+\]
+
+\begin{theorem}[Diagonal radial-gauge separation and Hermitian-rigidity breaking]
+\label{thm:radial-gauge-obstruction}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Unique crossover radius $r_* = \sqrt{2} - 1$.} For every $r > 0$, $\det G(r) = 1$ and the congruence $G(r)^\top I G(r) = \diag(r^{-1}, r)$ has half-trace $(r + r^{-1})/2$. On the open Poincar\'e interval $0 < r < 1$,
+  \[
+    \frac{r + r^{-1}}{2} = \frac{1 + r^2}{1 - r^2}
+      \iff r = \sqrt{2} - 1,
+  \]
+  at which both equal $\sqrt{2}$. Everywhere else on $(0, 1)$ they separate: at $r = 1/2$, $5/4 \ne 5/3$; at $r = 1/\sqrt{13}$, $\bigl((r + r^{-1})/2\bigr)^2 = 49/13 \ne 49/36 = (7/6)^2$.
+  \item \emph{Non-unit radial lifts break shared Hermitian rigidity.} For every $r > 0$ with $r \ne 1$, there exists no positive-definite Hermitian matrix $H \in \Herm_2(\CC)$ satisfying both $L(1)^\dagger H L(1) = H$ and $L(r)^\dagger H L(r) = H$. By contrast, at $r = 1$, $H = I$ satisfies both.
+\end{enumerate}
+\leanrefs{\leanref{Physics/RadialGaugeH3And2PNTest.lean}{radial\_gauge\_vs\_poincare}, \leanref{Physics/RadialGaugeH3And2PNTest.lean}{radial\_lift\_breaks\_hermitian\_rigidity}}
+\end{theorem}
+
+\begin{proof}
+For~(1), clearing denominators in $(r + r^{-1})/2 = (1 + r^2)/(1 - r^2)$ on $(0, 1)$ yields $(1 + r^2)(1 - r^2) = 2r(1 + r^2)$. Cancelling $1 + r^2 > 0$ gives $r^2 + 2r - 1 = 0$, whose unique positive root is $r_* = \sqrt{2} - 1$ (with $r_*^{-1} = \sqrt{2} + 1$ and $(r_* + r_*^{-1})/2 = \sqrt{2}$). Direct evaluation checks $r = 1/2$ and $r = 1/\sqrt{13}$.
+
+For~(2), if $H$ is preserved by both $L(1)$ and $L(r)$, then it is preserved by their product $L(1)L(r) = \diag(r^{-1}, r)$, whose $(0, 0)$-entry forces $r^{-2} H_{00} = H_{00}$. Positive definiteness of $H$ forces $H_{00} > 0$, hence $r^{-2} = 1$, contradicting $r > 0$, $r \ne 1$. At $r = 1$, $L(1)^\dagger I L(1) = I$.
+\end{proof}
+
+\subsection{Isotropic Schwarzschild, 2PN--3PN series separation, and the entropy-deficit bracket}
+\label{sec:2pn-blaschke-test}
+
+Recall from Theorem~\ref{thm:blaschke-clock}(2) the degree-$2$ Blaschke Poisson-kernel clock speed
+\[
+  v_1(r, s) = 1 + \frac{1 - r^2}{1 - 2 r s + r^2} \qquad (s = \cos\theta \in [-1, 1]),
+\]
+whose antipodal ratio $v_1(r, -1)/v_1(r, +1) = (1 - r)/(1 + r) = \ee^{-\rho}$ uniquely singled out degree two. Setting $r = u/2$ for $0 \le u < 2$ places the degree-$2$ Blaschke speeds directly alongside the isotropic Schwarzschild metric components $g_{00}^{\mathrm{iso}} = ((1 - u/2)/(1 + u/2))^2$ and $g_{rr}^{\mathrm{iso}} = (1 + u/2)^4$ in the dimensionless parameter $u$~\cite{Will2014} (deriving the spatial profile $r(R) = GM/(2 R c^2)$ from three-dimensional potential theory lies outside the purely algebraic identities certified below).
+
+\begin{theorem}[All-order isotropic Blaschke identities, 2PN/3PN separations, and entropy deficit]
+\label{thm:iso-2pn-3pn-entropy}
+\leavevmode
+\begin{enumerate}
+  \item \emph{All-order antipodal isotropic identities.} For every $0 \le u < 2$ with $r = u/2$,
+  \[
+    v_1(r, +1) = \frac{2}{1 - r}, \qquad
+    v_1(r, -1) = \frac{2}{1 + r}, \qquad
+    \frac{v_1(r, -1)}{v_1(r, +1)} = \frac{1 - u/2}{1 + u/2}, \qquad
+    \frac{2}{v_1(r, -1)} = 1 + \frac{u}{2}.
+  \]
+  \item \emph{Exact 2PN and 3PN series separations.} Over $\QQ$, for $1 \pm u/2 \ne 0$,
+  \begin{align*}
+    \left(\frac{1 - u/2}{1 + u/2}\right)^2
+      &= 1 - 2u + 2u^2 - \frac{3}{2} u^3 + u^4 - \frac{u^5(\tfrac{5}{8} + \tfrac{1}{4} u)}{(1 + u/2)^2}, \\
+    \left(1 + \frac{u}{2}\right)^4
+      &= 1 + 2u + \frac{3}{2} u^2 + \frac{1}{2} u^3 + \frac{1}{16} u^4, \\
+    \left(\frac{1 + u/2}{1 - u/2}\right)^2
+      &= 1 + 2u + 2u^2 + \frac{3}{2} u^3 + u^4 + \frac{u^5(\tfrac{5}{8} - \tfrac{1}{4} u)}{(1 - u/2)^2}.
+  \end{align*}
+  Hence $((1 - u/2)/(1 + u/2))^2$ agrees with the exponential truncation $1 - 2u + 2u^2 - \tfrac{4}{3} u^3$ of $\ee^{-2u}$ through 2PN ($u^2$) and separates cleanly at 3PN ($u^3$: $-\tfrac{3}{2} \ne -\tfrac{4}{3}$, difference $-\tfrac{1}{6} u^3$ between the cubic truncations). By contrast, isotropic $g_{rr}^{\mathrm{iso}} = (1 + u/2)^4$ agrees with the naive reciprocal Blaschke square $((1 + u/2)/(1 - u/2))^2$ at $u^0, u^1$ (1PN) and separates already at 2PN ($u^2$: $\tfrac{3}{2} \ne 2$, with difference $-\tfrac{1}{2} u^2 - u^3 - \tfrac{15}{16} u^4$ between the quartic truncations, i.e.\ $-\tfrac{1}{2} u^2 - u^3 - \tfrac{15}{16} u^4 + O(u^5)$).
+  \item \emph{Even-order algebraic entropy-deficit bracket.} For every $r \in \RR$ with $r^2 \le 1$, define the algebraic Blaschke deficit
+  \[
+    D_{\mathrm{alg}}(r) = 1 - \frac{1 + \sqrt{1 - r^2}}{2} = \frac{r^2}{2\bigl(1 + \sqrt{1 - r^2}\bigr)}
+  \]
+  (related to the logarithmic Blaschke entropy deficit $\Delta h(r) = \log 2 - \log(1 + \sqrt{1 - r^2})$ of Section~\ref{sec:wigner-nobservers} by $\Delta h(r) = -\log(1 - D_{\mathrm{alg}}(r))$). Setting $r = u/2$ for $0 \le u \le 2$ kills the linear $O(u)$ term identically and yields the two-sided quadratic bracket
+  \[
+    \frac{u^2}{16} \le D_{\mathrm{alg}}\!\left(\frac{u}{2}\right) = \frac{u^2}{8\bigl(1 + \sqrt{1 - (u/2)^2}\bigr)} \le \frac{u^2}{8}.
+  \]
+\end{enumerate}
+\leanrefs{\leanref{Physics/RadialGaugeH3And2PNTest.lean}{iso\_schwarzschild\_antipodal\_identities}, \leanref{Physics/RadialGaugeH3And2PNTest.lean}{iso\_metric\_series\_2pn\_and\_3pn\_separation}, \leanref{Physics/RadialGaugeH3And2PNTest.lean}{entropy\_deficit\_even\_order\_leading}}
+\end{theorem}
+
+\begin{proof}
+For~(1), at $s = +1$ we have $1 - 2r + r^2 = (1 - r)^2$, so $v_1(r, +1) = 1 + (1 + r)/(1 - r) = 2/(1 - r)$, and similarly $v_1(r, -1) = 2/(1 + r)$, giving both the ratio and inverse immediately.
+
+For~(2), multiplying out $(1 \pm u/2)^2$ against the degree-$4$ polynomials verifies the exact rational remainders $\mp u^5(\tfrac{5}{8} \pm \tfrac{1}{4} u)$, while direct binomial expansion gives $(1 + u/2)^4 = 1 + 2u + \tfrac{3}{2} u^2 + \tfrac{1}{2} u^3 + \tfrac{1}{16} u^4$, exposing the exact coefficients $-\tfrac{3}{2} - (-\tfrac{4}{3}) = -\tfrac{1}{6}$ at $u^3$ and $\tfrac{3}{2} - 2 = -\tfrac{1}{2}$ at $u^2$.
+
+For~(3), rationalising $(1 - \sqrt{1 - r^2})/2$ by multiplying numerator and denominator by $1 + \sqrt{1 - r^2} \in [1, 2]$ yields $r^2 / \bigl(2(1 + \sqrt{1 - r^2})\bigr)$; substituting $r = u/2$ and using $1 \le 1 + \sqrt{1 - (u/2)^2} \le 2$ gives $u^2/16 \le D_{\mathrm{alg}}(u/2) \le u^2/8$.
+\end{proof}
+
+\input{figures/fig-h3-radial-and-2pn}
+
+\subsection{Lichnerowicz--Blaschke cure of the \texorpdfstring{$-\tfrac{1}{2}u^2$}{2PN} defect, exact 4D vacuum Einstein \texorpdfstring{$R_{\mu\nu} = 0$}{R(mu,nu) = 0}, and discrete 3D harmonic flux}
+\label{sec:lichnerowicz-einstein}
+
+Theorem~\ref{thm:iso-2pn-3pn-entropy} exposed a sharp 2PN split: pairing $g_{00} = -N^2$ with the naive reciprocal spatial factor $g_{rr} = N^{-2}$ disagrees with isotropic Schwarzschild $g_{rr}^{\mathrm{iso}} = (1 + u/2)^4$ by $-\tfrac{1}{2} u^2$. Yet the fourth identity of Theorem~\ref{thm:iso-2pn-3pn-entropy}(1) already hands us the exact conformal factor directly from the \emph{same} degree-$2$ Blaschke potential $v_1$:
+\[
+  \psi(R) = \frac{2}{v_1(u/2, -1)} = 1 + \frac{m}{2R}, \qquad
+  N(R) = \frac{v_1(u/2, -1)}{v_1(u/2, +1)} = \frac{1 - m/(2R)}{1 + m/(2R)}
+  \qquad \left(u = \frac{m}{R}\right).
+\]
+In three spatial dimensions, Lichnerowicz's conformal ansatz $\gamma_{ij} = \psi^4 \delta_{ij}$~\cite{Lichnerowicz1944} turns spatial scalar flatness $R^{(3)} = 0$ into the flat-space Laplace equation $\psi'' + \frac{2}{R}\psi' = 0$. Remarkably, replacing the naive spatial factor $N^{-2}$ by $\psi^4$ simultaneously cures the $-\tfrac{1}{2} u^2$ 2PN defect and solves the full nonlinear four-dimensional vacuum Einstein equations identically at all orders.
+
+\begin{theorem}[3D Lichnerowicz--Blaschke correspondence and exact 4D isotropic vacuum Einstein solution]
+\label{thm:lichnerowicz-blaschke-einstein}
+Consider static spherically symmetric metrics $\dd s^2 = -A(R)\,\dd t^2 + B(R)\,\dd R^2 + C(R)(\dd\theta^2 + \sin^2\theta\,\dd\phi^2)$ with smooth radial jets $(A, B, C)$ away from coordinate singularities $R = 0$, $2R \pm m = 0$, $\sin\theta = 0$.
+\begin{enumerate}
+  \item \emph{Exact 3D Lichnerowicz identity.} For any conformally flat spatial metric $B = \psi^4$, $C = R^2\psi^4$ with $R \ne 0$ and $\psi(R) \ne 0$,
+  \[
+    R^{(3)} = -8\,\psi^{-5}\!\left(\psi'' + \frac{2}{R}\psi'\right), \qquad
+    (R\psi)'' = R\!\left(\psi'' + \frac{2}{R}\psi'\right), \qquad
+    R^{(3)} = 0 \iff (R\psi)'' = 0.
+  \]
+  \item \emph{Blaschke generation and harmonicity.} Setting $u = m/R$ ($R > 0$, $2R + m \ne 0$), the single degree-$2$ Blaschke speed $v_1$ produces both $\psi(R) = 2/v_1(u/2, -1) = 1 + m/(2R)$ and $N(R) = v_1(u/2, -1)/v_1(u/2, +1)$ (for $2R - m \ne 0$), and both $\psi$ and $N\psi = 1 - m/(2R)$ are strictly 3D harmonic:
+  \[
+    \psi'' + \frac{2}{R}\psi' = 0, \qquad
+    R^{(3)} = 0, \qquad
+    (N\psi)'' + \frac{2}{R}(N\psi)' = 0.
+  \]
+  \item \emph{Exact 4D vacuum Einstein equations $R_{\mu\nu} = 0$.} On the isotropic metric $\dd s^2 = -N(R)^2\,\dd t^2 + \psi(R)^4(\dd R^2 + R^2\,\dd\Omega^2)$, all four diagonal Levi-Civita Ricci components vanish identically---both in closed form and directly via the full $\mathrm{Fin}\,4$ Christoffel contraction---yielding
+  \[
+    R_{tt} = R_{RR} = R_{\theta\theta} = R_{\phi\phi} = 0, \qquad
+    R = 0, \qquad
+    G^t_t = G^R_R = G^\theta_\theta = 0.
+  \]
+  \item \emph{Schwarzschild pullback, Einstein--Rosen inversion, and Kretschmann curvature.} Defining the areal radius $r(R) = R\psi(R)^2 = (2R + m)^2/(4R)$ gives $r'(R) = 1 - m^2/(4R^2)$,
+  \[
+    1 - \frac{2m}{r(R)} = N(R)^2, \qquad
+    \left(1 - \frac{2m}{r(R)}\right)^{-1} r'(R)^2 = \psi(R)^4,
+  \]
+  the exact Einstein--Rosen inversion symmetry $R \mapsto m^2/(4R)$ ($m \ne 0$) fixing $r$ and $N^2$ while flipping $N \mapsto -N$~\cite{EinsteinRosen1935}, and the exact 4D Kretschmann scalar
+  \[
+    K = R_{\mu\nu\rho\sigma} R^{\mu\nu\rho\sigma}
+      = \frac{48 m^2}{r(R)^6}
+      = \frac{48 m^2}{R^6 \psi(R)^{12}}
+      = \frac{196{,}608\, R^6 m^2}{(2R + m)^{12}}
+  \]
+  (strictly distinguished from $48 m^2 / r^{12}$ whenever $m \ne 0$, $r > 0$, $r \ne 1$).
+\end{enumerate}
+\leanrefs{\leanref{Physics/IsotropicEinsteinLichnerowiczBlaschkeAnd3DHarmonic.lean}{lichnerowicz\_3d\_exact}, \leanref{Physics/IsotropicEinsteinLichnerowiczBlaschkeAnd3DHarmonic.lean}{blaschke\_correspondence\_and\_harmonicity}, \leanref{Physics/IsotropicEinsteinLichnerowiczBlaschkeAnd3DHarmonic.lean}{iso\_schwarzschild\_vacuum\_einstein}, \leanref{Physics/IsotropicEinsteinLichnerowiczBlaschkeAnd3DHarmonic.lean}{schwarzschild\_pullback\_and\_einstein\_rosen}, \leanref{Physics/IsotropicEinsteinLichnerowiczBlaschkeAnd3DHarmonic.lean}{iso\_schwarzschild\_kretschmann}}
+\end{theorem}
+
+\begin{proof}
+Evaluating the general Levi-Civita Ricci contraction $\sum_\lambda (\partial_\lambda \Gamma^\lambda_{\mu\nu} - \partial_\nu \Gamma^\lambda_{\mu\lambda}) + \sum_{\lambda,\sigma}(\Gamma^\lambda_{\lambda\sigma}\Gamma^\sigma_{\mu\nu} - \Gamma^\lambda_{\nu\sigma}\Gamma^\sigma_{\mu\lambda})$ on a diagonal static spherically symmetric metric reduces it identically to the closed-form expressions in $(A, B, C)$ and their first two radial derivatives (certified via Mathlib's \texttt{HasDerivAt} in the linked Lean file). Substituting $B = \psi^4$, $C = R^2\psi^4$ simplifies the 3D Ricci scalar to $-8\psi^{-5}(\psi'' + \frac{2}{R}\psi')$, proving~(1). For $\psi = 1 + m/(2R)$ and $N = (2R - m)/(2R + m)$, direct rational clearing verifies $v_1(u/2, -1) = 4R/(2R + m)$, $v_1(u/2, +1) = 4R/(2R - m)$, $(R\psi)'' = 0$, and $(RN\psi)'' = (R - m/2)'' = 0$, giving~(2). Substituting the radial jets of $N^2, \psi^4, R^2\psi^4$ into the diagonal Ricci components annihilates all four identically over $\RR$, giving~(3). Finally, $r(R) = (2R + m)^2/(4R)$ satisfies $1 - 2m/r = (2R - m)^2/(2R + m)^2 = N^2$, is invariant under $R \mapsto m^2/(4R)$ while $N$ flips sign, and summing the six sectional curvatures yields $K = 4(K_{tR}^2 + 2 K_{t\theta}^2 + 2 K_{R\theta}^2 + K_{\theta\phi}^2) = 48 m^2 / r^6$.
+\end{proof}
+
+Two sharp negative controls demonstrate both why the naive reciprocal spatial metric $N^{-2}$ fails Einstein's equations right at 2PN and why 3D spatial flatness $R^{(3)} = 0$ alone does not determine the mass coefficient of $\psi$.
+
+\begin{obstruction}[Exact 2PN Einstein violations for naive $B = N^{-2}$ and wrong mass $\psi_{\mathrm{wrong}} = 1 + m/R$]
+\label{obs:naive-einstein-violations}
+Let $R \ne 0$, $2R + m \ne 0$, and $2R - m \ne 0$.
+\begin{enumerate}
+  \item \emph{Naive reciprocal metric $-N^2\,\dd t^2 + N^{-2}(\dd R^2 + R^2\,\dd\Omega^2)$.} Retaining $N^{-2}$ instead of $\psi^4$ produces an exact nonzero Einstein tensor:
+  \[
+    R_{tt} = -\frac{8 m^3 (2R - m)^2}{R(2R + m)^6}, \qquad
+    G^t_t = \frac{16 m^2 (R + m)}{R(2R + m)^4}, \qquad
+    G^R_R = -\frac{16 m^2}{(2R + m)^4} = -G^\theta_\theta.
+  \]
+  Hence $G^t_t > 0$ (for $R, m > 0$) and $G^R_R < 0$ (for $m \ne 0$) violate vacuum Einstein already at 2PN ($O(m^2/R^4) = O(u^2/R^2)$), matching the $-\tfrac{1}{2} u^2$ spatial defect of Theorem~\ref{thm:iso-2pn-3pn-entropy}, whereas $R_{tt}$ first fails at $O(u^3/R^2)$.
+  \item \emph{Wrong-mass harmonic control $\psi_{\mathrm{wrong}}(R) = 1 + m/R$ ($R + m \ne 0$).} Doubling the mass coefficient in $\psi$ preserves both 3D spatial flatness ($R^{(3)} = 0$) and the ADM Hamiltonian constraint ($G^t_t = 0$) identically, yet breaks 4D vacuum rigidity whenever $m \ne 0$:
+  \[
+    R_{tt} = -\frac{8 R^4 m^2 (2R - m)}{(R + m)^5 (2R + m)^4} \ne 0, \qquad
+    G^R_R = -\frac{4 R^3 m (2R^2 + m^2)}{(2R - m)(R + m)^6 (2R + m)} \ne 0.
+  \]
+\end{enumerate}
+\leanrefs{\leanref{Physics/IsotropicEinsteinLichnerowiczBlaschkeAnd3DHarmonic.lean}{naive\_isotropic\_einstein\_violations}, \leanref{Physics/IsotropicEinsteinLichnerowiczBlaschkeAnd3DHarmonic.lean}{wrong\_mass\_control\_violations}}
+\end{obstruction}
+
+\begin{proof}
+Direct rational simplification of the closed-form Ricci and Einstein formulas of Theorem~\ref{thm:lichnerowicz-blaschke-einstein} on the radial jets of $N^{-2}$ and $\psi_{\mathrm{wrong}}^4$ yields every closed form and strict sign inequality directly.
+\end{proof}
+
+Smooth radial calculus was used in Theorem~\ref{thm:lichnerowicz-blaschke-einstein} solely to verify the continuum Einstein equations; the underlying harmonic $1/R$ flux law itself admits an exact, smoothness-free discrete counterpart on every cubical lattice $[-N, N]^d \subset \ZZ^d$ ($d \in \{2, 3\}$). Write $(-\Delta_d f)(p) = 2d\,f(p) - \sum_{\|q - p\|_1 = 1} f(q)$ for the discrete negative Laplacian and $\mathrm{Flux}_d(N, f)$ for the sum of $f(p) - f(q)$ over all $2d(2N + 1)^{d-1}$ outgoing boundary edges of $[-N, N]^d$.
+
+\begin{proposition}[Smoothness-free discrete $2\mathrm{D}$ and $3\mathrm{D}$ harmonic Gauss-flux theorem]
+\label{prop:discrete-gauss-flux}
+For every $N \in \NN$ and every function $f : \ZZ^d \to \QQ$ ($d \in \{2, 3\}$):
+\begin{enumerate}
+  \item $\sum_{p \in [-N, N]^d} (-\Delta_d f)(p) = \mathrm{Flux}_d(N, f)$, across $4(2N + 1)$ outgoing edges in $2\mathrm{D}$ and $6(2N + 1)^2$ outgoing edges in $3\mathrm{D}$.
+  \item Every discrete Green's function $G : \ZZ^d \to \QQ$ solving $(-\Delta_d G)(p) = \delta_0(p)$ carries exact quantised unit boundary flux $\mathrm{Flux}_d(N, G) = 1$, independent of $N$.
+  \item \emph{Controls.} In $3\mathrm{D}$, $\mathrm{Flux}_3(0, \delta_0) = 6$, $\mathrm{Flux}_3(N, \delta_0) = 0$ for all $N \ge 1$, $\mathrm{Flux}_3(N, c) = 0$ for every constant $c \in \QQ$, and $\mathrm{Flux}_3(N, x^2 + y^2 + z^2) = -6(2N + 1)^3$.
+\end{enumerate}
+\leanrefs{\leanref{Physics/IsotropicEinsteinLichnerowiczBlaschkeAnd3DHarmonic.lean}{discrete\_gauss\_flux\_2d}, \leanref{Physics/IsotropicEinsteinLichnerowiczBlaschkeAnd3DHarmonic.lean}{discrete\_gauss\_flux\_3d}, \leanref{Physics/IsotropicEinsteinLichnerowiczBlaschkeAnd3DHarmonic.lean}{discrete\_gauss\_flux\_witnesses\_and\_controls}, \leanref{Physics/IsotropicEinsteinLichnerowiczBlaschkeAnd3DHarmonic.lean}{isotropic\_einstein\_lichnerowicz\_blaschke\_and\_3d\_harmonic\_headline}}
+\end{proposition}
+
+\begin{proof}
+Splitting $(-\Delta_d f)$ into its $d$ one-dimensional negative Laplacians reduces~(1) immediately to the 1D telescoping identity $\sum_{i = -N}^N \bigl((f(i) - f(i+1)) + (f(i) - f(i-1))\bigr) = (f(N) - f(N+1)) + (f(-N) - f(-N-1))$, proved by induction on $N$. Evaluating~(1) on $(-\Delta_d G) = \delta_0$ (with $0 \in [-N, N]^d$), on a constant, and on $x^2 + y^2 + z^2$ (whose discrete negative Laplacian equals $-6$ at every lattice point) gives~(2) and~(3).
+\end{proof}
+
+Two natural questions arise immediately from Theorem~\ref{thm:lichnerowicz-blaschke-einstein} and Proposition~\ref{prop:discrete-gauss-flux}: first, why does the conformal exponent $p = 4$ in $\gamma_{ij} = \psi^4\delta_{ij}$ linearise $R^{(3)} = 0$ to arbitrary-$N$ multi-body superposition and exact gravitational binding energy~\cite{BrillLindquist1963}; second, how isotropic are discrete root-lattice Laplacians compared with the cubical lattice $\ZZ^d$? Both questions admit sharp, exact uniqueness answers---singling out $p = 4$ in three dimensions and the $24$-cell $D_4$ (completed to $F_4 = D_4 \cup D_4^*$) among all root lattices $D_d$.
+
+\begin{theorem}[$3\mathrm{D}$ conformal-power rigidity $p = 4$, $N$-body Brill--Lindquist binding energy, and $D_4$/$F_4$ Green-symbol isotropy]
+\label{thm:brill-lindquist-d4-isotropy}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Unique $3\mathrm{D}$ conformal-power rigidity and $N$-body harmonicity.} For any $p \in \RR$ and conformally flat $3$-metric $g_{ij} = \psi^p \delta_{ij}$ ($\psi > 0$), direct contraction of the $\mathrm{Fin}\,3$ Levi-Civita Christoffel symbols $\Gamma^k_{ij} = \frac{p}{2\psi}(\delta^k_i \partial_j \psi + \delta^k_j \partial_i \psi - \delta_{ij}\partial_k \psi)$ yields
+  \[
+    R^{(3)} = \psi^{-(p + 2)}\!\left(-2p\,\psi\,\Delta_E \psi + \frac{p(4 - p)}{2}|\nabla \psi|^2\right).
+  \]
+  Hence the nonlinear gradient term $|\nabla\psi|^2$ vanishes identically if and only if $p \in \{0, 4\}$, reducing $R^{(3)} = 0$ uniquely at $p = 4$ to the linear Euclidean Laplace equation $\Delta_E \psi = 0$ (with explicit controls $+2\psi^{-4}|\nabla\psi|^2$ at $p = 2$, $-6\psi^{-8}|\nabla\psi|^2$ at $p = 6$, and $\Delta_E(c|x - x_1|^2) = 6c$ giving $R^{(3)} = -48c\,\psi^{-5}$). Because $\Delta_E(1/|x - x_0|) = 0$ for all $x \ne x_0 \in \RR^3$ (contrasted with $\Delta_{3\mathrm{D}}(1/r^2) = 2/r^4 \ne 0$ and $\Delta_{4\mathrm{D}}(1/r^2) = 0$), every $N$-body Brill--Lindquist factor $\psi_N(x) = 1 + \sum_{i=1}^N \frac{m_i}{2|x - x_i|}$ obeys $\Delta_E \psi_N = 0$ and $R^{(3)} = 0$ away from the punctures~\cite{BrillLindquist1963}.
+  \item \emph{Kelvin inversion and exact $N$-body gravitational binding energy.} For $y \ne 0 \in \RR^3$ and $a > 0$, the Kelvin inversion $x(y) = x_0 + (a^2/|y|^2) y$ has exact Jacobian satisfying $(J^\top J)_{jl} = (a/|y|)^4 \delta_{jl}$ and obeys the image-puncture identity $d^2 |a^2 y - |y|^2 v|^2 = |y|^2 |d^2 y - a^2 v|^2$ whenever $|v|^2 = d^2$. Summing the asymptotic ADM mass $M_{\mathrm{ADM}} = \sum_i m_i$ against the Kelvin-inverted sheet masses $M_{\mathrm{bare}, k} = m_k\bigl(1 + \sum_{j \ne k} \frac{m_j}{2 d_{kj}}\bigr)$ yields the exact non-perturbative $N$-body binding energy
+  \[
+    E_{\mathrm{bind}} = M_{\mathrm{ADM}} - \sum_{k = 1}^N M_{\mathrm{bare}, k}
+      = -\sum_{1 \le i < j \le N} \frac{m_i m_j}{d_{ij}} < 0
+  \]
+  (strictly negative for $N \ge 2$, $m_i > 0$, and distinct centres $d_{ij} = |x_i - x_j| > 0$, with exact $50/50$ interaction split at $N = 2$ and exact rational Halcke Euler-brick $(44, 117, 240)$ $4$-body witness $E_{\mathrm{bind}} = -42{,}496{,}024{,}957 / 2{,}375{,}621{,}820{,}000$ at $m = (1/2, 3/5, 7/11, 13/17)$).
+  \item \emph{$D_d$ Fourier-symbol isotropy ($d = 4$ unique) and $F_4$ $6$-design.} Summing $(r \cdot k)^{2m}$ over all $2d(d - 1)$ roots $r \in \Phi(D_d)$ for any $d \in \NN$ yields the exact polynomial moments
+  \[
+    S_2(k) = 4(d - 1)|k|^2, \qquad
+    S_4(k) = 4(d - 4)\sum_{i=1}^d k_i^4 + 12|k|^4, \qquad
+    S_6(k) = 4(d - 16)\sum_{i=1}^d k_i^6 + 60|k|^2\sum_{i=1}^d k_i^4.
+  \]
+  Consequently, the $O(k^4)$ anisotropy ratio $\max(d/4, 4/d)$ equals $1$ if and only if $d = 4$ (uniquely selecting the $24$-cell $D_4$, versus $\ZZ^3$: $3$, $\ZZ^4$: $4$, $D_3$: $4/3$). At order $O(k^6)$, global extrema satisfy $8|k|^6 \le S_6^{D_3}(k) \le 17|k|^6$ (anisotropy ratio $17/8$, peaking at $(1, 1, 0)$) and $12|k|^6 \le S_6^{D_4}(k) \le 18|k|^6$ (ratio $3/2$, peaking at $(1, 1, 0, 0)$), whereas adjoining the dual $24$-cell $D_4^*$ to form the $48$-unit-vector $F_4 = D_4 \cup D_4^*$ shell achieves exact $O(k^6)$ isotropy ($6$-design):
+  \[
+    S_6^{F_4, \mathrm{unit}}(k) = \frac{15}{4}\,|k|^6 \qquad (k \in \RR^4).
+  \]
+\end{enumerate}
+\leanrefs{\leanref{Physics/BrillLindquistBindingAndD3D4GreenIsotropy.lean}{brill\_lindquist\_binding\_and\_d3\_d4\_green\_isotropy\_headline}}
+\end{theorem}
+
+\begin{proof}
+In~(1), direct finite-index summation over $\mathrm{Fin}\,3$ computes $\partial_l \Gamma^k_{ij}$ and contracts $R^{(3)} = \psi^{-p}\sum_{i,j} R_{ij}$ into $\psi^{-(p+2)}(-2p\psi\Delta_E\psi + \tfrac{p(4-p)}{2}|\nabla\psi|^2)$, whose quadratic-gradient coefficient vanishes iff $p(4 - p) = 0$. Differentiating $|x - x_0|^{-1}$ twice on $x \ne x_0 \in \RR^3$ gives $\partial_i^2(|x - x_0|^{-1}) = (3(x_i - x_{0,i})^2 - |x - x_0|^2)/|x - x_0|^5$, summing to $0$ over $i = 1, 2, 3$, so linearity extends harmonicity to arbitrary finite superpositions $\psi_N$. In~(2), the partial derivatives $\partial_j x_i = a^2(\delta_{ij}|y|^2 - 2 y_i y_j)/|y|^4$ contract directly to $(a/|y|)^4 \delta_{jl}$; summing $M_{\mathrm{ADM}} - \sum_k M_{\mathrm{bare}, k} = -\frac{1}{2}\sum_{k} \sum_{j \ne k} m_k m_j / d_{kj}$ pairs each unordered $\{i, j\}$ twice to give $-\sum_{i<j} m_i m_j / d_{ij}$. In~(3), every root of $D_d$ has two entries $\pm 1$, so expanding $(k_i \pm k_j)^{2m}$ cancels all odd powers and leaves the stated closed-form symmetric polynomials in $\sum k_i^{2r}$, whose $O(k^4)$ coefficient $4(d - 4)$ vanishes uniquely at $d = 4$; adding the $24$ unit vectors of $D_4^*$ cancels the $\sum k_i^6$ and $|k|^2\sum k_i^4$ terms against $D_4$'s to yield $\frac{15}{4}|k|^6$.
+\end{proof}

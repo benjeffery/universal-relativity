@@ -1,0 +1,33 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[line join=round,line cap=round,every node/.style={font=\footnotesize}]
+  \foreach \panel/\titletext in {0/{Edge midpoints},1/{Cell centres}} {
+    \begin{scope}[shift={({4.85*\panel},0)},x=.55cm,y=.55cm]
+      \node[font=\small\bfseries,InkDark] at (3,6.75) {\titletext};
+      \foreach \k in {0,...,6} {
+        \draw[AccentNavy!40,thin] (\k,0) -- (\k,6) (0,\k) -- (6,\k);
+      }
+      \foreach \k in {0,...,5} {
+        \pgfmathsetmacro{\xx}{\panel==0 ? mod(2*\k+1,6) : \k+.5}
+        \pgfmathsetmacro{\yy}{mod(3*\k+1,6)+.5}
+        \ifodd\k \def\ptcol{AccentOchre}\else\def\ptcol{AccentNavy}\fi
+        \fill[\ptcol] (\xx,\yy) circle[radius=3.15pt];
+      }
+    \end{scope}
+  }
+  \draw[->,InkMuted,thick] (3.56,1.65) -- node[above] {$M$} (4.59,1.65);
+  \begin{scope}[shift={(10,0)}]
+    \node[font=\small\bfseries,InkDark] at (2,3.7125) {Fifth return};
+    \coordinate (a) at (2.9,0);
+    \coordinate (b) at (72:2.9);
+    \coordinate (c) at ($(a)+(b)$);
+    \draw[AccentNavy,thick,fill=AccentTeal!9] (0,0) -- node[below] {$1$} (a)
+      -- (c) -- (b) -- node[left] {$1$} cycle;
+    \draw[AccentOchre,very thick] (0,0) -- node[above left,text=InkDark] {$\varphi$} (c);
+    \draw[InkMuted] (.58,0) arc (0:72:.58);
+    \node at (1.05,.30) {$72^\circ$};
+  \end{scope}
+\end{tikzpicture}
+\caption[The six phases and the fifth return]{The same six phases before and after the exchange on a fixed mesh. The colours distinguish the two values of $w^3$. The length of the new generator $e_1+e_2$ depends on the angle between the old ones. The rhombus shows the fifth return.}
+\label{fig:roman-grid}
+\end{figure}

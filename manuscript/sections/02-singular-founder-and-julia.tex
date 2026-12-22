@@ -1,0 +1,377 @@
+\section[Singular founding object and Julia circle]{The singular founding object, complexification, and spontaneous Julia-circle scale}
+\label{sec:singular-founder}
+
+Section~\ref{sec:founding-principles} set down three abstract requirements: non-invertibility downstairs, absence of a distinguished origin or scale, and an inviolate boundary inside self-contained pair comparisons. The aim of this section is to show that all three live together inside a single mark-free, scale-free projective space $\PP(\fraksl_2(\RR))$, and to follow the geometry forced once two chords cross.
+
+We first assemble the real projective space $\PP(\fraksl_2(\RR)) = \calM^\circ \sqcup C_0 \sqcup D^2$ together with its covariant cover family (Section~\ref{sec:real-founding-space}), and show that the Lie bracket of two crossing chords on $C_0$ lands intrinsically in $D^2 \simeq \HH^+$, forcing complexification (Section~\ref{sec:crossing-chords}). Keeping the full complex frame group $\PGL_2(\CC)$ leads to the Lorentzian Hermitian space $\PP(\Herm_2(\CC)) = B^3 \sqcup S^2 \sqcup \mathrm{dS}_3$, where overlapping triples already produce non-commuting centres (Section~\ref{sec:complex-frame-family}). Finally, we trace what non-invertible complex covers select without any external ruler: scaled monomials $w \mapsto c w^n$ spawn a unique repelling Julia circle (Section~\ref{sec:julia-circle}), degree two uniquely locks the commuting tower and yields the observer-frame space $\PGL_2(\CC)/C_2$ over Steiner's Roman surface (Section~\ref{sec:observer-roman}), and off-centre finite Blaschke products keep $S^1$ strictly inviolate with a hyperbolic clock law unique to degree two (Section~\ref{sec:blaschke-clock}).
+
+\subsection{The real singular founding space and covariant covers}
+\label{sec:real-founding-space}
+
+Let $\fraksl_2(\RR) = \{A \in \Mat_2(\RR) : \tr A = 0\}$ be the three-dimensional real vector space of traceless $2 \times 2$ matrices, and let
+\[
+  \PP(\fraksl_2(\RR)) = (\fraksl_2(\RR) \setminus \{0\}) / \RR^\times
+\]
+be its projectivisation, writing $[A]$ for the line through $A \ne 0$. Because $\det(\lambda A) = \lambda^2 \det A$ for every $\lambda \in \RR^\times$, the strict sign of $\det A$ depends only on the projective class $[A]$. This partitions $\PP(\fraksl_2(\RR))$ into three disjoint subsets:
+\[
+  \calM^\circ = \{[A] : \det A < 0\}, \qquad
+  C_0 = \{[A] : \det A = 0\}, \qquad
+  D^2 = \{[A] : \det A > 0\},
+\]
+which we call the \emph{open M\"obius interior} (hyperbolic), the \emph{inviolate circle} (null), and the \emph{elliptic disk} (elliptic). Conjugation $g \cdot [A] = [g A g^{-1}]$ defines an action of $\GL_2(\RR)$ in which nonzero scalar matrices $\lambda I$ act trivially and every $g \in \GL_2(\RR)$ preserves $\det$, so $\PGL_2(\RR)$ acts on $\PP(\fraksl_2(\RR))$ preserving all three strata.
+
+To identify $\calM^\circ \sqcup C_0$ with unordered pairs on $\RR\PP^1 = \RR \cup \{\infty\}$, assign to each pair $(p, q) \in \RR\PP^1 \times \RR\PP^1$ the traceless matrix
+\begin{equation}
+\label{eq:pair-matrix}
+  P(a, b) = \begin{pmatrix} a + b & -2ab \\ 2 & -(a + b) \end{pmatrix}, \quad
+  P(a, \infty) = P(\infty, a) = \begin{pmatrix} 1 & -2a \\ 0 & -1 \end{pmatrix}, \quad
+  P(\infty, \infty) = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}
+\end{equation}
+for $a, b \in \RR$. Notice that $P(p, q) = P(q, p)$ and that
+\[
+  \det P(a, b) = -(a - b)^2 \le 0, \qquad
+  \det P(a, \infty) = -1 < 0, \qquad
+  \det P(\infty, \infty) = 0,
+\]
+so $[P(p, q)]$ depends only on the unordered pair $\{p, q\} \in \Sym^2(\RR\PP^1)$ and lands in $C_0$ precisely when $p = q$ and in $\calM^\circ$ when $p \ne q$. For the third stratum $D^2$, define for every $a \in \RR$ and $c > 0$ the real elliptic involution
+\begin{equation}
+\label{eq:elliptic-involution}
+  J_{a, c} = \begin{pmatrix} a & -(a^2 + 1)/c \\ c & -a \end{pmatrix},
+\end{equation}
+which satisfies $\tr J_{a,c} = 0$, $\det J_{a,c} = 1$, and $J_{a,c}^2 = -I$.
+
+\begin{theorem}[Real singular founding space]
+\label{thm:singular-founder}
+Let $\PGL_2(\RR)$ act on $\PP(\fraksl_2(\RR))$ by conjugation and on $\RR\PP^1$ and $\CC\PP^1$ by M\"obius transformations $g \cdot z = (az + b)/(cz + d)$.
+\begin{enumerate}
+  \item \emph{Partition and Principle~II.} We have the $\PGL_2(\RR)$-invariant disjoint union $\PP(\fraksl_2(\RR)) = \calM^\circ \sqcup C_0 \sqcup D^2$. The action of $\PGL_2(\RR)$ on $C_0 \simeq \RR\PP^1$ is sharply $3$-transitive and therefore has no distinguished origin or scale in the sense of Definition~\ref{def:no-origin-or-scale}.
+  \item \emph{M\"obius pairs and Principle~III.} The map $\{p, q\} \mapsto [P(p, q)]$ induces a $\PGL_2(\RR)$-equivariant bijection $\Sym^2(C_0) \xrightarrow{\sim} \calM^\circ \sqcup C_0$ carrying the diagonal $\Delta_{C_0}(C_0)$ onto $C_0$ and distinct pairs onto $\calM^\circ$.
+  \item \emph{Elliptic complex-structure disk.} For each $z = x + \ii y \in \HH^+$ ($y > 0$), $z$ is the unique upper-half-plane fixed point of $J_{x/y, 1/y}$, and the map $z \mapsto [J_{x/y, 1/y}]$ is a bijection $\HH^+ \xrightarrow{\sim} D^2$. Under this identification, $g \in \GL_2(\RR)$ acts holomorphically by $z \mapsto g \cdot z$ when $\det g > 0$, and anti-holomorphically by $z \mapsto g \cdot \bar z$ when $\det g < 0$.
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/SingularFounder.lean}{foundingSpace\_partition}, \leanref{FoundingObject/SingularFounder.lean}{scalar\_acts\_trivially}, \leanref{FoundingObject/SingularFounder.lean}{mobiusPairEquiv\_equivariant}, \leanref{FoundingObject/SingularFounder.lean}{mobiusPairEquiv\_diag\_iff}, \leanref{FoundingObject/SingularFounder.lean}{inviolateCircle\_sharply\_three\_transitive}, \leanref{FoundingObject/SingularFounder.lean}{inviolateCircle\_no\_origin\_or\_scale}, \leanref{FoundingObject/SingularFounder.lean}{ellipticDiskEquivHPlus\_gl2\_pos\_equivariant}, \leanref{FoundingObject/SingularFounder.lean}{ellipticDiskEquivHPlus\_gl2\_reversal}}
+\end{theorem}
+
+\begin{proof}
+For~(1), invariance of the three strata follows from $\det(\lambda g A g^{-1}) = \lambda^2 \det A$. On $\RR\PP^1$, any ordered triple $(p_1, p_2, p_3)$ of distinct points is carried uniquely to $(0, 1, \infty)$ by its cross-ratio M\"obius map, and the stabiliser of $(0, \infty)$ is the dilation group $x \mapsto \lambda x$ ($\lambda \in \RR^\times$), which moves every third point (\leanref{FoundingObject/ProjectiveComplexification.lean}{pgl2\_two\_point\_stabilizer}, \leanref{FoundingObject/ProjectiveComplexification.lean}{pgl2\_crossMap\_sends\_triple}, \leanref{FoundingObject/ProjectiveComplexification.lean}{pgl2\_three\_point\_stabilizer\_trivial}).
+
+For~(2), notice that $P(p, q)$ has exact eigenlines $p$ and $q$ in $\RR\PP^1$ (a single repeated eigenline when $p = q$ and two distinct eigenlines with opposite eigenvalues $\pm(a - b)$ or $\pm 1$ when $p \ne q$). Conjugating by $g \in \GL_2(\RR)$ sends those eigenlines to $g \cdot p$ and $g \cdot q$ while preserving zero trace, so $[g P(p, q) g^{-1}] = [P(g \cdot p, g \cdot q)]$. Conversely, every nonzero traceless real matrix $A$ with $\det A \le 0$ has real characteristic polynomial $\lambda^2 + \det A = 0$, hence a unique unordered pair of real eigenlines $\{p, q\}$ (repeated when $\det A = 0$), which forces $[A] = [P(p, q)]$. Restricting to the diagonal gives the equivariant identification $C_0 \simeq \RR\PP^1$, and transferring $\Sym^2(\RR\PP^1)$ along it yields the bijection $\Sym^2(C_0) \simeq \calM^\circ \sqcup C_0$.
+
+For~(3), every traceless matrix $A$ with $\det A > 0$ has strictly nonzero lower-left entry $A_{21}$ (otherwise $\det A = -A_{11}^2 \le 0$). Scaling $A$ by $\sgn(A_{21})/\sqrt{\det A}$ gives a unique representative $J_{a,c}$ with $\det J_{a,c} = 1$ and $c > 0$. Solving $J_{a,c} \cdot z = z$ gives $c z^2 - 2az + (a^2 + 1)/c = 0$, whose unique root in $\HH^+$ is $z = (a + \ii)/c$, establishing the bijection $\HH^+ \xrightarrow{\sim} D^2$ (\leanref{FoundingObject/ProjectiveComplexification.lean}{ellInv\_unique\_upper\_fixed\_point}). Conjugating $J_{a,c}$ by $g \in \GL_2(\RR)$ sends the fixed point $z$ to $g \cdot z$. Since $\ImPart(g \cdot z) = (\det g)\,\ImPart(z)/|cz + d|^2$, this fixed point remains in $\HH^+$ when $\det g > 0$ (holomorphic equivariance) and flips to $\HH^-$ when $\det g < 0$, so the unique representative of $[g J_{a,c} g^{-1}]$ with positive lower-left entry is $-g J_{a,c} g^{-1}$, whose $\HH^+$-fixed point is $g \cdot \bar z$ (\leanref{FoundingObject/ProjectiveComplexification.lean}{ellInv\_sl2\_equivariance}, \leanref{FoundingObject/ProjectiveComplexification.lean}{ellInv\_gl2\_orientation\_reversal}).
+\end{proof}
+
+By Proposition~\ref{prop:rotation-rigidity}, no single degree-$n$ cover ($n \ge 2$) can commute with a transitive symmetry group on $C_0$. Instead, $\PGL_2(\RR)$ acts on the \emph{family} of covers. Fix the standard Cayley bijection $\kappa : \RR\PP^1 \xrightarrow{\sim} S^1$ sending $x \in \RR$ to $(x - \ii)/(x + \ii)$ and $\infty$ to $1$. Composing with the identification $C_0 \simeq \RR\PP^1$ of Theorem~\ref{thm:singular-founder}, each projective frame $g \in \GL_2(\RR)$ determines a bijection $\phi_g : C_0 \xrightarrow{\sim} S^1$ via $\phi_g(x) = \kappa(g^{-1} \cdot x)$, and pulling back the circle power map $p_n(z) = z^n$ defines the frame-transported cover
+\begin{equation}
+\label{eq:frame-cover}
+  \alpha_{g, n} = \phi_g^{-1} \circ p_n \circ \phi_g : C_0 \longrightarrow C_0 \qquad (g \in \GL_2(\RR),\ n \in \NN_+).
+\end{equation}
+
+\begin{proposition}[Projective-covariant non-invertible covers on $C_0$]
+\label{prop:frame-covers}
+For every $g, h \in \GL_2(\RR)$, $\lambda \in \RR^\times$, $n \in \NN_+$, and $x \in C_0$:
+\begin{enumerate}
+  \item the family $n \mapsto \alpha_{g, n}$ is a non-invertible cover action on $C_0$ in the sense of Definition~\ref{def:non-invertible-cover} (in particular, $\alpha_{g, n}$ is not bijective for $n \ge 2$);
+  \item $\alpha_{hg, n}(h \cdot x) = h \cdot \alpha_{g, n}(x)$; and
+  \item $\alpha_{(\lambda I)g, n}(x) = \alpha_{g, n}(x)$, so the family depends only on $[g] \in \PGL_2(\RR)$.
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/EquivariantCoversAndDivisors.lean}{frameCoverAction}, \leanref{FoundingObject/EquivariantCoversAndDivisors.lean}{frameCover\_covariant}, \leanref{FoundingObject/EquivariantCoversAndDivisors.lean}{frameCover\_scalar\_inv}, \leanref{FoundingObject/EquivariantCoversAndDivisors.lean}{frameCover\_not\_injective}}
+\end{proposition}
+
+\begin{proof}
+Part~(1) transfers Example~\ref{ex:cover-controls}(2) along the bijection $\phi_g$. For~(2), $\phi_{hg}(h \cdot x) = \kappa((hg)^{-1} h \cdot x) = \kappa(g^{-1} \cdot x) = \phi_g(x)$, hence $\phi_{hg}^{-1}(z) = h \cdot \phi_g^{-1}(z)$, which gives $\alpha_{hg, n}(h \cdot x) = h \cdot \alpha_{g, n}(x)$. Part~(3) follows because $\lambda I$ acts trivially on $C_0$.
+\end{proof}
+
+\subsection{Crossing chords, the three-arc threshold, and forced complexification}
+\label{sec:crossing-chords}
+
+Inside $\PP(\fraksl_2(\RR))$, unordered pairs of points on $C_0$ account for $\calM^\circ \sqcup C_0$, leaving the elliptic disk $D^2$ untouched. One might ask whether $D^2$ is an extra piece bolted on by hand. It is not: $\fraksl_2(\RR)$ is a Lie algebra, and comparing two chords in $\calM^\circ$ by their matrix commutator $[A_1, A_2] = A_1 A_2 - A_2 A_1$ lands directly in $D^2$ whenever the two chords cross.
+
+Because $\tr[A, B] = 0$, $[B, A] = -[A, B]$, and $g[A, B]g^{-1} = [gAg^{-1}, gBg^{-1}]$, the projective line $[[A, B]] \in \PP(\fraksl_2(\RR))$ is $\PGL_2(\RR)$-equivariant and symmetric in the unordered pair of chords $\{[A], [B]\}$ whenever $[A, B] \ne 0$.
+
+\begin{proposition}[Crossing chords and relative complex structure]
+\label{prop:crossing-chords}
+Let $A_1 = P(p_1, q_1)$ and $A_2 = P(p_2, q_2)$ be two affine pair matrices ($p_i, q_i \in \RR$).
+\begin{enumerate}
+  \item Their commutator determinant satisfies the exact four-endpoint identity
+  \[
+    \det[A_1, A_2] = -16(p_1 - p_2)(p_1 - q_2)(q_1 - p_2)(q_1 - q_2).
+  \]
+  \item Consequently, the sign of $\det[A_1, A_2]$ detects the cyclic interleaving of the endpoints:
+  \begin{itemize}
+    \item if the chords cross ($p_1 < p_2 < q_1 < q_2$ or $p_2 < p_1 < q_2 < q_1$), then $\det[A_1, A_2] > 0$ and $[[A_1, A_2]] \in D^2$ defines an elliptic shared centre;
+    \item if the chords share an endpoint, then $\det[A_1, A_2] = 0$;
+    \item if the chords are separated or nested ($p_1 < q_1 < p_2 < q_2$ or $p_1 < p_2 < q_2 < q_1$), then $\det[A_1, A_2] < 0$ and $[[A_1, A_2]] \in \calM^\circ$.
+  \end{itemize}
+  \item The canonical crossing chords $\{0, \infty\}$ and $\{1, -1\}$ satisfy $[P(0, \infty), P(1, -1)] = -4\,J_{0, 1}$ ($\det = 16$), mapping to the imaginary unit $\ii \in \HH^+$ under Theorem~\ref{thm:singular-founder}(3).
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/RelativeCentreAndModularLattice.lean}{lieBracket\_conjMat\_equivariant}, \leanref{FoundingObject/RelativeCentreAndModularLattice.lean}{lieBracket\_pairMatrix\_det}, \leanref{FoundingObject/RelativeCentreAndModularLattice.lean}{crossing\_chords\_elliptic\_centre}, \leanref{FoundingObject/RelativeCentreAndModularLattice.lean}{touching\_chords\_null}, \leanref{FoundingObject/RelativeCentreAndModularLattice.lean}{disjoint\_chords\_hyperbolic}, \leanref{FoundingObject/RelativeCentreAndModularLattice.lean}{lieBracket\_proj\_symm}, \leanref{FoundingObject/RelativeCentreAndModularLattice.lean}{canonical\_crossing\_chords\_centre}}
+\end{proposition}
+
+\begin{proof}
+Substituting~\eqref{eq:pair-matrix} into $[A_1, A_2] = A_1 A_2 - A_2 A_1$ and expanding the $2 \times 2$ determinant directly gives
+\[
+  \det[A_1, A_2] = -16(p_1 - p_2)(p_1 - q_2)(q_1 - p_2)(q_1 - q_2).
+\]
+Part~(2) follows immediately by checking the signs of the four linear factors in each cyclic order: interleaving produces either one or three positive factors (so the product is negative and $\det[A_1, A_2] > 0$), sharing an endpoint makes a factor vanish, and separated or nested chords produce zero, two, or four positive factors (giving $\det[A_1, A_2] < 0$). For~(3), $P(0, \infty) = \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\bigr)$ and $P(1, -1) = \bigl(\begin{smallmatrix} 0 & 2 \\ 2 & 0 \end{smallmatrix}\bigr)$, so
+\[
+  [P(0, \infty), P(1, -1)] = \begin{pmatrix} 0 & 4 \\ -4 & 0 \end{pmatrix} = -4\,J_{0, 1},
+\]
+whose determinant is $16$ and whose projective class corresponds to $(0 + \ii)/1 = \ii \in \HH^+$.
+\end{proof}
+
+A combinatorial threshold on finite cyclic graphs $C_n$ ($n \ge 3$) echoes this same passage beyond two-piece comparisons. Call a proper contiguous arc of $C_n$ a subset of $1 \le \ell < n$ consecutive vertices; a family of proper arcs is a \emph{good edge cover} if every edge lies wholly in at least one arc and every nonempty pairwise overlap induces a connected subgraph.
+
+\begin{proposition}[Three-arc good-cover threshold]
+\label{prop:three-before-two}
+Let $C_n$ be the cycle graph on $n \ge 3$ vertices.
+\begin{enumerate}
+  \item On $C_3$, no two proper arcs cover all edges.
+  \item For every $n \ge 4$, any two proper arcs covering all edges of $C_n$ have a disconnected overlap splitting into two non-adjacent nonempty arcs.
+  \item For every $n \ge 3$, $C_n$ admits a minimal three-arc good edge cover whose pairwise overlaps are single vertices and whose triple overlap is empty (nerve $\partial\Delta^2$, Euler characteristic $\chi = 0$).
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/ProjectiveComplexification.lean}{cycle3\_no\_proper\_2cover}, \leanref{FoundingObject/ProjectiveComplexification.lean}{cycle\_ge4\_proper\_2cover\_disconnected}, \leanref{FoundingObject/ProjectiveComplexification.lean}{cycle\_ge3\_good\_3cover}}
+\end{proposition}
+
+\begin{proof}
+If two proper arcs $A, B$ cover every edge of $C_n$, then $B$ must contain both endpoints of $A$ together with every vertex outside $A$. On $C_3$ a proper arc has length at most $2$, forcing $B$ to contain all three vertices, a contradiction. For $n \ge 4$, the two endpoints of $A$ lie in $A \cap B$ and are separated along the cycle by an interior vertex of $A$ not in $B$ and by a vertex outside $A$, splitting $A \cap B$ into two disconnected arcs. Conversely, for any $n \ge 3$, the three arcs $\{0, 1\}$, $\{1, 2\}$, and $\{2, 3, \dots, n-1, 0\}$ cover all edges with singleton pairwise overlaps $\{1\}$, $\{2\}$, $\{0\}$ and empty triple overlap.
+\end{proof}
+
+By Proposition~\ref{prop:crossing-chords}, any pair of crossing chords on $C_0$ generates an elliptic projective class in $D^2$, normalising to two opposite complex structures $\pm J$ ($J^2 = -I$) exchanged by orientation reversal on $\RR^2$. Complexifying the real vector space $\fraksl_2(\RR)$ to $\fraksl_2(\CC)$ (and $C_0 \simeq \RR\PP^1$ into $S^2 = \CC\PP^1$) is therefore a natural intrinsic extension of the real geometry, though enlarging the symmetry group to $\PGL_2(\CC)$ and selecting the Hermitian real form below introduces genuinely new complex structure beyond the bare real projective line.
+
+\subsection{The full complex frame family \texorpdfstring{$\PP(\Herm_2(\CC))$}{P(Herm\_2(C))} and real-form bifurcation}
+\label{sec:complex-frame-family}
+
+Once $C_0$ sits as an equator inside $S^2 = \CC\PP^1$ and we admit the full complex projective frame group $\PGL_2(\CC)$, Principle~II forbids privileging that single circle over its $\PGL_2(\CC)$-images. Letting $\PGL_2(\CC)$ act sweeps $C_0$ through the entire three-parameter family of Euclidean circles $|w - c| = R$ ($c \in \CC$, $R > 0$) and sweeps the centre of the unit sphere through the hyperbolic $3$-ball $B^3$.
+
+All of these live naturally inside the four-dimensional real vector space $\Herm_2(\CC) = \{H \in \Mat_2(\CC) : H^\dagger = H\}$, parametrised by Minkowski coordinates $(t, x, y, z) \in \RR^4$~\cite{Penrose1960,PenroseRindler1984} as
+\begin{equation}
+\label{eq:herm-mat}
+  H(t, x, y, z) = \begin{pmatrix} t + z & x - \ii y \\ x + \ii y & t - z \end{pmatrix}, \qquad
+  \det H(t, x, y, z) = t^2 - x^2 - y^2 - z^2.
+\end{equation}
+Write $\langle A, B \rangle_{\det} = \det(A + B) - \det A - \det B$ for the polarised determinant bilinear form on $\Mat_2(\CC)$. For any $c \in \CC$ and $R \in \RR$, set
+\[
+  H_{c, R} = \begin{pmatrix} 1 & -c \\ -\bar c & |c|^2 - R^2 \end{pmatrix}, \qquad
+  H_0 = \begin{pmatrix} 0 & -\ii \\ \ii & 0 \end{pmatrix},
+\]
+and for spinors $\psi, \psi_1, \psi_2 \in \CC^2$, set $\mathrm{Null}(\psi) = \psi\psi^\dagger \in \Herm_2(\CC)$ and $\det_2(\psi_1, \psi_2) = \psi_{1,0}\psi_{2,1} - \psi_{1,1}\psi_{2,0}$.
+
+\begin{theorem}[Complex frame family $\PP(\Herm_2(\CC))$ and real-form bifurcation]
+\label{thm:complex-hermitian-bifurcation}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Signature $(1,3)$ partition and congruence.} The determinant~\eqref{eq:herm-mat} has exact signature $(1,3)$ and partitions $\PP(\Herm_2(\CC))$ into the hyperbolic $3$-ball $B^3$ ($\det > 0$), the Riemann sphere $S^2$ ($\det = 0$), and the projective de~Sitter space $\mathrm{dS}_3/\{\pm 1\}$ of unoriented circles ($\det < 0$). Primal congruence $g \cdot H = g H g^\dagger$ (transporting point matrices $\psi\psi^\dagger$ under $\psi \mapsto g\psi$) preserves $\Herm_2(\CC)$ and satisfies $\det(g H g^\dagger) = |\det g|^2 \det H$; thus $\PGL_2(\CC)$ preserves all three strata, while each nonzero rank-$1$ singular matrix $g = uv^\dagger$ ($\det g = 0$) collapses all of $B^3$ onto the single boundary point $[u u^\dagger] \in S^2$ (whose union over rank-$1$ matrices is $S^2$).
+  \item \emph{Shared centres, dual circle forms, and spinor phase.} The $\SL_2(\CC)$-stabiliser of the shared centre $O = I \in B^3$ is $\SU(2)$. For every $c \in \CC$ and $R > 0$, the dual circle form $H_{c, R} \in \Herm_2(\CC)$ has $\det H_{c, R} = -R^2 < 0$, and its null locus $\psi^\dagger H_{c, R} \psi = 0$ on $\psi = (w, 1)^\top$ is precisely the circle $|w - c| = R$ (transported contragrediently by $H \mapsto (g^{-1})^\dagger H g^{-1}$ under $\psi \mapsto g\psi$, identified with primal congruence via the adjugate $\operatorname{adj}_2$). This circle is a great circle around $O = I$ ($\langle H_{c, R}, I \rangle_{\det} = 0$) if and only if $R^2 = 1 + |c|^2$, and the orthogonal complement of the real-line circle $H_0$ is the slice $y = 0$, i.e.\ $\Sym_2(\RR)$. Under $\psi \mapsto c\psi$ ($c \in \CC^\times$), $\mathrm{Null}(c\psi) = |c|^2 \mathrm{Null}(\psi)$ loses the phase of $c$, whereas $\det_2(c\psi_1, c\psi_2) = c^2 \det_2(\psi_1, \psi_2)$ retains the chiral phase $c^2$ (giving $2\ii$ at $c = 1 + \ii$).
+  \item \emph{Real-form bifurcation.} Inside $(\Mat_2(\CC), \det)$, the real split space $\Mat_2(\RR)$---parametrised by $\bigl(\begin{smallmatrix} t + x & y - z \\ y + z & t - x \end{smallmatrix}\bigr)$ with determinant $(t^2 + z^2) - (x^2 + y^2)$---has exact signature $(2,2)$, distinct from the $(1,3)$ form $\Herm_2(\CC)$. Their intersection is precisely the $(1,2)$ real symmetric slice:
+  \[
+    \Herm_2(\CC) \cap \Mat_2(\RR) = \Sym_2(\RR).
+  \]
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/ComplexBallAndCircleFamily.lean}{hermMat\_hermitian\_and\_det}, \leanref{FoundingObject/ComplexBallAndCircleFamily.lean}{congAct\_hermitian\_det\_and\_collapse}, \leanref{FoundingObject/ComplexBallAndCircleFamily.lean}{stab\_centre\_eq\_SU2}, \leanref{FoundingObject/ComplexBallAndCircleFamily.lean}{circleHerm\_properties}, \leanref{FoundingObject/ComplexBallAndCircleFamily.lean}{nullHerm\_and\_det2\_scaling}, \leanref{FoundingObject/ComplexBallAndCircleFamily.lean}{detBC\_shared\_centre\_and\_real\_slice}, \leanref{FoundingObject/ComplexBallAndCircleFamily.lean}{real\_form\_bifurcation}}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is a direct determinant calculation: $\det(g H g^\dagger) = (\det g)(\det H)\overline{(\det g)} = |\det g|^2 \det H$, preserving the strict sign of $\det H$ whenever $\det g \ne 0$; if $g = u v^\dagger$ has rank $1$ and $H$ is positive definite, then $g H g^\dagger = (v^\dagger H v)\, u u^\dagger$ represents the single null point $[u u^\dagger] \in S^2$.
+
+For~(2), $g I g^\dagger = I$ says $g g^\dagger = I$, which for $g \in \SL_2(\CC)$ is $g^\dagger = g^{-1} = \bigl(\begin{smallmatrix} g_{11} & -g_{01} \\ -g_{10} & g_{00} \end{smallmatrix}\bigr)$, i.e.\ $g \in \SU(2)$. Evaluating $\psi^\dagger H_{c, R}\psi$ on $\psi = (w, 1)^\top$ gives
+\[
+  |w|^2 - c\bar w - \bar c w + |c|^2 - R^2 = |w - c|^2 - R^2,
+\]
+and $\det H_{c, R} = (|c|^2 - R^2) - |c|^2 = -R^2$; under $\psi' = g\psi$, incidence $(\psi')^\dagger H' \psi' = \psi^\dagger H \psi$ gives the contragredient law $H' = (g^{-1})^\dagger H g^{-1}$. Computing the polarised determinant gives $\langle H_{c, R}, I \rangle_{\det} = 1 + |c|^2 - R^2$ and $\langle H_0, H(t, x, y, z) \rangle_{\det} = -2y$, proving both characterisations. The scaling laws $\mathrm{Null}(c\psi) = |c|^2 \mathrm{Null}(\psi)$ and $\det_2(c\psi_1, c\psi_2) = c^2 \det_2(\psi_1, \psi_2)$ are immediate from sesquilinearity versus bilinearity, with $(1 + \ii)^2 = 2\ii$.
+
+For~(3), $\det\bigl(\begin{smallmatrix} t+x & y-z \\ y+z & t-x \end{smallmatrix}\bigr) = (t^2 - x^2) - (y^2 - z^2) = (t^2 + z^2) - (x^2 + y^2)$, and a matrix $M \in \Mat_2(\CC)$ with real entries satisfies $M^\dagger = M$ if and only if $M^\top = M$.
+\end{proof}
+
+In fact, the $(1, 3)$ and $(2, 2)$ real forms of $(\Mat_2(\CC), \det)$ sit inside a complete elementary abelian cube $C_2^3$ of anti-linear involutions that also isolates the Euclidean $(4, 0)$ quaternions $\HH$ and all three determinant-preserving spin covers.
+
+\begin{proposition}[$C_2^3$ real-form involution cube and spin-cover algebra on $\Mat_2(\CC)$]
+\label{prop:m2c-c2cubed-spin}
+Set $J = \bigl(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\bigr)$ ($J^2 = -I$, $\det J = 1$), and define three anti-linear involutions on $\Mat_2(\CC)$:
+\[
+  \sigma_{13}(X) = X^\dagger, \qquad
+  \sigma_{22}(X) = \bar X, \qquad
+  \sigma_{40}(X) = J \bar X (-J).
+\]
+\begin{enumerate}
+  \item \emph{$C_2^3$ involution cube and adjugate splitting.} Each $\sigma_*$ is an anti-linear involution obeying $\det(\sigma_*(X)) = \overline{\det X}$. They commute pairwise and generate an exact $8$-element group $C_2^3$, with $\sigma_{13} \circ \sigma_{40} = \operatorname{adj}_2$ splitting $\Mat_2(\CC) = \CC I \oplus \fraksl_2(\CC)$.
+  \item \emph{Three real forms and pairwise intersections.} The fixed real subspaces of $\sigma_{13}$, $\sigma_{22}$, and $\sigma_{40}$ are Lorentzian $(1, 3)$ $\Herm_2(\CC)$, split $(2, 2)$ $\Mat_2(\RR)$, and Euclidean $(4, 0)$ quaternions $\HH$ ($\det = t^2 + x^2 + y^2 + z^2$). Their exact intersections are $\sigma_{13} \cap \sigma_{22} = \Sym_2(\RR)$ of signature $(1, 2)$, $\sigma_{13} \cap \sigma_{40} = \RR I$ of signature $(1, 0)$, and $\sigma_{22} \cap \sigma_{40} = \mathrm{span}_\RR(I, J) \cong \CC$ of signature $(2, 0)$, with triple intersection $\RR I$.
+  \item \emph{Spin covers, Killing forms, and negative controls.} Determinant-preserving actions on the three real forms are given by $\SL_2(\CC)$ on $\Herm_2(\CC)$ ($g X g^\dagger$), $\SL_2(\RR) \times \SL_2(\RR)$ on $\Mat_2(\RR)$ ($g X h^{-1}$, matching $g X h_{\mathrm{Lean}}$ via $h_{\mathrm{Lean}} = h^{-1}$), and $\SU(2) \times \SU(2)$ on $\HH$ (identifying the classical double covers of $\SO^+(1, 3)$, $\SO^+(2, 2)$, and $\SO(4)$). The exact $3 \times 3$ Killing matrices separate split $\fraksl_2(\RR)$ (signature $(2, 1)$, $\det = -128$) from compact $\fraksu(2)$ ($-8 I_3$, signature $(0, 3)$, $\det = -512$), linked by the Cartan involution $\theta$, whereas replacing $J$ by a matrix of determinant $-1$ or taking an anti-involution ($\sigma_{\mathrm{bad}}^2 = -\id$) breaks determinant positivity or involutivity.
+\end{enumerate}
+\leanrefs{\leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{jMat\_sq\_and\_det}, \leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{sigma\_generates\_c2\_cubed}, \leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{sigma\_products\_and\_adj\_split}, \leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{hermMat\_real\_form}, \leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{splitMat\_real\_form}, \leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{quatMat\_real\_form}, \leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{real\_form\_intersections}, \leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{pairwise\_intersection\_signatures}, \leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{sl2c\_spin\_cover\_herm}, \leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{sl2r\_pair\_preserves\_split}, \leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{su2\_pair\_preserves\_quat}, \leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{killing\_sl2r\_exact}, \leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{killing\_su2\_exact}, \leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{cartan\_involution\_properties}, \leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{negative\_control\_jBad}, \leanref{Physics/M2CRealFormBifurcationAndSpinCover.lean}{negative\_control\_sigmaBad2}}
+\end{proposition}
+
+\begin{proof}
+Because $J$ is real and orthogonal with $J^2 = -I$, $\sigma_{13}$, $\sigma_{22}$, and $\sigma_{40}$ commute pairwise and square to the identity; on $X = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)$, $\sigma_{13}(\sigma_{40}(X)) = \bigl(\begin{smallmatrix} d & -b \\ -c & a \end{smallmatrix}\bigr) = \operatorname{adj}_2(X)$, which fixes $\CC I$ and negates $\fraksl_2(\CC)$. The fixed-subspace characterisations, pairwise intersections, and determinant preservation under $g X g^\dagger$ and $g X h^{-1}$ follow directly from $2 \times 2$ matrix algebra, while the adjoint trace calculations give $\diag(8, 0, 0) + 4(E_{12} + E_{21})$ on $\fraksl_2(\RR)$ and $-8 I_3$ on $\fraksu(2)$.
+\end{proof}
+
+\input{figures/fig-founding-and-real-forms}
+
+Figure~\ref{fig:founding-and-real-forms} summarises the geometry so far: crossing chords on $C_0$ pull $\PP(\fraksl_2(\RR))$ into $\PP(\fraksl_2(\CC))$, and inside $(\Mat_2(\CC), \det)$ the complex frame family $\Herm_2(\CC)$ of signature $(1,3)$ and the split $(2,2)$ modular space $\Mat_2(\RR)$ (which we will meet again as the realification of $\ZZ[\SL_2(\ZZ)]$ in Section~\ref{sec:modular-lattices}) are two distinct real forms meeting along $\Sym_2(\RR)$.
+
+Inside the hyperbolic $3$-ball $B^3 \subset \PP(\Herm_2(\CC))$, even purely algebraic triples on $\CC\PP^1$ already generate discrete curvature without any differential metric. Let $\omega = (-1 + \ii\sqrt{3})/2$ be the primitive cube root of unity ($\omega^3 = 1$, $1 + \omega + \omega^2 = 0$), and define $R_3 = \diag(\omega^2, \omega)$ and $S_2 = \bigl(\begin{smallmatrix} 0 & \ii \\ \ii & 0 \end{smallmatrix}\bigr)$ in $\SU(2)$.
+
+\begin{proposition}[Unordered-triple centres, Eisenstein polar cross-ratios, and non-commuting centres in $B^3$]
+\label{prop:projective-centre-curvature}
+\leavevmode
+\begin{enumerate}
+  \item \emph{$S_3$-invariant Hermitian centre and polar axis.} The matrices $R_3, S_2 \in \SU(2)$ satisfy $R_3^3 = I$, $S_2^2 = -I$, $S_2 R_3 = R_3^2 S_2$, and generate the projective permutation group $S_3$ on the balanced triple $\{1, \omega, \omega^2\} \subset \CC\PP^1$. Because $M M^\dagger$ is invariant under right multiplication by $\Ugrp(2)$, every unordered distinct triple on $\CC\PP^1$ determines a unique positive-definite Hermitian centre $H = M M^\dagger \in B^3$. Moreover, the cross-ratio $(1, \omega; \omega^2, p_4)$ equals the Eisenstein roots $\lambda_+ = -\omega^2$ or $\lambda_- = -\omega$ ($\lambda^2 - \lambda + 1 = 0$) if and only if $p_4$ is the pole $0$ or $\infty$, respectively.
+  \item \emph{Overlapping-triple non-commutation.} Let $M_1, M_2 \in \SL_2(\CC)$ carry $(1, \omega, \omega^2)$ projectively onto the overlapping triples $(1, \omega, 0)$ and $(\omega, \omega^2, 0)$, with centres $H_1 = M_1 M_1^\dagger$ and $H_2 = M_2 M_2^\dagger = R_3 H_1 R_3^\dagger$ in $B^3$. Then $\det H_1 = \det H_2 = 1$, $\tr H_1 = \tr H_2 = \tr(H_1^{-1} H_2) = 7/3$, and
+  \[
+    (H_1 H_2 - H_2 H_1)_{00} = -\frac{\sqrt{3}}{9}\,\ii \ne 0.
+  \]
+  Hence $H_0 = I$, $H_1$, and $H_2$ are three distinct centres in $B^3$ with $H_1 H_2 \ne H_2 H_1$.
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/ProjectiveCentreCurvatureAndCubicFibre.lean}{R3\_S2\_mem\_SU2}, \leanref{FoundingObject/ProjectiveCentreCurvatureAndCubicFibre.lean}{R3\_S2\_relations}, \leanref{FoundingObject/ProjectiveCentreCurvatureAndCubicFibre.lean}{centreMat\_s3\_invariant}, \leanref{FoundingObject/ProjectiveCentreCurvatureAndCubicFibre.lean}{crossRatio\_poles\_and\_S3\_symmetry}, \leanref{FoundingObject/ProjectiveCentreCurvatureAndCubicFibre.lean}{crossRatio\_poles\_unique}, \leanref{FoundingObject/ProjectiveCentreCurvatureAndCubicFibre.lean}{M1\_M2\_det\_and\_maps}, \leanref{FoundingObject/ProjectiveCentreCurvatureAndCubicFibre.lean}{H1\_H2\_identities}, \leanref{FoundingObject/ProjectiveCentreCurvatureAndCubicFibre.lean}{H1\_H2\_invariants}, \leanref{FoundingObject/ProjectiveCentreCurvatureAndCubicFibre.lean}{H1\_H2\_commutator\_and\_distinct}}
+\end{proposition}
+
+\begin{proof}
+For~(1), $R_3 \cdot z = \omega^2 z / \omega = \omega z$ cycles $1 \to \omega \to \omega^2 \to 1$, while $S_2 \cdot z = 1/z$ fixes $1$ and swaps $\omega \leftrightarrow \omega^2$. Since $(M U)(M U)^\dagger = M U U^\dagger M^\dagger = M M^\dagger$ for every $U \in \Ugrp(2)$, all six reorderings of a triple yield the same centre $M M^\dagger \in B^3$. Direct evaluation (with the homogeneous cross-ratio convention, related to the affine ordering of Obstruction~\ref{obs:cardioid} by $x \mapsto 1/(1 - x)$, which fixes the equianharmonic pair $\{\lambda_+, \lambda_-\}$) gives $(1, \omega; \omega^2, 0) = -\omega^2 = \lambda_+$ and $(1, \omega; \omega^2, \infty) = -\omega = \lambda_-$, uniquely characterising $p_4 = 0$ and $p_4 = \infty$. Part~(2) follows by explicit $2 \times 2$ matrix evaluation on $M_1, M_2 \in \SL_2(\CC)$.
+\end{proof}
+
+\subsection{Spontaneous Julia-circle scale}
+\label{sec:julia-circle}
+
+Keeping the full $\PGL_2(\CC)$ frame family eliminates every complex origin and every circle radius. This raises an immediate question: if no external ruler is allowed, how can a definite circle ever reappear?
+
+The answer comes directly from Principle~I. $\PGL_2(\CC)$ changes frame without generating dynamics: an invertible complex scaling $w \mapsto c w$ ($n = 1$) either moves every circle or fixes all of them. By contrast, every non-invertible scaled cover $f_{c, n}(w) = c w^n$ ($n \ge 2$, arbitrary $c \in \CC^\times$) spontaneously creates a unique repelling invariant circle (its Julia set~\cite{Julia1918,91MilDynamiDWG}) whose radius transforms covariantly with the frame and locks automatically across any commuting tower of covers.
+
+\begin{theorem}[Spontaneous Julia-circle emergence and commuting lock]
+\label{thm:julia-circle}
+For $c \in \CC^\times$ and $n \in \NN_+$, write $f_{c, n}(w) = c w^n$ on $\CC$.
+\begin{enumerate}
+  \item \emph{Invertible no-go ($n = 1$).} For every $c \in \CC^\times$, there is no unique positive radius $R > 0$ satisfying $|c| R = R$: if $|c| \ne 1$, no centred circle $|w| = R$ is preserved; if $|c| = 1$, every centred circle $|w| = R$ is preserved.
+  \item \emph{Spontaneous repelling Julia circle ($n \ge 2$).} For every $c \in \CC^\times$ and every integer $n \ge 2$, the radius
+  \[
+    R_*(c, n) = |c|^{-1/(n - 1)} > 0
+  \]
+  is the unique positive solution of $|c| R^n = R$. The map $f_{c, n}$ strictly contracts every circle of radius $0 < R < R_*$ toward the ramified point $w = 0$ ($|c| R^n < R$), strictly expands every circle of radius $R > R_*$ toward $\infty$ ($|c| R^n > R$), and preserves the Julia circle $|w| = R_*$ while acting non-injectively on it ($f_{c, n}(R_*) = f_{c, n}(R_* \ee^{2\pi\ii/n})$).
+  \item \emph{Dilation covariance ($n \ge 2$).} For every $n \ge 2$ and $\lambda \in \CC^\times$, conjugating $f_{c, n}$ by $w \mapsto \lambda w$ yields $\lambda f_{c, n}(\lambda^{-1} w) = f_{c \lambda^{-(n-1)}, n}(w)$, whose Julia radius scales covariantly:
+  \[
+    R_*(c \lambda^{-(n - 1)}, n) = |\lambda|\, R_*(c, n).
+  \]
+  \item \emph{Commuting-cover lock.} If two non-invertible scaled covers $f_{c_1, m}$ and $f_{c_2, n}$ ($c_1, c_2 \in \CC^\times$, $m, n \ge 2$) commute on all of $\CC$, then $c_1 c_2^m = c_2 c_1^n$, $|c_1|^{n - 1} = |c_2|^{m - 1}$, and their Julia circles coincide:
+  \[
+    R_*(c_1, m) = R_*(c_2, n).
+  \]
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/ComplexBallAndCircleFamily.lean}{invertible\_no\_unique\_julia\_radius}, \leanref{FoundingObject/ComplexBallAndCircleFamily.lean}{spontaneous\_julia\_circle}, \leanref{FoundingObject/ComplexBallAndCircleFamily.lean}{julia\_radius\_dilation\_covariant}, \leanref{FoundingObject/ComplexBallAndCircleFamily.lean}{commuting\_covers\_share\_julia\_radius}}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is immediate: $|c| R = R$ with $R > 0$ implies $|c| = 1$, in which case $2R$ is also a solution.
+
+For~(2), since $n \ge 2$ we have $R_*^{n-1} = |c|^{-1}$, so $|c| R^n = (R / R_*)^{n-1} R$ for every $R > 0$. Because $t \mapsto t^{n-1}$ is strictly increasing on $(0, \infty)$ with value $1$ at $t = 1$, we get $|c| R^n < R$ for $0 < R < R_*$, $|c| R^n = R$ if and only if $R = R_*$, and $|c| R^n > R$ for $R > R_*$. On the circle $|w| = R_*$, the distinct points $R_*$ and $R_* \ee^{2\pi\ii/n}$ share the same image $c R_*^n$ of modulus $R_*$, while $f_{c, n}(w) = 0 \iff w = 0$.
+
+For~(3), $\lambda c (\lambda^{-1} w)^n = c \lambda^{-(n-1)} w^n$, and hence
+\[
+  R_*(c \lambda^{-(n - 1)}, n) = \bigl(|c|\, |\lambda|^{-(n - 1)}\bigr)^{-1/(n - 1)} = |\lambda|\, |c|^{-1/(n - 1)} = |\lambda|\, R_*(c, n).
+\]
+
+For~(4), evaluating $f_{c_1, m}(f_{c_2, n}(w)) = f_{c_2, n}(f_{c_1, m}(w))$ at $w = 1$ gives $c_1 c_2^m = c_2 c_1^n$. Taking moduli and cancelling $|c_1||c_2| > 0$ yields $|c_1|^{n - 1} = |c_2|^{m - 1}$. Consequently $R_*(c_2, n)^{m - 1} = |c_2|^{-(m - 1)/(n - 1)} = |c_1|^{-1}$, so $|c_1| R_*(c_2, n)^m = R_*(c_2, n)$. By the uniqueness in part~(2), $R_*(c_1, m) = R_*(c_2, n)$.
+\end{proof}
+
+Finally, we check that non-invertible covers genuinely leave the $\PGL_2(\CC)$ frame geometry of $\mathrm{dS}_3$. Recall that four distinct points $z_1, z_2, z_3, z_4 \in \CC$ lie on a common circle or line if and only if their complex cross-ratio
+\[
+  (z_1, z_2; z_3, z_4) = \frac{(z_1 - z_3)(z_2 - z_4)}{(z_1 - z_4)(z_2 - z_3)}
+\]
+is real.
+
+\begin{obstruction}[Cardioid witness: covers break circle preservation]
+\label{obs:cardioid}
+The four points $0, 2, 1 + \ii, 1 - \ii$ lie on the sheared circle $|w - 1| = 1$ and have real cross-ratio $(0, 2; 1 + \ii, 1 - \ii) = -1$. Under the degree-$2$ cover $w \mapsto w^2$, their images $0, 4, 2\ii, -2\ii$ lie on the cardioid $r = 2(1 + \cos\theta)$ and have non-real cross-ratio
+\[
+  (0, 4; 2\ii, -2\ii) = -\frac{3 + 4\ii}{5}, \qquad
+  \ImPart\bigl((0, 4; 2\ii, -2\ii)\bigr) = -\frac{4}{5} \ne 0.
+\]
+Hence $w \mapsto w^2$ does not preserve the circle family $\mathrm{dS}_3 \subset \PP(\Herm_2(\CC))$, separating non-invertible cover dynamics sharply from invertible $\PGL_2(\CC)$ frame transformations.
+\leanrefs{\leanref{FoundingObject/ComplexBallAndCircleFamily.lean}{cardioid\_breaks\_circle\_preservation}}
+\end{obstruction}
+
+\begin{proof}
+Each of $0, 2, 1 + \ii, 1 - \ii$ satisfies $|w - 1|^2 = 1$, and
+\[
+  (0, 2; 1 + \ii, 1 - \ii) = \frac{(-1 - \ii)(1 + \ii)}{(-1 + \ii)(1 - \ii)} = \frac{-2\ii}{2\ii} = -1.
+\]
+Squaring maps these four points to $0, 4, 2\ii, -2\ii$, whose cross-ratio is
+\[
+  (0, 4; 2\ii, -2\ii) = \frac{(-2\ii)(4 + 2\ii)}{(2\ii)(4 - 2\ii)} = -\frac{2 + \ii}{2 - \ii} = -\frac{(2 + \ii)^2}{5} = -\frac{3 + 4\ii}{5}. \qedhere
+\]
+\end{proof}
+
+\input{figures/fig-julia-and-cardioid}
+
+There is no tension between the circle $C_0$ of Section~\ref{sec:real-founding-space} and Obstruction~\ref{obs:cardioid}. Under invertible frame changes in $\PGL_2(\CC)$, the entire family of circles $\mathrm{dS}_3/\{\pm 1\}$ is preserved while no individual circle is singled out; under a non-invertible cover $f_{c,n}(w) = c w^n$ ($n \ge 2$), generic circles are distorted into non-circular curves such as the cardioid, leaving precisely one centred positive-radius circle strictly invariant---the spontaneous Julia circle $|w| = R_*$, which plays the role of the inviolate circle $C_0$ in that cover's frame (with Blaschke products rescaled to $B^{(R_*)}(w) = R_* B(w/R_*)$ when $R_* \ne 1$) and locks identically across any commuting tower of prime covers.
+
+\subsection{Degree-two observer space, Steiner's Roman surface, and the cubic fibre}
+\label{sec:observer-roman}
+
+Theorem~\ref{thm:julia-circle} showed that commuting scaled covers share a common Julia radius $R_*$. Passing to the relative logarithmic radial coordinate $x = \log(R / R_*)$ linearises the radial dynamics $R \mapsto |c| R^n$ identically to $x \mapsto n x$, placing the additive real leaf and the multiplicative circle cover as the two polar coordinates of one complex return. Asking which degree locks not merely the radius but the \emph{entire} commuting tower---both scale and phase---singles out degree two and identifies the space of all observer frames.
+
+\begin{theorem}[Degree-two tower locking, observer space $\PGL_2(\CC)/C_2$, and Roman surface $\RR\PP^2$]
+\label{thm:degree2-observer-roman}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Log-radial linearisation and unique degree-$2$ lock.} For every $c \in \CC^\times$ and $n \ge 2$, the coordinate $x = \log(R / R_*(c, n))$ satisfies $\log(|c| R^n / R_*) = n x$, placing the Julia circle at $x = 0$. For $b, c \in \CC^\times$ and $n \ge 1$, the degree-$2$ cover $f_{b, 2}$ commutes with $f_{c, n}$ on $\CC$ if and only if $c = b^{n - 1}$, locking both phase and scale uniquely onto the single nonzero fixed point $z_* = b^{-1}$ (in which every $f_{c, n}$ conjugates to $w \mapsto w^n$). By contrast, every degree $m \ge 3$ retains a $\mu_{m - 1}$ phase ambiguity: multiplying $c_2$ by any $\zeta \in \mu_{m - 1}$ preserves commutation with $f_{c_1, m}$ (e.g.\ $z \mapsto \pm z^5$ both commute with $z^3$).
+  \item \emph{$\PGL_2(\CC)$ centraliser, twisted bundle, and Steiner's Roman surface.} For every $n \ge 2$, the $\PGL_2(\CC)$-centraliser of $w \mapsto w^n$ is the dihedral group $\mu_{n - 1} \rtimes C_2$ ($w \mapsto \lambda w^{\pm 1}$ with $\lambda^{n - 1} = 1$), collapsing uniquely at $n = 2$ to $C_2 = \{\id, 1/w\}$ (whose $4$-fold $\SU(2)$ lift is $\ZZ/4\ZZ = \{\pm I, \pm \ii\sigma_1\}$). Under symmetric congruence $g \cdot S = g S g^\top$, the pole-pair matrix $J_0 = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$ has projective stabiliser $\CC^\times \rtimes C_2$ (with pole swap flipping $\log|\lambda| \mapsto -\log|\lambda|$); by homogeneous-space topology, this presents $\PGL_2(\CC)/C_2$ as a twisted $\CC^\times$-bundle over $\CC\PP^2 \setminus \mathcal{C}$ with compact deformation retract $\mathrm{UT}(\RR\PP^2) \cong \SO(3)/C_2$ (with Lean certifying the exact stabiliser and $\SO(3)$ rotation conjugacy). The nematic tensor $Q(v) = v v^\top - \tfrac13 I$ ($v \in S^2$) embeds $\RR\PP^2$ faithfully and $O(3)$-equivariantly into traceless symmetric $3 \times 3$ matrices, separating the double lines and triple point of Steiner's Roman surface $x^2 y^2 + y^2 z^2 + z^2 x^2 - xyz = 0$~\cite{HilbertCohnVossen1932,Apery1987}.
+  \item \emph{Cubic preimage hexagon and exchange transport.} At degree $3$, the preimage $\{z \in \CC : b^2 z^3 = z_*\}$ consists of the three distinct vertices $\{z_*, \omega z_*, \omega^2 z_*\}$ forming half of a regular Eisenstein hexagon of radius $|z_*|$. For any $a \in \CC^\times$, the anchor-relative exchange involution $E_a(z) = a^2 / z$ (fixing $\{\pm a\}$) satisfies $f_{c, n}(E_a(z)) = E_{f_{c,n}(a)}(f_{c, n}(z))$ for all $c, z \in \CC^\times$ and $n \in \NN$ (whereas $-a^2/z$ fails equivariance at $c = 1, n = 2, a = z = 1$).
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/DegreeTwoObserverSpaceAndRomanSurface.lean}{logRadial\_linear\_and\_trichotomy}, \leanref{FoundingObject/DegreeTwoObserverSpaceAndRomanSurface.lean}{degree\_two\_locks\_tower\_and\_relative\_coord}, \leanref{FoundingObject/DegreeTwoObserverSpaceAndRomanSurface.lean}{degree\_ge\_three\_phase\_ambiguity\_and\_fixed\_points}, \leanref{FoundingObject/DegreeTwoObserverSpaceAndRomanSurface.lean}{pgl2\_centraliser\_power\_map}, \leanref{FoundingObject/DegreeTwoObserverSpaceAndRomanSurface.lean}{pgl2\_centraliser\_deg2\_is\_C2\_and\_dihedral\_law}, \leanref{FoundingObject/DegreeTwoObserverSpaceAndRomanSurface.lean}{pole\_pair\_base\_stabiliser\_and\_twisted\_fibre}, \leanref{FoundingObject/DegreeTwoObserverSpaceAndRomanSurface.lean}{nematicQ\_and\_roman\_surface\_properties}, \leanref{FoundingObject/DegreeTwoObserverSpaceAndRomanSurface.lean}{ut\_rp2\_eq\_so3\_mod\_C2}, \leanref{FoundingObject/ProjectiveCentreCurvatureAndCubicFibre.lean}{cubic\_preimage\_fibre\_and\_hexagon}, \leanref{FoundingObject/ProjectiveCentreCurvatureAndCubicFibre.lean}{exchange\_transport\_law}, \leanref{FoundingObject/ProjectiveCentreCurvatureAndCubicFibre.lean}{exchange\_transport\_neg\_control}}
+\end{theorem}
+
+\begin{proof}
+For~(1), $|c| R^n / R_* = (R / R_*)^n$ gives $\log(|c| R^n / R_*) = n\log(R/R_*)$ immediately. By Theorem~\ref{thm:julia-circle}(4), $f_{b, 2}$ commutes with $f_{c, n}$ iff $b c^2 = c b^n$; cancelling $bc \ne 0$ gives $c = b^{n-1}$ uniquely, and setting $z = z_* w = b^{-1} w$ turns $f_{b^{n-1}, n}(z)$ into $b^{-1} w^n$. For $m \ge 3$, replacing $c_2$ by $\zeta c_2$ with $\zeta^{m-1} = 1$ multiplies $c_1 c_2^m$ by $\zeta^m = \zeta$, matching the factor on $c_2 c_1^n$.
+
+For~(2), any M\"obius map commuting with $w \mapsto w^n$ ($n \ge 2$) must preserve the two totally ramified poles $\{0, \infty\}$, forcing $g(w) = \lambda w$ or $\lambda / w$, and commutation forces $\lambda^n = \lambda$, i.e.\ $\lambda^{n - 1} = 1$; at $n = 2$ this forces $\lambda = 1$, leaving $C_2 = \{\id, 1/w\}$. Similarly $g J_0 g^\top = \mu J_0$ forces $g$ to be diagonal or antidiagonal ($\CC^\times \rtimes C_2$). Under the double cover $\SU(2) \to \SO(3)$, $\ii\sigma_1$ maps to $\diag(1, -1, -1)$, which is conjugate in $\SO(3)$ to the antipodal differential on $\mathrm{UT}(S^2) \cong \SO(3)$, identifying $\SO(3)/C_2 \cong \mathrm{UT}(\RR\PP^2)$. For $v = (x_1, x_2, x_3) \in S^2$, $Q(v) = v v^\top - \tfrac13 I$ determines $v$ up to sign, whereas the Roman map $(x_2 x_3, x_3 x_1, x_1 x_2)$ solves $x^2 y^2 + y^2 z^2 + z^2 x^2 - xyz = 0$ and collapses opposite coordinates onto its double lines.
+
+For~(3), $b^2 z^3 = b^{-1} \iff (bz)^3 = 1 \iff z \in \{z_*, \omega z_*, \omega^2 z_*\}$, and $c(a^2/z)^n = (c a^n)^2 / (c z^n)$ directly, whereas $-(a^2/z)$ introduces a sign $(-1)^n \ne -1$ at $n = 2$.
+\end{proof}
+
+\subsection{Finite Blaschke covers, the inviolate circle, and the hyperbolic clock law}
+\label{sec:blaschke-clock}
+
+Obstruction~\ref{obs:cardioid} showed that centred monomials $w \mapsto c w^n$ distort sheared circles. One can turn the question around: if we deform a covering map off centre while insisting that the unit circle $S^1$ stay \emph{strictly inviolate} and the interior origin $0$ stay fixed, what family of rational covers survives? Precisely the finite Blaschke products~\cite{Blaschke1915,GarciaMashreghiRoss2018}: for $|a| < 1$, $0 \le r < 1$, and $k \ge 1$, set
+\begin{equation}
+\label{eq:blaschke}
+  B_a(z) = z\,\frac{z - a}{1 - \bar a z}, \qquad
+  B_{r, k}(z) = z\,\frac{z^k - r^k}{1 - r^k z^k}, \qquad
+  \widetilde B_{q, k}(w) = w\left(\frac{w - q}{1 - q w}\right)^k.
+\end{equation}
+These maps keep $S^1$ uniformly expanding, obey an exact hyperbolic clock law that uniquely singles out degree two within the single-origin-zero family $\widetilde B_{q, k}$, separate presence from off-centre probability by a strict Kullback--Leibler divergence, and satisfy a sharp commutation obstruction on the $(B_a, B_{r, 2})$ pair.
+
+\begin{theorem}[Blaschke inviolate circle, hyperbolic clock uniqueness, presence-vs.-weight split, and $k$-fold transport]
+\label{thm:blaschke-clock}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Inviolate circle, Poisson dilation, and Vieta conservation.} For every $|a| < 1$, $B_a$ has non-vanishing denominator on the closed unit disk, maps $S^1$ onto $S^1$ with two distinct preimages $w_1, w_2 \in S^1$ over every $z \in S^1$, fixes $0$ with $B_a'(0) = -a$, and strictly contracts the punctured disk ($|B_a(z)| < |z|$ for $0 < |z| < 1$). On $S^1$, its angular expansion is given by the Poisson kernel
+  \[
+    \frac{z B_a'(z)}{B_a(z)} = 1 + \frac{1 - |a|^2}{|z - a|^2} \ge \frac{2}{1 + |a|} > 1,
+  \]
+  its two preimages obey the exact Vieta transfer conservation $\bigl(w_1 B_a'(w_1)/z\bigr)^{-1} + \bigl(w_2 B_a'(w_2)/z\bigr)^{-1} = 1$, and for $0 < q < 1$ the explicit Jensen radical functional $H_{k+1}(q) = \log((k + 1) + \dots)$ determined by the outer critical root $u_2 > 1$ of $\widetilde B_{q, k}'(u) = 0$ satisfies $0 < H_{k+1}(q) < \log(k + 1) = H_{k+1}(0)$ ($k \ge 1$; for $k = 1$, $H_2(r) = \log(1 + \sqrt{1 - r^2})$). Dropping the fixed-origin constraint breaks uniform expansion: $S(z) = ((2z + 1)/(z + 2))^2$ maps $S^1 \to S^1$ with $S(0) = 1/4$ and creates an attracting boundary sink at $z = 1$ with $S'(1) = 2/3 < 1$.
+  \item \emph{Hyperbolic clock law, family uniqueness, and presence-vs.-weight divergence.} For any rapidity $\rho \in \RR$, set $r = \tanh(\rho/2) = (\ee^\rho - 1)/(\ee^\rho + 1) \in (-1, 1)$, and write $v_k(q, s) = 1 + k(1 - q^2)/(1 - 2qs + q^2)$ for the degree-$(k + 1)$ antipodal Poisson speeds of $\widetilde B_{q, k}$ ($s = \pm 1$). Then
+  \[
+    \frac{v_1(r, -1)}{v_1(r, +1)} = \frac{1 - r}{1 + r} = \ee^{-\rho}, \qquad
+    -\log\!\left(\frac{v_1(r, -1)}{v_1(r, +1)}\right) = \rho.
+  \]
+  Within the single-origin-zero family $\widetilde B_{q, k}$ ($0 < q < 1$, $k \ge 1$), the exact discrepancy equals $-2q(k - 1)(1 - q)/\bigl((1 + q)((k + 1) + (k - 1)q)\bigr)$, so $v_k(q, -1)/v_k(q, +1) = (1 - q)/(1 + q) \iff k = 1$ (with exact checks at $q = 1/2$: $1/3, 5/21, 1/5, 7/39, 1/6$ for $k = 1..5$; note that pointwise powers $B_a(z)^m$ outside this family retain the same ratio). On the asymmetric binary law $p_\pm(r) = (1 \mp r)/2$ ($0 < r < 1$), the binary Kullback--Leibler divergence $D_{\mathrm{KL}}(r) = p_+(r)\log(1 - r) + p_-(r)\log(1 + r)$ is strictly positive (vanishing iff $r = 0$) while the $n$-step fixed-point cylinder ratio decays strictly exponentially as $(1 - r)^n$. Moreover, on the cubic-fibre carriers $L(c) = \bigl(\begin{smallmatrix}0 & c \\ c^{-1} & 0\end{smallmatrix}\bigr)$ for $c \in \{1, \omega, \omega^2\}$, prime shifts $c \mapsto c^p$ obey an exact mod-$3$ trichotomy (collapsing at $p = 3$, fixing at $p \equiv 1 \pmod 3$, and acting by Galois conjugation $\omega \mapsto \omega^2$ at $p \equiv 2 \pmod 3$, where $L(\omega^2) = \diag(\omega, \omega^2)\,L(\omega)$ and $L(\omega), L(\omega^2)$ fail to commute).
+  \item \emph{Commutation rigidity on $(B_a, B_{r, 2})$ and $k$-fold refinement transport.} For $|a| < 1$ and $0 \le r < 1$, the degree-$2$ map $B_a$ and symmetric degree-$3$ map $B_{r, 2}$ commute through third order at $z = 0$ if and only if $a = 0$ and $r = 0$ (reducing to monomials $z^2, z^3$; of course any single map $B_a$ commutes with its own iterates $B_a^{\circ m}$). Under $k$-fold refinement ($k \ge 1$), $B_{r, k}$ satisfies the exact transport square
+  \[
+    B_{r, k}(z)^k = \widetilde B_{r^k, k}(z^k),
+  \]
+  conserving the $S^1$ angular dilation profile $1 + k(1 - r^{2k})/|z^k - r^k|^2$ while strictly contracting the centre parameter $r^k \mapsto r^{k^2}$ (for $0 < r < 1$, $k \ge 2$; replacing $r^k$ by $r$ fails both at $r = z = 1/2$ and on $S^1$ at $z = (1 + \ii)/\sqrt{2}$).
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/BlaschkeInviolateCircleAndHyperbolicClock.lean}{blaschke2\_circle\_invariant}, \leanref{FoundingObject/BlaschkeInviolateCircleAndHyperbolicClock.lean}{blaschke2\_interior\_contraction}, \leanref{FoundingObject/BlaschkeInviolateCircleAndHyperbolicClock.lean}{blaschke2\_poisson\_dilation}, \leanref{FoundingObject/BlaschkeInviolateCircleAndHyperbolicClock.lean}{blaschke2\_vieta\_jacobian\_sum}, \leanref{FoundingObject/BlaschkeInviolateCircleAndHyperbolicClock.lean}{deg2\_entropy\_strict\_deficit}, \leanref{FoundingObject/BlaschkeInviolateCircleAndHyperbolicClock.lean}{cantor\_sink\_negative\_control}, \leanref{Physics/HyperbolicClockMeasureSplitAndCubicIntertwining.lean}{directional\_hyperbolic\_clock\_law}, \leanref{Physics/HyperbolicClockMeasureSplitAndCubicIntertwining.lean}{degree2\_uniqueness\_directional\_ratio}, \leanref{Physics/HyperbolicClockMeasureSplitAndCubicIntertwining.lean}{bSpeedK\_ratio\_eq\_mobius\_iff}, \leanref{Physics/HyperbolicClockMeasureSplitAndCubicIntertwining.lean}{bSpeedK\_ratio\_at\_half\_samples}, \leanref{Physics/HyperbolicClockMeasureSplitAndCubicIntertwining.lean}{presence\_vs\_weight\_kl\_and\_cylinder\_decay}, \leanref{Physics/HyperbolicClockMeasureSplitAndCubicIntertwining.lean}{klDiv\_eq\_zero\_iff\_zero}, \leanref{Physics/HyperbolicClockMeasureSplitAndCubicIntertwining.lean}{carrierL\_prime\_trichotomy}, \leanref{Physics/HyperbolicClockMeasureSplitAndCubicIntertwining.lean}{carrierL\_torus\_obstruction}, \leanref{FoundingObject/BlaschkeCommutationAndKFoldTransport.lean}{blaschke\_commutation\_taylor}, \leanref{FoundingObject/BlaschkeCommutationAndKFoldTransport.lean}{blaschke\_commutation\_obstruction}, \leanref{FoundingObject/BlaschkeCommutationAndKFoldTransport.lean}{kfold\_refinement\_transport\_square}, \leanref{FoundingObject/BlaschkeCommutationAndKFoldTransport.lean}{kfold\_clock\_profile\_conservation}, \leanref{FoundingObject/BlaschkeCommutationAndKFoldTransport.lean}{kfold\_centre\_strict\_contraction}, \leanref{FoundingObject/BlaschkeCommutationAndKFoldTransport.lean}{kfold\_jensen\_outer\_root\_and\_deficit}, \leanref{FoundingObject/BlaschkeCommutationAndKFoldTransport.lean}{wrong\_transport\_param\_control\_interior}, \leanref{FoundingObject/BlaschkeCommutationAndKFoldTransport.lean}{wrong\_transport\_param\_control\_circle}}
+\end{theorem}
+
+\begin{proof}
+For~(1), the Schwarz--Pick identity $1 - |(z - a)/(1 - \bar a z)|^2 = (1 - |a|^2)(1 - |z|^2)/|1 - \bar a z|^2$ vanishes on $|z| = 1$ (giving $|B_a(z)| = 1$) and is strictly positive on $|z| < 1$ (giving $|B_a(z)| < |z|$ for $0 < |z| < 1$). Logarithmic differentiation on $|z| = 1$ ($\bar z = z^{-1}$) yields $z B_a'(z)/B_a(z) = 1 + (1 - |a|^2)/|z - a|^2 \ge 2/(1 + |a|) > 1$; because the argument of $B_a(\ee^{\ii\theta})$ increases strictly by $4\pi$ around $S^1$, every $z \in S^1$ has exactly two distinct preimages $w_1, w_2 \in S^1$, solving $w^2 - (a - \bar a z)w - z = 0$ with $w_1 + w_2 = a - \bar a z$ and $w_1 w_2 = -z$, from which the inverse-Jacobian sum evaluates identically to $1$. The outer critical root $u_2 > 1$ of $\widetilde B_{q, k}'(u) = 0$ solves $q u^2 - ((k+1) - (k-1)q^2)u + q = 0$, giving the strict deficit $0 < H_{k+1}(q) < \log(k+1)$, while direct evaluation on $S(z) = ((2z+1)/(z+2))^2$ gives $S(1) = 1$ and $S'(1) = 2/3$.
+
+For~(2), at $s = \pm 1$ we have $v_k(q, -1) = 1 + k(1 - q)/(1 + q)$ and $v_k(q, +1) = 1 + k(1 + q)/(1 - q)$. Hence
+\[
+  \frac{v_k(q, -1)}{v_k(q, +1)} - \frac{1 - q}{1 + q}
+    = -\frac{2 q (k - 1)(1 - q)}{(1 + q)\bigl((k + 1) + (k - 1)q\bigr)},
+\]
+which vanishes on $0 < q < 1$ if and only if $k = 1$ (giving $(1 - r)/(1 + r) = \ee^{-\rho}$ at $r = \tanh(\rho/2)$) and is strictly negative for all $k \ge 2$. Strict positivity of $D_{\mathrm{KL}}(r)$ for $0 < r < 1$ follows from $\log x < x - 1$ for $x > 0, x \ne 1$, and direct $2 \times 2$ arithmetic checks the cubic-fibre carrier trichotomy.
+
+For~(3), expanding $B_a(B_{r,2}(z)) - B_{r,2}(B_a(z))$ at $z = 0$ gives quadratic coefficient $(1 - |a|^2) r^2 (1 + r^2)$ and cubic coefficient $(1 - r^4) a(a^2 - 1) + r^2(1 - r^4)\bar a(1 - |a|^2)$. On $|a| < 1$, $0 \le r < 1$, vanishing of the quadratic term forces $r = 0$, and then vanishing of the cubic term $a(a^2 - 1)$ forces $a = 0$. Finally, raising $B_{r, k}(z)$ to the $k$-th power immediately gives $z^k ((z^k - r^k)/(1 - r^k z^k))^k = \widetilde B_{r^k, k}(z^k)$, and differentiating logarithmically proves exact conservation of the $S^1$ clock profile.
+\end{proof}
+
+We have now seen both faces of non-invertible complex covers: centred monomials lock onto one shared Julia circle and yield the degree-$2$ observer space $\PGL_2(\CC)/C_2$, while off-centre Blaschke covers keep $S^1$ inviolate with a hyperbolic clock law unique to degree two within the $\widetilde B_{q, k}$ family yet cannot commute in the $(B_a, B_{r, 2})$ pair unless they return to monomials. In Section~\ref{sec:covers-solenoid} we lift the commuting tower of finite covers upstairs to the solenoid $\Sigma$, where every covering step becomes reversible and where the integers $\ZZ$ reappear as the exact intersection of the immersed real leaf $\RR$ with the profinite fibre $\widehat{\ZZ}$.

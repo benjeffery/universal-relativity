@@ -1,0 +1,317 @@
+% ============================================================================
+% Publication-grade mathematical monograph style (Palatino / newpx)
+% ============================================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Core mathematics (loaded before newpxmath so \openbox is defined cleanly)
+\usepackage{mathtools}
+% thmtools already creates sibling counter aliases.
+\ifdefined\newcounteralias
+  \RemoveFromHook{package/amsthm/after}[firstaid/aliascounter]
+\fi
+\usepackage{amsthm}
+\usepackage{thmtools}
+\usepackage{bm}
+
+% Typography: Palatino text + matching math + Inconsolata monospace
+\usepackage[largesc]{newpxtext}
+\usepackage[varg,bigdelims]{newpxmath}
+\usepackage[scaled=0.92]{zi4}
+\usepackage[activate={true,nocompatibility},final,tracking=true,kerning=true,spacing=true,factor=1100,stretch=10,shrink=10]{microtype}
+\SetTracking{encoding={*}, shape=sc}{40}
+
+% Page geometry & comfortable reading rhythm
+\usepackage[
+  a4paper,
+  left=27mm,
+  right=27mm,
+  top=26mm,
+  bottom=28mm,
+  headheight=22pt,
+  headsep=9mm,
+  footskip=12mm
+]{geometry}
+\linespread{1.4}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+
+% Understated scholarly color palette (loaded before caption/tcolorbox)
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentNavy}{HTML}{1B365D}
+\definecolor{AccentBurgundy}{HTML}{7A2E3A}
+\definecolor{AccentTeal}{HTML}{1D5B63}
+\definecolor{AccentOchre}{HTML}{8C5A1E}
+\definecolor{InkDark}{HTML}{1F242B}
+\definecolor{InkMuted}{HTML}{52606D}
+\definecolor{RuleGray}{HTML}{CBD2D9}
+\definecolor{TintNavy}{HTML}{F4F7FA}
+\definecolor{TintTeal}{HTML}{F2F8F8}
+\definecolor{TintBurgundy}{HTML}{FBF5F6}
+
+% Tables, lists, captions, floats
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\setlist{itemsep=4pt, topsep=5.5pt, parsep=0pt}
+\setlist[enumerate,1]{label=(\arabic*)}
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentNavy},
+  width=0.92\linewidth,
+  skip=8pt
+]{caption}
+
+% Callout boxes (used sparingly for scope summary & shaded obstructions)
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{scopebox}[1][Scope and Carried Data]{
+  breakable,
+  enhanced,
+  frame hidden,
+  borderline west={2pt}{0pt}{AccentNavy},
+  colback=TintNavy,
+  coltitle=AccentNavy,
+  fonttitle=\bfseries\small\scshape,
+  title={#1},
+  attach title to upper={\quad},
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=10pt, after skip=10pt,
+  boxsep=0pt
+}
+
+% Section, Part, and Table of Contents styling
+\usepackage[nobottomtitles*]{titlesec}
+\usepackage{titletoc}
+\renewcommand{\bottomtitlespace}{0.14\textheight}
+
+\titleformat{\part}[display]
+  {\centering\normalfont}
+  {\vspace{1.2em}\color{AccentNavy}\scshape\small Part \thepart}
+  {0.35em}
+  {\Large\bfseries\color{InkDark}}
+  [\vspace{0.5em}{\color{RuleGray}\rule{0.35\textwidth}{0.5pt}}\vspace{0.6em}]
+\titlespacing*{\part}{0pt}{2.4em}{1.0em}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{InkDark}}
+  {\color{AccentNavy}\thesection}
+  {0.75em}
+  {}
+  [\nobreak\kern0.25em{\color{RuleGray}\hrule height 0.4pt}]
+\titlespacing*{\section}{0pt}{2.0em plus 0.5em minus 0.2em}{0.9em plus 0.2em}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{InkDark}}
+  {\color{AccentNavy}\thesubsection}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{1.4em plus 0.3em minus 0.1em}{0.5em plus 0.1em}
+
+\titleformat{\subsubsection}[runin]
+  {\normalfont\normalsize\bfseries\itshape\color{InkDark}}
+  {\thesubsubsection}
+  {0.5em}
+  {}[.]
+\titlespacing*{\subsubsection}{0pt}{1.0em}{0.6em}
+
+% Clean TOC layout
+\setcounter{tocdepth}{2}
+\titlecontents{part}[0pt]
+  {\addvspace{0.95em}\bfseries\color{AccentNavy}}
+  {}
+  {}
+  {\hfill\contentspage}
+\titlecontents{section}[1.8em]
+  {\addvspace{0.25em}\small\bfseries}
+  {\contentslabel{1.8em}}
+  {\hspace*{-1.8em}}
+  {\titlerule*[0.7pc]{.}\contentspage}
+\titlecontents{subsection}[4.0em]
+  {\small\color{InkMuted}}
+  {\contentslabel{2.2em}}
+  {\hspace*{-2.2em}}
+  {\titlerule*[0.7pc]{.}\contentspage}
+
+% Running headers and footers
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyhead[L]{\footnotesize\scshape\color{InkMuted} Universal Relativity}
+\fancyhead[R]{\footnotesize\scshape\color{InkMuted} \nouppercase{\rightmark}}
+\fancyfoot[C]{\footnotesize\color{InkMuted} \thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\footnotesize\color{InkMuted} \thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% Hyperlinks, URL breaking, and cleveref
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[
+  colorlinks=true,
+  linkcolor=AccentNavy,
+  citecolor=AccentBurgundy,
+  urlcolor=AccentTeal,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=1,
+  pdfstartview=FitH
+]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+
+% Theorem environments (numbered cleanly within each section)
+\declaretheoremstyle[
+  spaceabove=0pt, spacebelow=0pt,
+  headfont=\bfseries\color{AccentNavy},
+  notefont=\normalfont\bfseries\color{InkDark},
+  bodyfont=\normalfont,
+  headpunct={.},
+  postheadspace=0.5em
+]{thm-main}
+
+\declaretheoremstyle[
+  spaceabove=0pt, spacebelow=0pt,
+  headfont=\bfseries\color{AccentBurgundy},
+  notefont=\normalfont\bfseries\color{InkDark},
+  bodyfont=\normalfont,
+  headpunct={.},
+  postheadspace=0.5em
+]{thm-obstruction}
+
+\declaretheoremstyle[
+  spaceabove=8pt, spacebelow=8pt,
+  headfont=\bfseries\color{InkDark},
+  notefont=\normalfont\bfseries\color{InkDark},
+  bodyfont=\normalfont,
+  headpunct={.},
+  postheadspace=0.5em
+]{thm-def}
+
+\declaretheoremstyle[
+  spaceabove=0pt, spacebelow=0pt,
+  headfont=\bfseries\color{AccentTeal},
+  notefont=\normalfont\bfseries\color{InkDark},
+  bodyfont=\normalfont,
+  headpunct={.},
+  postheadspace=0.5em
+]{thm-rem}
+
+\declaretheorem[style=thm-main, numberwithin=section, name=Theorem]{theorem}
+\declaretheorem[style=thm-main, sibling=theorem, name=Proposition]{proposition}
+\declaretheorem[style=thm-main, sibling=theorem, name=Lemma]{lemma}
+\declaretheorem[style=thm-main, sibling=theorem, name=Corollary]{corollary}
+\tcbset{
+  thm-leftbar/.style={
+    breakable,
+    lines before break=3,
+    enhanced,
+    frame hidden,
+    colback=white,
+    borderline west={1.5pt}{0pt}{AccentNavy!45},
+    left=9pt, right=0pt, top=2pt, bottom=2pt,
+    before skip=10pt, after skip=10pt,
+    boxsep=0pt
+  }
+}
+\tcolorboxenvironment{theorem}{thm-leftbar}
+\tcolorboxenvironment{proposition}{thm-leftbar}
+\tcolorboxenvironment{lemma}{thm-leftbar}
+\tcolorboxenvironment{corollary}{thm-leftbar}
+\declaretheorem[style=thm-obstruction, sibling=theorem, name=Obstruction]{obstruction}
+\tcolorboxenvironment{obstruction}{
+  breakable,
+  lines before break=3,
+  enhanced,
+  frame hidden,
+  borderline west={2pt}{0pt}{AccentBurgundy},
+  colback=TintBurgundy,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=10pt, after skip=10pt,
+  boxsep=0pt
+}
+\declaretheorem[style=thm-def, sibling=theorem, name=Definition]{definition}
+\declaretheorem[style=thm-def, sibling=theorem, name=Example]{example}
+\declaretheorem[style=thm-def, sibling=theorem, name=Convention]{convention}
+\tcbset{
+  rem-shaded/.style={
+    breakable,
+    lines before break=3,
+    enhanced,
+    frame hidden,
+    borderline west={2pt}{0pt}{AccentTeal},
+    colback=TintTeal,
+    left=10pt, right=10pt, top=7pt, bottom=7pt,
+    before skip=10pt, after skip=10pt,
+    boxsep=0pt
+  }
+}
+\declaretheorem[style=thm-rem, sibling=theorem, name=Remark]{remark}
+\declaretheorem[style=thm-rem, numbered=no, name=Remark]{remark*}
+\tcolorboxenvironment{remark}{rem-shaded}
+\tcolorboxenvironment{remark*}{rem-shaded}
+
+\crefname{obstruction}{Obstruction}{Obstructions}
+\Crefname{obstruction}{Obstruction}{Obstructions}
+\crefname{convention}{Convention}{Conventions}
+\Crefname{convention}{Convention}{Conventions}
+
+% Equation numbering within sections
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% Refined title block
+\makeatletter
+\newcommand{\subtitle}[1]{\gdef\@subtitle{#1}}
+\gdef\@subtitle{}
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}%
+  \begin{center}
+    {\color{AccentNavy}\rule{\textwidth}{1.0pt}}\par
+    \vspace{1.4em}
+    {\LARGE\bfseries\color{InkDark} \@title\par}
+    \ifx\@subtitle\@empty\else
+      \vspace{0.55em}
+      {\large\itshape\color{InkMuted} \@subtitle\par}
+    \fi
+    \ifx\@author\@empty\else
+      \vspace{1.0em}
+      {\normalsize\scshape\color{InkDark} \@author\par}
+    \fi
+    \ifx\@date\@empty\else
+      \vspace{0.35em}
+      {\small\color{InkMuted} \@date\par}
+    \fi
+    \vspace{1.1em}
+    {\color{RuleGray}\rule{\textwidth}{0.5pt}}\par
+  \end{center}
+  \vspace{0.8em}
+}
+\makeatother
+
+% Refined abstract environment
+\renewenvironment{abstract}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\rightmargin}{1.8em}%
+    \setlength{\topsep}{0pt}%
+  }\item\relax
+  \small
+  \noindent{\bfseries\scshape\color{AccentNavy} Abstract.}\quad
+}{%
+  \end{list}
+  \vspace{0.8em}
+}

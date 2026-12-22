@@ -1,0 +1,103 @@
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\scriptsize, line cap=round, line join=round]
+
+  % --- Crown: Single unmarked projective circle C_0 ---
+  \node[cp-highlight, minimum width=9.4cm, inner sep=5.5pt, rounded corners=5pt, font=\footnotesize] (C0) at (0, 0)
+    {\textbf{One unmarked projective circle $C_0 \cong \RR\PP^1$}\\[1pt]
+     {\scriptsize $\PP(\fraksl_2(\RR)) = \calM^\circ \sqcup C_0 \sqcup D^2$,\quad $\PGL_2(\RR)$,\quad non-invertible covers (\S\ref{sec:founding-principles}--\S\ref{sec:singular-founder})}};
+
+  % Clean unmarked circle emblem to the left of the crown (strictly outside its border)
+  \draw[AccentTeal, line width=1.15pt] (-5.35, 0) circle (0.36cm);
+  \draw[AccentNavy!40, dashed, line width=0.55pt] (-5.71, 0) -- (-4.99, 0);
+  \draw[AccentNavy!40, dashed, line width=0.55pt] (-5.35, -0.36) -- (-5.35, 0.36);
+  \fill[AccentNavy] (-5.35, 0) circle (1.5pt);
+
+  % Covering circle emblem to the right
+  \draw[AccentNavy, line width=1.15pt] (5.35, 0) circle (0.36cm);
+  \draw[AccentNavy, line width=0.65pt] (5.35, 0) circle (0.21cm);
+  \fill[AccentTeal] (5.35, 0) circle (1.5pt);
+
+  % --- Left Arch: Hyperbolic Base ---
+  \node[font=\footnotesize\bfseries, text=AccentTeal] (Lhead) at (-3.35, -1.25)
+    {Hyperbolic Base (Spacetime \& Gravity)};
+
+  \node[cp-node, draw=AccentTeal, fill=white, text width=5.45cm, inner sep=4.5pt,
+        font=\scriptsize, below=0.16cm of Lhead] (L1)
+    {\textbf{Lorentzian frame family $\PP(\Herm_2(\CC))$}\\[1pt]
+     sig.\ $(1,3)$: $B^3 \sqcup S^2 \sqcup (\mathrm{dS}_3/\{\pm 1\})$\\
+     spontaneous Julia circle $R_*$ (\S\ref{sec:singular-founder})};
+
+  \node[cp-node, draw=AccentTeal, fill=white, text width=5.45cm, inner sep=4.5pt,
+        font=\scriptsize, below=0.28cm of L1] (L2)
+    {\textbf{Blaschke $v_1 \to$ Lichnerowicz $\psi^4 \delta_{ij}$}\\[1pt]
+     exact $4\mathrm{D}$ $R_{\mu\nu} = 0$, unique $p = 4$ rigidity,\\
+     $N$-body binding, $D_4/F_4$ isotropy (\S\ref{sec:h3-2pn})};
+
+  \node[cp-node, draw=AccentTeal, fill=white, text width=5.45cm, inner sep=4.5pt,
+        font=\scriptsize, below=0.28cm of L2] (L3)
+    {\textbf{Wigner 2PN/4PN, $K_n$ Bianchi \& $\mathrm{Mp}_2(\ZZ)$}\\[1pt]
+     $\theta_{\mathrm{Wig}}$ vs.\ $\calW$, $\det\widehat{S}_n$,\\
+     $\Gamma_0(2)$ spin orbits on $\HH^+$ (\S\ref{sec:wigner-nobservers})};
+
+  % --- Right Arch: Covering Tower & E_8 Fibre ---
+  \node[font=\footnotesize\bfseries, text=AccentNavy] (Rhead) at (3.35, -1.25)
+    {Covering Tower \& $E_8$ Fibre (Gauge \& Matter)};
+
+  \node[cp-node, fill=white, text width=5.45cm, inner sep=4.5pt,
+        font=\scriptsize, below=0.16cm of Rhead] (R1)
+    {\textbf{Solenoid $\Sigma$, real leaf $\RR$, \& $D^\circ(N)$}\\[1pt]
+     $\ZZ = \RR \cap \widehat{\ZZ}$, unique $p = 2$ twist,\\
+     $\RR\PP^2/\RR\PP^3$ torsion, $H_{30} \cong E_8$ (\S\ref{sec:covers-solenoid}--\S\ref{sec:modular-lattices})};
+
+  \node[cp-node, fill=white, text width=5.45cm, inner sep=4.5pt,
+        font=\scriptsize, below=0.28cm of R1] (R2)
+    {\textbf{$\GSM$, $E_6$ centraliser \& $\mathrm{Spin}(10)$ RG}\\[1pt]
+     $240 \to 20 \to 8{+}4$, $\sin^2\theta_W = \tfrac{3}{8}$,\\
+     $16$ anomalies \& 2-loop RG (\S\ref{sec:e8-gauge-charge}--\S\ref{sec:lorentz-so10-chirality})};
+
+  \node[cp-node, fill=white, text width=5.45cm, inner sep=4.5pt,
+        font=\scriptsize, below=0.28cm of R2] (R3)
+    {\textbf{Unique Kac-$3$ $K_1 = E_6 \times A_2$ \& $A_4$ Yukawas}\\[1pt]
+     $N_g = 3$, baryon triality $B_3$,\\
+     orbifold $\tau = \omega + \delta$ \& CP (\S\ref{sec:lorentz-so10-chirality})};
+
+  % --- Auto-fitted soft arch frames on background layer ---
+  \begin{scope}[on background layer]
+    \node[draw=AccentTeal!50, fill=TintTeal!55, rounded corners=6pt, inner sep=6.5pt,
+          line width=0.55pt, fit=(Lhead)(L1)(L2)(L3)] (Lbox) {};
+    \node[draw=AccentNavy!45, fill=TintNavy!60, rounded corners=6pt, inner sep=6.5pt,
+          line width=0.55pt, fit=(Rhead)(R1)(R2)(R3)] (Rbox) {};
+  \end{scope}
+
+  % --- Reunion Foundation: All-Places Mirror Chamber ---
+  \node[cp-node, draw=AccentNavy, fill=TintNavy!70, line width=0.85pt,
+        minimum width=12.4cm, inner sep=5.5pt, rounded corners=5pt, font=\footnotesize] (BOT)
+        at ($(Lbox.south)!0.5!(Rbox.south) + (0, -0.92)$)
+    {\textbf{All-Places Mirror Chamber ($\infty_\RR \cup \{\infty_p\}$) \& Modular Time}\\[1pt]
+     {\scriptsize $\prod_v |x|_v = \prod_v \psi_v(x) = 1$,\quad $L^2(\Sigma) \perp L^2(\RR_+^\times)$,\quad Type~$\mathrm{III}_1$ via recurrent switches,\quad non-commuting KMS (\S\ref{sec:arithmetic-modular}, \S\ref{sec:all-places-chamber})}};
+
+  % --- Clean arrows between crown, arches, and foundation ---
+  \draw[cp-arrow, AccentTeal] ($(C0.south)+(-1.8,0)$) |- ($(Lbox.north)+(0, 0.22)$) -- (Lbox.north);
+  \draw[cp-arrow, AccentNavy] ($(C0.south)+( 1.8,0)$) |- ($(Rbox.north)+(0, 0.22)$) -- (Rbox.north);
+
+  \draw[cp-arrow, AccentTeal] (L1.south) -- (L2.north);
+  \draw[cp-arrow, AccentTeal] (L2.south) -- (L3.north);
+
+  \draw[cp-arrow, AccentNavy] (R1.south) -- (R2.north);
+  \draw[cp-arrow, AccentNavy] (R2.south) -- (R3.north);
+
+  \draw[cp-arrow, AccentTeal] (Lbox.south) -- (Lbox.south |- BOT.north);
+  \draw[cp-arrow, AccentNavy] (Rbox.south) -- (Rbox.south |- BOT.north);
+
+  % --- Central Base _|_ Fibre separator ---
+  \draw[AccentBurgundy, dashed, line width=0.85pt] (Lbox.east |- L2.center) -- (Rbox.west |- R2.center);
+  \node[font=\scriptsize\bfseries, text=AccentBurgundy, fill=white, inner sep=1.2pt]
+    at ($(Lbox.east |- L2.center)!0.5!(Rbox.west |- R2.center)$) {$\perp$};
+  \node[font=\tiny, text=AccentBurgundy, fill=white, inner sep=1pt, above=3pt]
+    at ($(Lbox.east |- L2.center)!0.5!(Rbox.west |- R2.center)$) {\S\ref{sec:base-fibre-compact}};
+
+\end{tikzpicture}
+\caption[Logical architecture of the monograph from one unmarked circle]{Logical architecture of the monograph. Starting from one unmarked projective circle $C_0 \cong \RR\PP^1$ and its non-invertible covers, the construction bifurcates into two parallel arches: the Lorentzian hyperbolic base $B^3 \simeq \HH^3$ (left, Sections~\ref{sec:singular-founder}, \ref{sec:h3-2pn}, and~\ref{sec:wigner-nobservers}) and the profinite covering tower and degree-$30$ $E_8$ internal fibre (right, Sections~\ref{sec:covers-solenoid}--\ref{sec:lorentz-so10-chirality}), cleanly separated once $\fraku(1)_{B-L}$ compactifies the internal centraliser (Section~\ref{sec:base-fibre-compact}). Both arches reunite in the all-places mirror resonator $\infty_\RR \cup \{\infty_p\}$ and the construction of Type~$\mathrm{III}_1$ factors and the emergence of modular time (Sections~\ref{sec:arithmetic-modular} and~\ref{sec:all-places-chamber}).}
+\label{fig:architecture-two-arches}
+\end{figure}

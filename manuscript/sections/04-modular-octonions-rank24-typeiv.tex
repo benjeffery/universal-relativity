@@ -1,0 +1,219 @@
+\section[Modular ring, octonions, rank 24, and Type IV]{Modular ring, octonions, rank twenty-four, Type~IV comparison, and lossiness}
+\label{sec:modular-lattices}
+
+Section~\ref{sec:covers-solenoid} left us with two concrete anchors: the three-point periodic set $\{0, (0, 1), \infty\}$ and the first circular divisor complex $D^\circ(30) \simeq S^1$. This section follows both into integral quadratic forms and compares the resulting geometry against the Type~IV symmetric domain $\calD_{\mathrm{IV}}(\II_{2,26})$ of Borcherds's automorphic theory~\cite{95BorAutForm,96BorAutomoN72}.
+
+We proceed in three steps. First, the integral modular group $\SL_2(\ZZ) \cong C_4 *_{C_2} C_6$ (whose projective quotient $\mathrm{PSL}_2(\ZZ) \cong C_2 * C_3$ acts on a three-point set via $\mathrm{PSL}_2(\FF_2) \cong S_3$) generates the split lattice $\ZZ[\SL_2(\ZZ)] \cong U_1 \oplus U_2$, and complexifying our founding space yields the exact compact-dual quotient $\calQ_2 / s_{r_1} \simeq \PP(\fraksl_2(\CC))$ (Section~\ref{sec:modular-ring-typeiv}). Second, first-return symmetry, positivity, and unimodularity single out $N = 30 = 2 \cdot 3 \cdot 5$ uniquely among all composite integers, matching the octonionic ceiling of the compact Cayley--Dickson tower and yielding $H_{30} \cong E_8$ (Section~\ref{sec:octonions-and-e8}). Third, lifting to rank twenty-four separates rootless $\Lambda_{24}$ from $E_8^3$ by a vertical-wall-free criterion, pins down the two-way differences against $\calD_{\mathrm{IV}}(\II_{2,26})$, and exposes what coarse modular and lattice-preserving Griess invariants forget (Section~\ref{sec:rank24-and-lossiness}).
+
+\subsection{The modular ring \texorpdfstring{$\ZZ[\SL_2(\ZZ)] \cong U_1 \oplus U_2$}{Z[SL\_2(Z)] = U\_1 + U\_2} and the base Type~IV quotient}
+\label{sec:modular-ring-typeiv}
+
+Let
+\[
+  S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad
+  T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}
+\]
+be the standard generators of $\SL_2(\ZZ) \cong C_4 *_{C_2} C_6$, satisfying $S^2 = -I$ and $(ST)^3 = -I$ (whose projective quotient is the free product $\mathrm{PSL}_2(\ZZ) \cong C_2 * C_3$, permuting a three-point set via reduction modulo~$2$, $\mathrm{PSL}_2(\ZZ) \twoheadrightarrow \mathrm{PSL}_2(\FF_2) \cong S_3$, rather than fixing $\{0, 1, \infty\} \subset \RR\PP^1$ setwise). Inside the integer ring $\ZZ[\SL_2(\ZZ)] \subseteq \Mat_2(\ZZ)$, form the four matrix units
+\[
+  E_{12} = T - I, \qquad
+  E_{21} = S E_{12} S, \qquad
+  E_{11} = E_{12} E_{21}, \qquad
+  E_{22} = E_{21} E_{12}.
+\]
+Equip $\Mat_2(\ZZ)$ with the polarised determinant form $\langle M, N \rangle_{\det} = \det(M + N) - \det M - \det N$, which is even since $\langle M, M \rangle_{\det} = 2\det M$.
+
+Over $\CC$, the null quadric $\calQ_2 = \{[M] \in \PP(\Mat_2(\CC)) : \det M = 0\}$ is parametrised on the affine chart by the rank-$1$ matrices
+\begin{equation}
+\label{eq:typeiv-null}
+  Z(\tau_1, \tau_2) = \begin{pmatrix} -\tau_1 \tau_2 & \tau_1 \\ -\tau_2 & 1 \end{pmatrix}
+  \qquad (\tau_1, \tau_2 \in \CC),
+\end{equation}
+with $\SL_2(\RR) \times \SL_2(\RR)$ acting via $Z \mapsto g_L Z \tilde g_R$ (where $\tilde g = \bigl(\begin{smallmatrix} a & -c \\ -b & d \end{smallmatrix}\bigr)$ for $g = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)$). Let
+\[
+  r_1 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \in \Mat_2(\CC), \qquad
+  s_{r_1}(M) = M + \langle M, r_1 \rangle_{\det}\, r_1
+\]
+be the norm-$(-2)$ root ($\langle r_1, r_1 \rangle_{\det} = -2$) and its Picard--Lefschetz reflection. Extend the pair matrix~\eqref{eq:pair-matrix} to $P_{\CC} : \Sym^2(\CC\PP^1) \to \PP(\fraksl_2(\CC))$ by the same formula over $\CC$.
+
+\begin{theorem}[Modular ring, exact quotient $\calQ_2 / s_{r_1} \simeq \PP(\fraksl_2(\CC))$, and strata exclusion]
+\label{thm:modular-ring-and-base-typeiv}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Modular ring $U_1 \oplus U_2$.} Every $M \in \Mat_2(\ZZ)$ lies in $\ZZ[\SL_2(\ZZ)]$ via $M = m_{11} E_{11} + m_{12} E_{12} + m_{21} E_{21} + m_{22} E_{22}$. In the ordered basis $(E_{11}, E_{22}, E_{12}, E_{21})$, the even form $\langle \cdot, \cdot \rangle_{\det}$ has unimodular Gram matrix
+  \[
+    G_{U_1 \oplus U_2} = \begin{pmatrix}
+      0 & 1 & 0 & 0 \\
+      1 & 0 & 0 & 0 \\
+      0 & 0 & 0 & -1 \\
+      0 & 0 & -1 & 0
+    \end{pmatrix} \qquad (\det = 1),
+  \]
+  identifying $(\ZZ[\SL_2(\ZZ)], \det) \cong U_1 \oplus U_2$. Over $\RR$, this is the split $(2, 2)$ real form $(t^2 + z^2) - (x^2 + y^2)$ of Theorem~\ref{thm:complex-hermitian-bifurcation}(3), meeting the Lorentzian $(1, 3)$ frame space $\Herm_2(\CC)$ along $\Sym_2(\RR)$.
+  \item \emph{Exact compact-dual quotient.} For all $\tau_1, \tau_2 \in \CC$, $\det Z(\tau_1, \tau_2) = 0$ and $\langle Z(\tau_1, \tau_2), \overline{Z(\tau_1, \tau_2)} \rangle_{\det} = 4 \ImPart(\tau_1) \ImPart(\tau_2)$, so positivity selects $(\HH^+ \times \HH^+) \sqcup (\HH^- \times \HH^-)$ equivariantly under $\SL_2(\RR) \times \SL_2(\RR)$. The root $r_1$ cuts out the exact diagonal wall $\langle r_1, Z(\tau_1, \tau_2) \rangle_{\det} = \tau_2 - \tau_1 = 0$, and $s_{r_1}$ is a determinant-preserving involution swapping $Z(\tau_1, \tau_2) \mapsto Z(\tau_2, \tau_1)$. Symmetrising gives
+  \[
+    \bigl(Z(\tau_1, \tau_2) + s_{r_1}(Z(\tau_1, \tau_2))\bigr)\, r_1 = P_{\CC}(\tau_1, \tau_2),
+  \]
+  and $P_{\CC} : \Sym^2(\CC\PP^1) \simeq \calQ_2 / s_{r_1} \xrightarrow{\sim} \PP(\fraksl_2(\CC))$ is a bijection whose three real orbits recover $C_0$ ($\tau_1 = \tau_2 \in \RR$), $\calM^\circ$ ($\tau_1 \ne \tau_2 \in \RR$), and $D^2$ ($\tau_2 = \bar\tau_1$, $\ImPart \tau_1 > 0$).
+  \item \emph{Strata exclusion in open $\calD_{\mathrm{IV}}(2, 1)$.} Equip $\fraksl_2(\RR)$ with the signature-$(2, 1)$ quadratic form $Q(A) = -\det A$ and its polarised pairing $Q_B$. A nonzero $A \in \fraksl_2(\RR)$ admits an orthogonal positive-definite $2$-plane in $A^\perp$ if and only if $\det A > 0$ ($[A] \in D^2$). Hence open $\calD_{\mathrm{IV}}(2, 1)$ strictly excludes both $C_0$ and $\calM^\circ$.
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/RelativeCentreAndModularLattice.lean}{sl2Z\_generates\_M2Z}, \leanref{FoundingObject/RelativeCentreAndModularLattice.lean}{M2Z\_det\_is\_U1\_oplus\_U2}, \leanref{FoundingObject/RelativeCentreAndModularLattice.lean}{M2R\_complex\_scaling\_signature\_2\_2}, \leanref{Modular/TypeIVComparisonAndDifferences.lean}{typeIVNull\_quadric\_and\_positivity}, \leanref{Modular/TypeIVComparisonAndDifferences.lean}{typeIVNull\_sl2\_equivariant}, \leanref{Modular/TypeIVComparisonAndDifferences.lean}{rootR1\_wall\_and\_reflection}, \leanref{Modular/TypeIVComparisonAndDifferences.lean}{compact\_dual\_quotient\_equiv\_complex\_founding}, \leanref{Modular/TypeIVComparisonAndDifferences.lean}{sl2\_positive\_two\_plane\_iff\_elliptic}}
+\end{theorem}
+
+\begin{proof}
+For~(1), $E_{12} = \bigl(\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\bigr)$, $E_{21} = \bigl(\begin{smallmatrix} 0 & 0 \\ 1 & 0 \end{smallmatrix}\bigr)$, $E_{11} = \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & 0 \end{smallmatrix}\bigr)$, and $E_{22} = \bigl(\begin{smallmatrix} 0 & 0 \\ 0 & 1 \end{smallmatrix}\bigr)$ span $\Mat_2(\ZZ)$ over $\ZZ$. Evaluating $\langle E_{ij}, E_{kl} \rangle_{\det} = \det(E_{ij} + E_{kl})$ directly yields $G_{U_1 \oplus U_2}$.
+
+For~(2), direct $2 \times 2$ arithmetic gives $\det Z(\tau_1, \tau_2) = 0$, $\langle Z, \bar Z \rangle_{\det} = -(\tau_1 - \bar\tau_1)(\tau_2 - \bar\tau_2) = 4 \ImPart(\tau_1) \ImPart(\tau_2)$, $\langle r_1, Z(\tau_1, \tau_2) \rangle_{\det} = \tau_2 - \tau_1$, $s_{r_1}(Z(\tau_1, \tau_2)) = Z(\tau_2, \tau_1)$, and
+\[
+  \bigl(Z(\tau_1, \tau_2) + Z(\tau_2, \tau_1)\bigr)\, r_1
+    = \begin{pmatrix} -2\tau_1 \tau_2 & \tau_1 + \tau_2 \\ -(\tau_1 + \tau_2) & 2 \end{pmatrix}
+      \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+    = \begin{pmatrix} \tau_1 + \tau_2 & -2\tau_1 \tau_2 \\ 2 & -(\tau_1 + \tau_2) \end{pmatrix}
+    = P_{\CC}(\tau_1, \tau_2).
+\]
+Because $\CC$ is algebraically closed, every nonzero traceless complex matrix $A \in \fraksl_2(\CC)$ factors uniquely up to scalar via its unordered pair of eigenlines in $\CC\PP^1$, making $P_{\CC} : \Sym^2(\CC\PP^1) \to \PP(\fraksl_2(\CC))$ bijective (certified in Lean); projective rank-$1$ factorisation $\calQ_2 \simeq \CC\PP^1 \times \CC\PP^1$ (including points at infinity) identifies $\calQ_2 / s_{r_1} \simeq \Sym^2(\CC\PP^1)$. Setting $\tau_1 = x + \ii y$ ($y > 0$) and $\tau_2 = x - \ii y$ gives $P_{\CC}(\tau_1, \bar\tau_1) = 2y\, J_{x/y, 1/y}$ with $\det = 4y^2 > 0$, recovering $D^2$.
+
+For~(3), writing $A = \bigl(\begin{smallmatrix} a_1 & a_2 + a_3 \\ a_2 - a_3 & -a_1 \end{smallmatrix}\bigr)$ gives $Q(A) = a_1^2 + a_2^2 - a_3^2$ and $\det A = a_3^2 - a_1^2 - a_2^2$. Since $Q$ has signature $(2, 1)$, Sylvester's law of inertia implies that $A^\perp$ contains a positive-definite $2$-plane if and only if $Q(A) < 0$, i.e.\ $\det A > 0$.
+\end{proof}
+
+\subsection{Degree-thirty uniqueness, octonions \texorpdfstring{$\OO, \protect\tilde{\OO}$}{O, O-tilde}, and \texorpdfstring{$H_{30} \cong E_8$}{H\_30 = E\_8}}
+\label{sec:octonions-and-e8}
+
+Why does the composite modulus $N = 30 = 2 \cdot 3 \cdot 5$ play a privileged role among all integers $N > 1$, and why does the algebraic fibre stop at dimension eight? We answer both questions together: an exact all-degree arithmetic classification singles out $N = 30$ uniquely, while Cayley--Dickson doubling hits its zero-divisor wall right after rank eight.
+
+For any integer $N > 1$, write $\omega(N)$ for the number of distinct prime divisors of $N$ and $s(N) = \sum_{p \mid N} N / p$. Call $N$ \emph{first-return symmetric} if $\omega(N)$ is odd and $s(N) \equiv 1 \pmod{N}$ (the Giuga congruence~\cite{Giuga1950,11GraGiugan1JT}), and \emph{first-return positive} if every primitive mode $k = (k_p)_{p \mid N}$ ($1 \le k_p < p$) satisfies
+\[
+  \cos\!\left(\pi \sum_{p \mid N} \left(\frac{1}{2} - \frac{k_p}{p}\right)\right) > 0.
+\]
+
+\begin{theorem}[All-degree uniqueness of $N = 30$]
+\label{thm:degree30-uniqueness}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Adjoint law, squarefreeness, and cyclotomic unimodularity.} For any integer $N > 1$ and any primitive $N$-th root of unity $\zeta_N \in \CC$, the adjoint law $(-1)^{\omega(N) + 1} \zeta_N^{s(N) - 1} = 1$ holds if and only if $N$ is first-return symmetric; every such $N$ is necessarily squarefree. Moreover, the cyclotomic evaluation satisfies $\Phi_N(1) = 1 \iff \omega(N) \ge 2$ (whereas $\Phi_{p^k}(1) = p$ for prime powers $p^k$, $k \ge 1$).
+  \item \emph{Exact classification.} For every integer $N > 1$,
+  \[
+    N \text{ is first-return symmetric and positive} \iff N \text{ is prime or } N = 30,
+  \]
+  and imposing unimodularity $\Phi_N(1) = 1$ singles out $N = 30 = 2 \cdot 3 \cdot 5$ uniquely (with $\zeta_{30}^{15} = -1$, non-square $30$, pairwise non-conjugate prime orders $2, 3, 5$, and omitted-fold totients $\varphi(15) = 8$, $\varphi(10) = 4$, $\varphi(6) = 2$, $\varphi(30) = 8$).
+  \item \emph{Failure controls.} Dropping any single condition yields concrete failures: $N = 6$ ($\omega = 2$ even), $N = 42$ ($\omega = 3$, failing both $s(42) = 41 \not\equiv 1 \pmod{42}$ and positivity at $k_p \equiv 1$), $N = 858 = 2 \cdot 3 \cdot 11 \cdot 13$ (Giuga with even $\omega = 4$), and $N = 66{,}198 = 2 \cdot 3 \cdot 11 \cdot 17 \cdot 59$ (five-prime odd Giuga failing positivity at $k_p \equiv 1$, where the phase sum equals $49{,}648/33{,}099 \in (1/2, 3/2)$); in rank $24$, the even positive-definite control $A_4^{\oplus 6}$ fails unimodularity ($\det = 5^6 = 15{,}625 \ne 1$).
+\end{enumerate}
+\leanrefs{\leanref{Lattices/FirstReturnDegree30Uniqueness.lean}{adjoint\_law\_iff\_isFirstReturnSymmetric}, \leanref{Lattices/FirstReturnDegree30Uniqueness.lean}{isFirstReturnSymmetric\_imp\_squarefree}, \leanref{Lattices/FirstReturnDegree30Uniqueness.lean}{cyclotomic\_eval\_one\_eq\_one\_iff}, \leanref{Lattices/FirstReturnDegree30Uniqueness.lean}{firstReturn\_symm\_pos\_iff}, \leanref{Lattices/FirstReturnDegree30Uniqueness.lean}{firstReturn\_symm\_pos\_unimodular\_iff}, \leanref{Lattices/FirstReturnDegree30Uniqueness.lean}{control\_N6}, \leanref{Lattices/FirstReturnDegree30Uniqueness.lean}{control\_N42}, \leanref{Lattices/FirstReturnDegree30Uniqueness.lean}{control\_N858}, \leanref{Lattices/FirstReturnDegree30Uniqueness.lean}{control\_N66198}, \leanref{Lattices/FirstReturnDegree30Uniqueness.lean}{omitted\_fold\_complements\_N30}, \leanref{Lattices/FirstReturnDegree30Uniqueness.lean}{control\_lattice\_A4\_six}}
+\end{theorem}
+
+\begin{proof}
+For~(1), if $\omega(N)$ were even then $(-1)^{\omega(N)+1}\zeta_N^{s(N)-1} = 1$ would force $\zeta_N^{s(N)-1} = -1$, so $N$ would be even and divide $2(s(N) - 1)$ without dividing $s(N) - 1$. Writing $N = 2^a m$ ($a \ge 1$, $m$ odd) gives $s(N) \equiv 2^{a-1}m \pmod{2^a}$: if $a = 1$ then $s(N)$ is odd, so $2 \mid (s(N) - 1)$ and hence $N = 2m \mid (s(N) - 1)$, while if $a \ge 2$ then $s(N)$ is even, so $s(N) - 1$ is odd and $4 \nmid 2(s(N) - 1)$---contradiction in both cases. Hence $\omega(N)$ is odd and $N \mid (s(N) - 1)$. If $p^2 \mid N$, then $p$ divides every term $N/q$ in $s(N)$, contradicting $s(N) \equiv 1 \pmod{N}$; thus $N$ is squarefree. Dividing $X^N - 1 = \prod_{d \mid N} \Phi_d(X)$ by $X - 1 = \Phi_1(X)$ and setting $X = 1$ gives $\prod_{d \mid N,\, d > 1} \Phi_d(1) = N$, from which divisor induction yields $\Phi_{p^k}(1) = p$ and $\Phi_N(1) = 1 \iff \omega(N) \ge 2$.
+
+For~(2), if $\omega(N) = 1$ then squarefreeness forces $N$ to be prime (which is trivially symmetric and positive). When $\omega(N) \ge 3$ is odd, the all-ones mode $k_p \equiv 1$ has phase sum $b = \sum_{p \mid N} (\tfrac12 - 1/p) = \tfrac12\omega(N) - s(N)/N$. Crucially, positivity is required across \emph{all} primitive modes $k = (k_p)$: if $b \ge 1/2$, stepping individual mode indices $k_p$ upward by $1$ decrements the phase sum in steps $1/p \le 1/3$ from $b$ down to $-b$, forcing some valid primitive mode into the negative-cosine window $(1/2, 3/2)$ (certified via multi-mode descent in \leanref{Lattices/FirstReturnDegree30Uniqueness.lean}{firstReturn\_symm\_pos\_iff}, which also rules out all $\omega(N) \ge 5$). Thus $b < 1/2$ and $\omega(N) = 3$, forcing $1/p_1 + 1/p_2 + 1/p_3 > 1$, whose unique squarefree triple is $\{2, 3, 5\}$, i.e.\ $N = 30$. Part~(3) follows by direct evaluation on the four moduli and $A_4^{\oplus 6}$.
+\end{proof}
+
+Now compare this unique rank-$\varphi(30) = 8$ modulus with the compact Cayley--Dickson doubling tower (which provides a conditional algebraic ceiling once normed division is demanded). Given a ring $A$ with involution $x \mapsto \bar x$ and a sign $\varepsilon \in \{\pm 1\}$, the doubled algebra $\mathrm{CD}(A, \varepsilon) = A \oplus A$ carries multiplication $(a, b)(c, d) = (ac + \varepsilon \bar d b,\, da + b\bar c)$ and conjugation $\overline{(a, b)} = (\bar a, -b)$~\cite{01BaeTheoctECF}. Starting from $\RR$, three compact doublings $(\varepsilon_1, \varepsilon_2, \varepsilon_3) = (-1, -1, -1)$ produce $\CC$, $\HH$, and the compact octonions $\OO$; flipping the third sign to $(-1, -1, +1)$ yields the split octonions $\tilde\OO$; and a fourth compact doubling produces the $16$-dimensional sedenions $\mathbb{S} = \mathrm{CD}(\OO, -1)$. At $N = 30$, taking the tensor product $V_{30} \in \Mat_8(\ZZ)$ of lower-bidiagonal prime-factor Seifert matrices ($\det V_{30} = 1$; deriving its canonical primitive-residue ordering from bare returns lies outside the matrix certificate below) yields the symmetric pairing $H_{30} = V_{30} + V_{30}^\top$.
+
+\begin{theorem}[Octonions, the sedenion zero-divisor wall, and $H_{30} \cong E_8$]
+\label{thm:octonions-and-e8}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Compact and split octonions.} Both $\OO$ and $\tilde\OO$ are non-associative composition algebras whose quadratic norms satisfy $N(xy) = N(x)N(y)$. On compact $\OO$ (signature $(8, 0)$), $N(x) = 0 \iff x = 0$, there are no zero divisors, and every nonzero element has a two-sided inverse $x^{-1} = \bar x / N(x)$. On split $\tilde\OO$ (signature $(4, 4)$), the nonzero elements $x = e_0 + e_4$ and $y = \bar x$ satisfy $N(x) = 0$ and $xy = 0$.
+  \item \emph{Dimension-$16$ sedenion zero-divisor wall.} On the sedenions $\mathbb{S}$ with positive-definite norm $N_{\mathbb{S}}(a, b) = N_{\OO}(a) + N_{\OO}(b)$, the explicit nonzero pair $x = (e_1, e_4)$ and $y = (e_2, e_7)$ satisfies $N_{\mathbb{S}}(x) = N_{\mathbb{S}}(y) = 2$ yet
+  \[
+    xy = 0, \qquad
+    N_{\mathbb{S}}(xy) = 0 \ne 4 = N_{\mathbb{S}}(x)N_{\mathbb{S}}(y),
+  \]
+  while flipping one sign gives $(e_1, e_4)(e_2, -e_7) \ne 0$. Furthermore, both left and right alternativity fail: $x(xy) = 0 \ne -2y = (xx)y$ and $(xy)y = 0 \ne -2x = x(yy)$.
+  \item \emph{Degree-$30$ first-return $E_8$ isometry.} The symmetric pairing $H_{30} = V_{30} + V_{30}^\top$ has even diagonal $2$, determinant $1$, and is positive definite; there exists an explicit unimodular change of basis $P \in \GL_8(\ZZ)$ with $P^\top H_{30} P = G_{E_8}$, the Bourbaki $E_8$ Cartan matrix~\cite[Plate~VII]{BourbakiLie46}.
+\end{enumerate}
+\leanrefs{\leanref{Lattices/OctonionsAndE8.lean}{octNorm\_mul}, \leanref{Lattices/OctonionsAndE8.lean}{oct\_non\_assoc}, \leanref{Lattices/OctonionsAndE8.lean}{compact\_oct\_no\_zero\_divisors\_real}, \leanref{Lattices/OctonionsAndE8.lean}{compact\_oct\_exists\_inv\_real}, \leanref{Lattices/OctonionsAndE8.lean}{split\_oct\_zero\_divisors\_real}, \leanref{Lattices/OctonionsAndE8.lean}{sedenion\_wall\_real}, \leanref{Lattices/OctonionsAndE8.lean}{E8Gram\_properties}, \leanref{Lattices/OctonionsAndE8.lean}{H30\_isometric\_to\_E8}}
+\end{theorem}
+
+\begin{proof}
+For~(1), norm multiplicativity $N(xy) = N(x)N(y)$ is a polynomial identity in the $16$ coordinates (recovering Hurwitz's theorem~\cite{01BaeTheoctECF}). On compact $\OO$, $N(x) = \sum_{i=0}^7 x_i^2 > 0$ for $x \ne 0$, so $xy = 0 \implies N(x)N(y) = 0 \implies x = 0$ or $y = 0$, and $x\bar x = \bar x x = N(x)\cdot 1$ gives two-sided inverses. On split $\tilde\OO$, $N(e_0 + e_4) = 1 - 1 = 0$ and $(e_0 + e_4)\overline{(e_0 + e_4)} = N(e_0 + e_4)\cdot 1 = 0$.
+
+For~(2), direct multiplication in $\mathrm{CD}(\OO, -1)$ verifies $xy = 0$ and $(e_1, e_4)(e_2, -e_7) \ne 0$, while $x^2 = -2\cdot 1$ and $y^2 = -2\cdot 1$ give $(xx)y = -2y \ne 0 = x(xy)$ and $x(yy) = -2x \ne 0 = (xy)y$.
+
+For~(3), $G_{E_8}$ is positive definite by rational completing the square, and an explicit unimodular matrix $P \in \GL_8(\ZZ)$ satisfies $P^\top H_{30} P = G_{E_8}$, transferring evenness, unimodularity, and positive definiteness directly to $H_{30}$ (verified in \leanref{Lattices/OctonionsAndE8.lean}{H30\_isometric\_to\_E8}).
+\end{proof}
+
+\subsection{Rank twenty-four, \texorpdfstring{$\calD_{\mathrm{IV}}(\II_{2,26})$}{D\_IV(II\_\{2,26\})} differences, and strict lossiness}
+\label{sec:rank24-and-lossiness}
+
+In rank twenty-four there are precisely $24$ even unimodular positive-definite lattices, classified by Niemeier~\cite{73NieDefini5HV,99ConSphereIMB}. Two complementary members anchor the comparison with $\calD_{\mathrm{IV}}(\II_{2,26})$: the unique rootless member, the Leech lattice $\Lambda_{24}$ (minimum nonzero norm $4$), and the rooted triplication $E_8^3$ of the unique degree-$30$ lattice $H_{30} \cong E_8$ from Section~\ref{sec:octonions-and-e8} (linked to $\Lambda_{24}$ both by an index-$31$ Weyl-vector neighbour construction~\cite[Ch.~24]{99ConSphereIMB} and by the index-$16$ binary Turyn construction~\cite{82LepAne8ap49T}).
+
+Following Convention~\ref{conv:global}, let $(L, B)$ be any even positive-definite lattice, so $(-L, -B)$ is negative definite. Form the single and double hyperbolic extensions
+\[
+  \mathrm{Hyp}(L) = (-L) \oplus U, \qquad
+  \mathrm{Hyp}_2(L) = (-L) \oplus U_1 \oplus U_2,
+\]
+with inner product $\langle (x, m, n), (y, p, q) \rangle = -B(x, y) + mq + np$ on $\mathrm{Hyp}(L)$ (modelling $\II_{1,25} = (-\Lambda_{24}) \oplus U$) and $\mathrm{Hyp}_2(L)$ modelling $\II_{2,26} = (-\Lambda_{24}) \oplus U_1 \oplus U_2$ with $U_1 \oplus U_2$ aligned to Theorem~\ref{thm:modular-ring-and-base-typeiv}(1). Write $\rho = (0, 0, 1) \in \mathrm{Hyp}(L)$ for the null cusp vector,
+\[
+  r_\lambda = \bigl(\lambda,\, 1,\, \tfrac12 B(\lambda, \lambda) - 1\bigr) \qquad (\lambda \in L)
+\]
+for the norm-$(-2)$ Conway roots ($\langle r_\lambda, r_\lambda \rangle = -2$, $\langle r_\lambda, \rho \rangle = 1$), and $v_{\alpha, n} = (\alpha, 0, n)$ for vectors orthogonal to $\rho$.
+
+\begin{theorem}[Vertical-wall-free Lorentzian criterion and $\II_{2,26}$ cusp structure]
+\label{thm:wall-free-and-ii226}
+Let $(L, B)$ be an even positive-definite lattice, with $\mathrm{Hyp}(L) = (-L) \oplus U$ and $\mathrm{Hyp}_2(L) = (-L) \oplus U_1 \oplus U_2$ carrying the Borcherds pairing $\langle \cdot, \cdot \rangle = -\texttt{hypPair}$ (writing $e_1, f_1$ and $e_2, f_2$ for the standard isotropic bases of $U_1, U_2$, and $E = \ZZ e_1 \oplus \ZZ e_2$ for the primitive isotropic $2$-plane).
+\begin{enumerate}
+  \item \emph{Vertical-wall-free criterion.} For all $\lambda, \mu \in L$, the Conway roots satisfy
+  \[
+    2\langle r_\lambda, r_\mu \rangle = B(\lambda - \mu, \lambda - \mu) - 4.
+  \]
+  Hence the height-$1$ Conway roots have pairwise nonnegative inner products ($\langle r_\lambda, r_\mu \rangle \ge 0$ for all $\lambda \ne \mu$) if and only if $L$ is rootless ($B(v, v) \ge 4$ for all $v \ne 0$). Equivalently, $\mathrm{Hyp}(L)$ admits a vertical pinching wall $v_{\alpha, n}$ of norm $-2$ orthogonal to $\rho$ if and only if $L$ contains a norm-$2$ root $\alpha$ (which simultaneously produces the acute collision $\langle r_0, r_\alpha \rangle = -1 < 0$). In particular, rootless lattices such as $\Lambda_{24}$ and the doubled lattice $A_2(2)$ have zero vertical walls, whereas $E_8^3$ carries vertical pinching walls.
+  \item \emph{Eichler translations and $\II_{2,26}$ cusps.} On $\mathrm{Hyp}(L)$, abelian Eichler translations~\cite{Eichler1952,13GriHulSan} act as isometries fixing $\rho$ and shifting $r_\mu \mapsto r_{\mu + \lambda}$. On $\mathrm{Hyp}_2(L)$, the $U_1 \oplus U_2$ block matches $G_{U_1 \oplus U_2}$ from Theorem~\ref{thm:modular-ring-and-base-typeiv}, the $1$-cusp quotient $E^\perp / E$ recovers $-L$, the $0$-cusp quotient $e_1^\perp / \ZZ e_1$ recovers $\mathrm{Hyp}(L)$, and $\SL_2(\ZZ)$ acts isometrically on $U_1 \oplus U_2$ while fixing $L$.
+\end{enumerate}
+\leanrefs{\leanref{Lattices/Rank24LeechAndWalls.lean}{two\_mul\_hypPair\_conwayRoot}, \leanref{Lattices/Rank24LeechAndWalls.lean}{wallFree\_chamber\_iff}, \leanref{Lattices/Rank24LeechAndWalls.lean}{exists\_vertWall\_iff\_exists\_norm\_two}, \leanref{Lattices/Rank24LeechAndWalls.lean}{no\_vertWall\_of\_minNorm\_ge\_four}, \leanref{Lattices/Rank24LeechAndWalls.lean}{vertWall\_pinching\_and\_acute\_collision}, \leanref{Lattices/Rank24LeechAndWalls.lean}{eichlerTrans\_isometry\_and\_action}, \leanref{Lattices/Rank24LeechAndWalls.lean}{latTwoA2\_wallFree\_and\_no\_vertWall}, \leanref{Lattices/Rank24LeechAndWalls.lean}{latE8Cubed\_has\_vertWall\_and\_collision}, \leanref{Lattices/Rank24LeechAndWalls.lean}{hypPair2\_u1u2\_matches\_u1u2Gram}, \leanref{Lattices/Rank24LeechAndWalls.lean}{cuspJ\_quotient\_isom}, \leanref{Lattices/Rank24LeechAndWalls.lean}{cuspE1\_quotient\_isom}, \leanref{Lattices/Rank24LeechAndWalls.lean}{sl2ActL\_is\_isometry\_action}}
+\end{theorem}
+
+\begin{proof}
+For~(1), expanding $\langle r_\lambda, r_\mu \rangle = -B(\lambda, \mu) + (\tfrac12 B(\lambda,\lambda) - 1) + (\tfrac12 B(\mu,\mu) - 1)$ gives $\tfrac12 B(\lambda - \mu, \lambda - \mu) - 2$, so $\langle r_\lambda, r_\mu \rangle \ge 0$ for all $\lambda \ne \mu$ holds if and only if $B(v, v) \ge 4$ for all $v \ne 0$. Since $\langle v_{\alpha, n}, v_{\alpha, n} \rangle = -B(\alpha, \alpha)$ and $\langle v_{\alpha, n}, \rho \rangle = 0$, a vertical norm-$(-2)$ wall exists if and only if $B(\alpha, \alpha) = 2$, in which case $\langle r_0, r_\alpha \rangle = \tfrac12(2) - 2 = -1$. Part~(2) follows directly from the block-diagonal orthogonal splitting $(-L) \oplus U_1 \oplus U_2$ and the $\SL_2(\ZZ)$-invariance of $\det$ on $\Mat_2(\ZZ) \cong U_1 \oplus U_2$ (matching Conway's description of the Leech cusp in $\II_{1,25}$~\cite[Ch.~27]{99ConSphereIMB}).
+\end{proof}
+
+Combining Theorem~\ref{thm:modular-ring-and-base-typeiv} with the rank-$24$ extension now pins down the structural discrepancies between our complexified founding space and the full Type~IV domain $\calD_{\mathrm{IV}}(\II_{2,26})$ across their natural comparison maps.
+
+\begin{theorem}[Two-way structural differences against $\calD_{\mathrm{IV}}(\II_{2,26})$]
+\label{thm:typeiv-differences}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Strata and operations absent from open $\calD_{\mathrm{IV}}$.} Inside $\PP(\fraksl_2(\RR))$, open $\calD_{\mathrm{IV}}(2, 1)$ excludes $\calM^\circ \sqcup C_0$ (Theorem~\ref{thm:modular-ring-and-base-typeiv}(3)); inside $\calQ_2$, open $\calD_{\mathrm{IV}}(2, 2)$ omits the opposite-sign $D^2$ orbit $\tau_2 = \bar\tau_1$; inside $\Mat_2(\CC)$, the $(1, 3)$ ball $B^3$ sits in a different real form from $(2, 2)$ $\Mat_2(\RR)$ (Theorem~\ref{thm:complex-hermitian-bifurcation}(3)); and non-invertible scaled covers break circle preservation (Obstruction~\ref{obs:cardioid}).
+  \item \emph{Strict Type~I ball inclusion $\BB^{13} \subsetneq \calD_{\mathrm{IV}}^+(2, 26)$.} On $\CC \times \CC^m$ ($m \ge 1$, in particular $m = 13$) with Hermitian form $h(u, v) = u_0 \bar v_0 - \sum_{j=1}^m u_j \bar v_j$ and underlying real signature-$(2, 2m)$ form $\RePart h$, every positive complex line $v$ ($\RePart h(v, v) > 0$) spans an $\ii$-invariant positive orthogonal $2$-plane $(v, \ii v)$ in $\calD_{\mathrm{IV}}^+(2, 2m)$. Yet the vectors $u_0 = (2, e_1)$ and $v_0 = (2\ii, -\ii e_1)$ satisfy $\RePart h(u_0, u_0) = \RePart h(v_0, v_0) = 3$ and $\RePart h(u_0, v_0) = 0$, while $\ii u_0 \notin \RR u_0 + \RR v_0$. Thus $\BB^{13}$ sits strictly inside $\calD_{\mathrm{IV}}^+(2, 26)$.
+  \item \emph{Mixed $O(\II_{2,26})$ Eichler transvections.} For any even lattice $(L, B)$ and any $v \in L$, the map on $\mathrm{Hyp}_2(L) = (-L) \oplus U_1 \oplus U_2$ given by
+  \[
+    T_v(x, m_1, n_1, m_2, n_2) = \bigl(x + m_1 v,\ m_1,\ n_1 + B(x, v) + \tfrac12 m_1 B(v, v),\ m_2,\ n_2\bigr)
+  \]
+  is a bijective integral isometry with inverse $T_{-v}$. Whenever $v \ne 0$ (for example a norm-$2$ root of $E_8^3$), $T_v(0, 1, 0, 0, 0) = (v, 1, \tfrac12 B(v, v), 0, 0)$ acquires a nonzero $L$-component, strictly breaking the direct-sum splitting $(-L) \oplus (U_1 \oplus U_2)$ preserved by $\SL_2(\ZZ)$.
+\end{enumerate}
+\leanrefs{\leanref{Modular/TypeIVComparisonAndDifferences.lean}{typeI\_ball\_strictly\_inside\_typeIV}, \leanref{Modular/TypeIVComparisonAndDifferences.lean}{eichlerTrans2\_isometry\_and\_breaks\_split}}
+\end{theorem}
+
+\begin{proof}
+For~(2), $h(\ii v, \ii v) = h(v, v)$ and $h(v, \ii v) = -\ii h(v, v)$, whose real part vanishes since $h(v, v) \in \RR$. For $u_0 = (2, e_1)$ and $v_0 = (2\ii, -\ii e_1)$, $h(u_0, u_0) = h(v_0, v_0) = 4 - 1 = 3$ and $h(u_0, v_0) = -4\ii - \ii = -5\ii$ (real part $0$). If $\ii u_0 = a u_0 + b v_0$ with $a, b \in \RR$, comparing the first coordinate gives $2\ii = 2a + 2b\ii$ (so $a = 0, b = 1$), whereas comparing the $e_1$-coordinate gives $\ii = a - b\ii = -\ii$, a contradiction.
+
+For~(3), $T_{-v}(T_v(u)) = u$ because $B(x + m_1 v, -v) + \tfrac12 m_1 B(v, v) = -B(x, v) - \tfrac12 m_1 B(v, v)$. Computing the inner product of $T_v(x, m_1, n_1, m_2, n_2)$ and $T_v(y, p_1, q_1, p_2, q_2)$ cancels the cross terms $-m_1 B(v, y) - p_1 B(x, v) - m_1 p_1 B(v, v)$ identically against the shifts in $n_1$ and $q_1$. Finally, $T_v(0, 1, 0, 0, 0)$ has first entry $v \ne 0$.
+\end{proof}
+
+Finally, passing from the covering and lattice geometry to standard coarse invariants erases genuine structure. We record three exact lossiness obstructions.
+
+\begin{obstruction}[Strict lossiness of coarse $j$, scalar $\Theta_N$, and abstract lattice automorphisms]
+\label{obs:coarse-lossiness}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Coarse $j$-invariant forgets $\calM_{1,1}$ orbifold stabiliser morphisms.} On the Deligne--Mumford stack $\calM_{1,1} = [\HH^+ / \SL_2(\ZZ)]$~\cite{69DelTheirr2RF,73DelLesschUXK,07FulThepicKJ8}, $-I$ fixes every $z \in \HH^+$, while the three points $2\ii$, $\ii$ (the canonical crossing-chord centre of Proposition~\ref{prop:crossing-chords}), and $\rho = (1 + \ii\sqrt{3})/2$ lie in pairwise distinct $\SL_2(\ZZ)$-orbits with exact stabilisers of orders $2$, $4$ (generated by $S$), and $6$ (generated by $TS$; whereas $ST$ fixes $T^{-1}\rho = (-1 + \ii\sqrt{3})/2$ and moves $\rho$). Any $\SL_2(\ZZ)$-invariant scalar readout---such as the coarse $j$-invariant---factors uniquely through the orbit set $\SL_2(\ZZ)\backslash\HH^+$ and erases the stabiliser groups as morphisms (even though special values $j = 0, 1728$ flag the exceptional orders).
+  \item \emph{Equal-$h$ blindness of scalar $\Theta_N$.} The Niemeier lattices $E_8^3$ and $D_{16}^+ \oplus E_8$ share rank $24$, uniform Coxeter number $h = 30$, and total root count $720$---hence identical genus-$1$ theta series
+  \[
+    \Theta_{E_8^3} = \Theta_{D_{16}^+ \oplus E_8} = E_4^3
+  \]
+  (whereas $E_4^3 - 720\Delta = \Theta_{\Lambda_{24}}$ has zero roots; in general $\Theta_N = E_4^3 + (24h - 720)\Delta$) and matching leading Coxeter-number index of Borcherds's $\Phi_{12}$~\cite{95BorAutForm}---yet they differ in component count ($3 \ne 2$) and maximal component root count ($240 \ne 480$, retained only when the Jacobi variables and Weyl--Kac denominator of $\Phi_{12}$ are kept~\cite{12Gri24faceS6Z}).
+  \item \emph{Sublattice-index obstruction on $E_8^3$.} On $E_8^3$, the reduction $E_8 / 2E_8 = U_+ \oplus U_-$ splits hyperbolically with $15 \cdot 7 \cdot 3 = 315$ complete flags in $\FF_2^4$. The Turyn sum-map kernel $\Lambda_{16} \subset E_8^3$~\cite{82LepAne8ap49T} has index $16$, whereas the triple Weyl-vector kernel $\Lambda_{31} = \{x \in E_8^3 : B(w, x) \equiv 0 \pmod{31}\}$ leading to $\Lambda_{24}$ has index $31$. Since $16 \ne 31$, no additive automorphism of $E_8^3$---and hence no lattice isometry of $E_8^3$ or Griess/VOA automorphism preserving this lattice presentation~\cite{88FreVertex0AH}---can map $\Lambda_{16}$ onto $\Lambda_{31}$.
+\end{enumerate}
+\leanrefs{\leanref{Modular/DeligneMumfordAndCoarseLossiness.lean}{stab\_pt2I\_eq\_Z2}, \leanref{Modular/DeligneMumfordAndCoarseLossiness.lean}{stab\_ptI\_eq\_Z4}, \leanref{Modular/DeligneMumfordAndCoarseLossiness.lean}{stab\_ptRho\_eq\_Z6}, \leanref{Modular/DeligneMumfordAndCoarseLossiness.lean}{stab\_cardinalities}, \leanref{Modular/DeligneMumfordAndCoarseLossiness.lean}{orbifold\_points\_distinct\_orbits}, \leanref{Modular/DeligneMumfordAndCoarseLossiness.lean}{coarse\_readout\_factors\_uniquely}, \leanref{Modular/DeligneMumfordAndCoarseLossiness.lean}{equal\_h\_niemeier\_pair\_e8cube\_vs\_d16e8}, \leanref{Lattices/Rank24LeechAndWalls.lean}{e8Mod2\_hyperbolic\_splitting}, \leanref{Lattices/Rank24LeechAndWalls.lean}{sublat16\_index\_eq\_16}, \leanref{Lattices/Rank24LeechAndWalls.lean}{sublat31\_index\_eq\_31}, \leanref{Lattices/Rank24LeechAndWalls.lean}{turyn\_flag\_count\_315}, \leanref{Lattices/Rank24LeechAndWalls.lean}{embedding\_index\_lossiness\_control}}
+\end{obstruction}
+
+\begin{proof}
+For~(1), solving $(az + b)/(cz + d) = z$ with $ad - bc = 1$ in $\ZZ$ gives $4c^2 + a^2 = 1$ at $z = 2\ii$ (forcing $c = 0, a = d = \pm 1$, order $2$), $a = d$ and $a^2 + c^2 = 1$ at $z = \ii$ (four solutions $\{\pm I, \pm S\}$), and $a^2 - ac + c^2 = 1$ at $z = \rho$ (six solutions $\langle TS \rangle$). Distinct stabiliser sizes immediately force $2\ii$, $\ii$, and $\rho$ into distinct $\SL_2(\ZZ)$-orbits, while any $\SL_2(\ZZ)$-invariant map factors uniquely through the quotient $\HH^+ \twoheadrightarrow \SL_2(\ZZ)\backslash\HH^+$.
+
+For~(2), $E_8^3$ has $3$ components of $240$ roots each ($720$ total) whereas $D_{16}^+ \oplus E_8$ has $2$ components of $480$ and $240$ roots ($720$ total); because both are even unimodular lattices of rank $24$ with $720$ roots and $\dim M_{12}(\SL_2(\ZZ)) = 2$, their genus-$1$ theta series both equal $E_4^3$.
+
+For~(3), the surjective sum map $E_8^3 \twoheadrightarrow \FF_2^4$ has kernel $\Lambda_{16}$ of index $2^4 = 16$, and the surjective pairing $x \mapsto B(w, x) \bmod 31$ onto $\ZZ/31\ZZ$ has kernel $\Lambda_{31}$ of index $31$ (with shifted neighbour vector $\tfrac{1}{31}w + \alpha_0$ of norm $4$, equivalently integral numerator $w + 31\alpha_0$ of norm $4 \cdot 31^2 = 3844$). Because every group automorphism preserves subgroup index and $16 \ne 31$, no additive automorphism of $E_8^3$ sends $\Lambda_{16}$ onto $\Lambda_{31}$.
+\end{proof}
+
+\input{figures/fig-typeiv-and-lossiness}
+
+Having traced the lattice and modular side of the covering tower, we turn in Section~\ref{sec:arithmetic-modular} to its arithmetic and operator-algebraic side: how compatible additive structures select prime powers over $\FF_1$, why passivity locks multiplicative weights to $n^{-\beta}$ while keeping $L^2(\Sigma)$ spectrally singular to $L^2(\RR_+^\times)$, and exactly where infinite-dimensional Type~$\mathrm{III}_1$ factors become unavoidable.

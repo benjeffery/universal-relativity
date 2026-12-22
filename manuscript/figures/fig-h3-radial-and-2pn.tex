@@ -1,0 +1,118 @@
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\footnotesize, line cap=round, line join=round]
+
+  % --- Panel (a): Poincare factor (1+r^2)/(1-r^2) vs diagonal radial gauge (r+r^-1)/2 ---
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries, text=AccentNavy] at (2.45, 4.68)
+      {(a) Poincar\'e vs.\ radial gauge};
+
+    % Axes: r in [0, 1] -> x in [0.5, 4.3] (scale 3.8); y in [1, 2.5] -> y_plot in [0.65, 3.85] (scale 2.133)
+    \draw[cp-arrow, InkMuted] (0.5, 0.65) -- (4.5, 0.65) node[right, font=\scriptsize] {$r$};
+    \draw[cp-arrow, InkMuted] (0.5, 0.65) -- (0.5, 4.02) node[above, font=\scriptsize] {$\cosh\rho$};
+
+    % Ticks on r axis
+    \node[below, font=\scriptsize, text=InkMuted] at (0.5, 0.60) {$0$};
+    \node[below, font=\scriptsize, text=InkMuted] at (2.4, 0.60) {$0.5$};
+    \node[below, font=\scriptsize, text=InkMuted] at (4.3, 0.60) {$1$};
+    \draw[InkMuted, line width=0.5pt] (2.4, 0.60) -- (2.4, 0.70);
+    \draw[InkMuted, line width=0.5pt] (4.3, 0.60) -- (4.3, 0.70);
+
+    % Ticks on y axis
+    \node[left, font=\scriptsize, text=InkMuted] at (0.45, 0.65) {$1$};
+    \node[left, font=\scriptsize, text=InkMuted] at (0.45, 1.72) {$1.5$};
+    \node[left, font=\scriptsize, text=InkMuted] at (0.45, 2.78) {$2.0$};
+    \node[left, font=\scriptsize, text=InkMuted] at (0.45, 3.85) {$2.5$};
+    \draw[InkMuted, line width=0.5pt] (0.46, 1.72) -- (0.54, 1.72);
+    \draw[InkMuted, line width=0.5pt] (0.46, 2.78) -- (0.54, 2.78);
+    \draw[InkMuted, line width=0.5pt] (0.46, 3.85) -- (0.54, 3.85);
+
+    \begin{scope}
+      \clip (0.5, 0.65) rectangle (4.35, 3.92);
+      \draw[AccentTeal, line width=1.1pt, smooth, domain=0.0:0.66, samples=60]
+        plot ({0.5 + 3.8*\x}, {0.65 + 2.133*((1+\x*\x)/(1-\x*\x) - 1)});
+      \draw[AccentBurgundy, dashed, line width=1.05pt, smooth, domain=0.205:1.0, samples=60]
+        plot ({0.5 + 3.8*\x}, {0.65 + 2.133*((\x + 1/\x)/2 - 1)});
+    \end{scope}
+
+    % Unique crossover r* = sqrt(2)-1 = 0.4142, val = sqrt(2) = 1.4142 => X = 2.074, Y = 1.534
+    \fill[AccentNavy] (2.074, 1.534) circle (2.3pt);
+    \node[right, font=\scriptsize, text=AccentNavy]
+      at (2.56, 1.88) {$r_* = \sqrt{2}-1$};
+    \draw[AccentNavy, line width=0.5pt] (2.12, 1.56) -- (2.55, 1.86);
+
+    % H1 point r = 1/sqrt(13) = 0.2774: Poincare = 7/6 (Y=1.006), Diag = 7/sqrt(13) (Y=2.658)
+    \draw[RuleGray, dotted, line width=0.7pt] (1.554, 1.006) -- (1.554, 2.658);
+    \fill[AccentTeal] (1.554, 1.006) circle (2.1pt);
+    \fill[AccentBurgundy] (1.554, 2.658) circle (2.1pt);
+    \node[above left, font=\scriptsize, text=AccentTeal, xshift=1pt, yshift=1pt] at (1.54, 1.02) {$\tfrac{7}{6}$ ($H_1$)};
+    \node[right, font=\scriptsize, text=AccentBurgundy] at (1.62, 2.72) {$\tfrac{7}{\sqrt{13}}$};
+
+    % r = 1/2 points: Poincare = 5/3 (Y=2.073), Diag = 5/4 (Y=1.183)
+    \draw[RuleGray, dotted, line width=0.7pt] (2.4, 1.183) -- (2.4, 2.073);
+    \fill[AccentTeal] (2.4, 2.073) circle (2.1pt);
+    \fill[AccentBurgundy] (2.4, 1.183) circle (2.1pt);
+
+    % Curve labels
+    \node[font=\scriptsize, text=AccentTeal, align=left] at (3.62, 3.45) {$\dfrac{1+r^2}{1-r^2}$};
+    \node[font=\scriptsize, text=AccentBurgundy, align=left] at (3.82, 1.08) {$\dfrac{r + r^{-1}}{2}$};
+  \end{scope}
+
+  % --- Panel (b): 2PN radial metric separation g_rr^iso = (1+u/2)^4 vs naive ((1+u/2)/(1-u/2))^2 ---
+  \begin{scope}[shift={(6.15,0)}]
+    \node[font=\footnotesize\bfseries, text=AccentNavy] at (2.45, 4.68)
+      {(b) Radial metric 2PN separation ($r = u/2$)};
+
+    % Axes: u in [0, 0.7] -> x in [0.5, 4.35] (scale 5.5); y in [1, 4.5] -> y_plot in [0.65, 3.85] (scale 0.9143)
+    % Mapping: X(u) = 0.5 + 5.5*u, Y(val) = 0.65 + 0.9143*(val - 1)
+    \draw[cp-arrow, InkMuted] (0.5, 0.65) -- (4.55, 0.65) node[right, font=\scriptsize] {$u$};
+    \draw[cp-arrow, InkMuted] (0.5, 0.65) -- (0.5, 4.02) node[above, font=\scriptsize] {$g_{rr}$};
+
+    % Ticks on u axis: 0, 0.3, 0.6
+    \node[below, font=\scriptsize, text=InkMuted] at (0.5, 0.60) {$0$};
+    \node[below, font=\scriptsize, text=InkMuted] at (2.15, 0.60) {$0.3$};
+    \node[below, font=\scriptsize, text=InkMuted] at (3.80, 0.60) {$0.6$};
+    \draw[InkMuted, line width=0.5pt] (2.15, 0.60) -- (2.15, 0.70);
+    \draw[InkMuted, line width=0.5pt] (3.80, 0.60) -- (3.80, 0.70);
+
+    % Ticks on y axis: 1, 2, 3, 4
+    \node[left, font=\scriptsize, text=InkMuted] at (0.45, 0.65) {$1$};
+    \node[left, font=\scriptsize, text=InkMuted] at (0.45, 1.564) {$2$};
+    \node[left, font=\scriptsize, text=InkMuted] at (0.45, 2.479) {$3$};
+    \node[left, font=\scriptsize, text=InkMuted] at (0.45, 3.393) {$4$};
+    \draw[InkMuted, line width=0.5pt] (0.46, 1.564) -- (0.54, 1.564);
+    \draw[InkMuted, line width=0.5pt] (0.46, 2.479) -- (0.54, 2.479);
+    \draw[InkMuted, line width=0.5pt] (0.46, 3.393) -- (0.54, 3.393);
+
+    \begin{scope}
+      \clip (0.5, 0.65) rectangle (4.42, 3.92);
+      % Shared 1PN tangent 1 + 2u
+      \draw[RuleGray, dotted, line width=0.85pt, domain=0.0:0.7]
+        plot ({0.5 + 5.5*\x}, {0.65 + 0.9143*(2*\x)});
+      % Isotropic g_rr = (1 + u/2)^4
+      \draw[AccentTeal, line width=1.1pt, smooth, domain=0.0:0.7, samples=60]
+        plot ({0.5 + 5.5*\x}, {0.65 + 0.9143*((1+\x/2)^4 - 1)});
+      % Naive reciprocal ((1 + u/2)/(1 - u/2))^2
+      \draw[AccentBurgundy, dashed, line width=1.05pt, smooth, domain=0.0:0.7, samples=60]
+        plot ({0.5 + 5.5*\x}, {0.65 + 0.9143*(((1+\x/2)/(1-\x/2))^2 - 1)});
+    \end{scope}
+
+    % Separation callout at u = 0.6 (X = 3.80)
+    \draw[AccentNavy, {Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, line width=0.65pt]
+      (3.80, 2.37) -- (3.80, 2.87);
+    \fill[AccentTeal] (3.80, 2.347) circle (2.0pt);
+    \fill[AccentBurgundy] (3.80, 2.889) circle (2.0pt);
+    \node[left, font=\scriptsize, text=AccentNavy]
+      at (3.32, 2.62) {$-\tfrac{1}{2}u^2 + \cdots$};
+    \draw[AccentNavy, line width=0.5pt] (3.34, 2.62) -- (3.76, 2.62);
+
+    % Curve legend labels
+    \node[left, font=\scriptsize, text=AccentBurgundy] at (3.45, 3.52) {$\bigl(\tfrac{1+u/2}{1-u/2}\bigr)^2$};
+    \node[right, font=\scriptsize, text=AccentTeal] at (4.00, 2.15) {$\bigl(1+\tfrac{u}{2}\bigr)^4$};
+    \node[right, font=\scriptsize, text=InkMuted] at (3.75, 1.38) {$1 + 2u$ (1PN)};
+  \end{scope}
+
+\end{tikzpicture}
+\caption{Left: on $r \in (0, 1)$, the Poincar\'e hyperbolic factor $(1 + r^2)/(1 - r^2)$ (solid) and the diagonal radial-gauge half-trace $(r + r^{-1})/2$ (dashed) agree uniquely at $r_* = \sqrt{2} - 1$ ($\cosh\rho = \sqrt{2}$) and separate at $H_1$ ($r = 1/\sqrt{13}$: $7/6$ vs.\ $7/\sqrt{13}$) and $r = 1/2$ ($5/3$ vs.\ $5/4$; Proposition~\ref{prop:h3-klein-poincare} and Theorem~\ref{thm:radial-gauge-obstruction}). Right: setting $r = u/2$, both the isotropic Schwarzschild radial factor $g_{rr}^{\mathrm{iso}} = (1 + u/2)^4 = (2/v_1(u/2, -1))^4$ (solid) and the naive reciprocal Blaschke square $N^{-2} = ((1 + u/2)/(1 - u/2))^2$ (dashed) share the 1PN tangent $1 + 2u$ (dotted) at $u = 0$ and peel apart at 2PN with leading gap $-\tfrac{1}{2}u^2$ (Theorem~\ref{thm:iso-2pn-3pn-entropy}); as Section~\ref{sec:lichnerowicz-einstein} proves, replacing $N^{-2}$ by $\psi^4 = (1 + u/2)^4$ cures this 2PN Einstein violation and solves $R_{\mu\nu} = 0$ identically.}
+\label{fig:h3-radial-and-2pn}
+\end{figure}

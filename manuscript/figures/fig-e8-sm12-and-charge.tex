@@ -1,0 +1,74 @@
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\footnotesize, line cap=round, line join=round]
+
+  % --- Panel (a): E_8 -> A_4(B) -> SM 12-generator reduction ---
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries, text=AccentNavy] (tA) at (2.95, 4.95)
+      {(a) $A_4(D) \oplus A_4(B) \subset E_8$ reduction};
+
+    \node[cp-node, text width=5.6cm, inner sep=4pt, font=\scriptsize, align=center,
+          below=0.22cm of tA] (E8)
+      {\textbf{$\Phi(E_8)$: $240$ roots} ($248 = 72 + 64 + 64 + 48$)\\
+       Klein-four signatures: $(-248,\, -24,\, -24,\, +8)$};
+
+    \node[cp-node, text width=5.6cm, inner sep=4pt, font=\scriptsize, align=center,
+          below=0.46cm of E8] (A4)
+      {\textbf{$A_4(B)$: $20$ roots} ($6Y \in \{-5, 0, +5\}$: $6, 8, 6$)\\
+       fixed Cartan $\ker(V - I) = \mathrm{span}(B)$ ($\dim 4$)};
+
+    \node[cp-highlight, text width=5.6cm, inner sep=4pt, font=\scriptsize, align=center,
+          below=0.46cm of A4] (SM)
+      {\textbf{$\Phi_{12} = 6_{\mathrm{col}} \sqcup 2_{\mathrm{wk}}$} ($8 + 4 = 12$ gens)\\
+       $\fraksu(3)_c \oplus \fraksu(2)_L \oplus \fraku(1)_Y$, $\sin^2\theta_W = 3/8$};
+
+    \node[cp-obstruction, text width=5.6cm, inner sep=4pt, font=\scriptsize, align=center,
+          below=0.46cm of SM] (CTRL)
+      {\textbf{Same-factor control $m_{01} = B_0 + B_1$:}\\
+       cuts $8 \to 4$ roots (breaks $A_2$ colour)};
+
+    \draw[cp-arrow] (E8.south) -- (A4.north)
+      node[midway, right, font=\scriptsize, text=InkMuted] {$5$-cycle $V$ on $A_4(D)$};
+    \draw[cp-arrow] (A4.south) -- (SM.north)
+      node[midway, right, font=\scriptsize, text=InkMuted] {$\sgn_{r_C} = +1$};
+    \draw[cp-dashed] (SM.south) -- (CTRL.north)
+      node[midway, right, font=\scriptsize, text=AccentBurgundy] {$\sgn_{m_{01}} = +1$};
+  \end{scope}
+
+  % --- Panel (b): 3-exchange Omega, D4 + D4, and Q8 x C2 vs Q8 o C4 ---
+  \begin{scope}[shift={(6.45,0)}]
+    \node[font=\footnotesize\bfseries, text=AccentNavy] (tB) at (2.95, 4.95)
+      {(b) $3$-exchange $\Omega$ and complex lifts};
+
+    \node[cp-node, text width=5.7cm, inner sep=4pt, font=\scriptsize, align=center,
+          below=0.22cm of tB] (OM)
+      {\textbf{Complete exchange $\Omega = W_0 W_1 W_2 = 2P_{\mathrm{ex}} - I$:}\\
+       $q_3, q_{11} \mapsto Q_{\mathrm{em}}, Q'_{\mathrm{em}}$ ($Q_{\mathrm{em}} + Q'_{\mathrm{em}} = \tfrac13\mathrm{bl}$)};
+
+    \node[cp-highlight, text width=5.7cm, inner sep=4pt, font=\scriptsize, align=center,
+          below=0.46cm of OM] (D4)
+      {\textbf{$8$-point $16$-cell $\calO = G_{\mathrm{ex}}\cdot q_3$:}\\
+       $D_4^{\mathrm{inv}}\,(24\text{ fixed}) \perp D_4^{\mathrm{rel}}\,(24\text{ edges})$};
+
+    \node[cp-obstruction, text width=5.7cm, inner sep=4pt, font=\scriptsize, align=center,
+          below=0.46cm of D4] (WT)
+      {\textbf{Weighting rigidity:} $\langle Q_w, c_j \rangle = 0$\\
+       $\iff w_0 = w_2 = w_3 = 1/3$ (unique equal weights)};
+
+    \node[cp-node, text width=5.7cm, inner sep=4pt, font=\scriptsize, align=center,
+          below=0.46cm of WT] (LIFT)
+      {\textbf{Torus commutator $h(r_A - r_C, c_a/c_b)$:}\\
+       order $\mid 2 \iff c_a/c_b = \pm 1$; $Q_8{\times}C_2 \not\cong Q_8{\circ}C_4$};
+
+    \draw[cp-arrow] (OM.south) -- (D4.north)
+      node[midway, right, font=\scriptsize, text=InkMuted] {$\im P_{\mathrm{ex}} \perp \ker P_{\mathrm{ex}}$};
+    \draw[cp-arrow] (D4.south) -- (WT.north)
+      node[midway, right, font=\scriptsize, text=InkMuted] {colour neutrality};
+    \draw[cp-arrow] (WT.south) -- (LIFT.north)
+      node[midway, right, font=\scriptsize, text=InkMuted] {$\CC^\times$ lift};
+  \end{scope}
+
+\end{tikzpicture}
+\caption{Left: the distributed pair $(r_A, r_C)$ in $A_4(D) \oplus A_4(B) \subset E_8$ produces the Klein-four real-form square and cuts $240 \to 20 \to 8 + 4 = 12$ generators ($\fraksu(3)_c \oplus \fraksu(2)_L \oplus \fraku(1)_Y$, $\sin^2\theta_W = 3/8$), contrasted with the colour-breaking same-factor control $m_{01}$ (Theorem~\ref{thm:e8-klein-four-sm12}). Right: the colour-preserving $3$-exchange involution $\Omega = 2P_{\mathrm{ex}} - I$ maps weak endpoints to complementary electric charges, splits $D_4^{\mathrm{inv}} \oplus D_4^{\mathrm{rel}} \subset E_8$, locks colour weights to $(1/3, 1/3, 1/3)$, and restricts order-dividing-$2$ complex-scale torus commutators to $c_a/c_b = \pm 1$, matching the candidate extension dichotomy $Q_8 \times C_2 \not\cong Q_8 \circ C_4$ (Theorems~\ref{thm:complementary-charge-d4} and~\ref{thm:chevalley-lift-dichotomy}).}
+\label{fig:e8-sm12-and-charge}
+\end{figure}

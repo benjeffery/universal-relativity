@@ -1,0 +1,155 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, line cap=round, line join=round, scale=0.96]
+
+  % ==========================================================================
+  % LEFT PANEL: Affine E_8~ Dynkin Diagram & 4 Primitive Kac Order-3 Solutions
+  % ==========================================================================
+  \begin{scope}[shift={(-3.75, 0)}]
+    \node[font=\footnotesize\bfseries, text=AccentNavy] at (0, 3.15)
+      {(a) Affine $\widetilde{E}_8$ Kac order-$3$ deletions ($\sum a_i = 30$)};
+
+    \def\yline{1.75}
+
+    % Edges 0-1-2-3-4-5-6-7 and 5-8
+    \draw[InkDark, line width=0.95pt] (-2.66, \yline) -- (2.66, \yline);
+    \draw[InkDark, line width=0.95pt] (1.14, \yline) -- (1.14, 2.50);
+
+    % K3 highlight box around nodes 0 and 1
+    \draw[AccentOchre, dashed, line width=0.75pt, rounded corners=4pt]
+      (-2.96, 1.44) rectangle (-1.60, 2.06);
+    \node[font=\scriptsize, text=AccentOchre, anchor=south] at (-2.28, 2.08) {$K_3$};
+
+    % K4 arc connecting node 0 and node 7 underneath (generous clearance above K1box)
+    \draw[InkMuted, dashed, line width=0.75pt]
+      (-2.66, 1.43) to[bend right=15] node[midway, below=1.5pt, font=\scriptsize, text=InkMuted] {$K_4$ ($s_0 = s_7 = 1$)} (2.66, 1.43);
+
+    % Draw the 9 nodes with exact Kac marks (1,2,3,4,5,6,4,2,3)
+    % x_k = -2.66 + k * 0.76 for k = 0..7
+    \foreach \k/\mk/\col/\fillcol in {
+      0/1/InkDark/white,
+      1/2/AccentOchre/TintBurgundy!25,
+      2/3/AccentTeal/TintTeal,
+      3/4/InkDark/white,
+      4/5/InkDark/white,
+      5/6/InkDark/white,
+      6/4/InkDark/white,
+      7/2/InkMuted/TintNavy!60%
+    } {
+      \pgfmathsetmacro{\xk}{-2.66 + \k * 0.76}
+      \fill[\fillcol] (\xk, \yline) circle (0.22cm);
+      \draw[\col, line width=1.05pt] (\xk, \yline) circle (0.22cm);
+      \node[font=\scriptsize\bfseries, text=\col] at (\xk, \yline) {\mk};
+      \node[font=\tiny, text=InkMuted, anchor=north] at (\xk, \yline - 0.24) {$\alpha_{\k}$};
+    }
+
+    % Double emphasis ring on K1 (node 2)
+    \draw[AccentTeal, line width=0.8pt] (-1.14, \yline) circle (0.30cm);
+    \node[font=\scriptsize\bfseries, text=AccentTeal, anchor=south] at (-1.14, 2.08) {$K_1$};
+
+    % Branch node 8 (mark 3, K2 burgundy highlight)
+    \fill[TintBurgundy] (1.14, 2.50) circle (0.22cm);
+    \draw[AccentBurgundy, line width=1.05pt] (1.14, 2.50) circle (0.22cm);
+    \draw[AccentBurgundy, dashed, line width=0.75pt] (1.14, 2.50) circle (0.30cm);
+    \node[font=\scriptsize\bfseries, text=AccentBurgundy] at (1.14, 2.50) {$3$};
+    \node[font=\tiny, text=InkMuted, anchor=west] at (1.46, 2.50) {$\alpha_8$};
+    \node[font=\scriptsize\bfseries, text=AccentBurgundy, anchor=east] at (0.80, 2.50) {$K_2$};
+
+    % Auto-stacked verdict cards cleanly below the K4 arc (zero overlap guaranteed)
+    \node[cp-highlight, text width=6.05cm, inner sep=4pt, align=left, font=\scriptsize] (K1box) at (0, -0.22)
+      {\textbf{$K_1$ ($s_2 = 1$): $E_6 \times A_2$}\hfill $78/81/81$ roots\\
+       \emph{Unique} chiral $\SU(5)^3$-free ($N_g{=}3$); $\SU(3)_F^3{=}+27$};
+
+    \node[cp-obstruction, text width=6.05cm, inner sep=4pt, align=left, font=\scriptsize,
+          below=0.18cm of K1box] (K2box)
+      {\textbf{$K_2$ ($s_8 = 1$): $A_8 = \SU(9)$}\hfill $72/84/84$ roots\\
+       $\Lambda^3(9)$ fails anomaly ($+9 \ne 0$); no $D_4$ star in $A_n$};
+
+    \node[cp-muted, text width=6.05cm, inner sep=4pt, align=left, font=\scriptsize,
+          below=0.18cm of K2box] (K34box)
+      {\textbf{$K_3$ ($E_7{\times}\Ugrp(1)$) \& $K_4$ ($D_7{\times}\Ugrp(1)$):}\hfill $126/57$, $84/78$\\
+       strictly vector-like $\SO(10)$ spinor content ($\chi = 0$)};
+  \end{scope}
+
+  % ==========================================================================
+  % RIGHT PANEL: Exact F4 Coxeter Projection of 24-cell D4 & Base-Fibre Split
+  % ==========================================================================
+  \begin{scope}[shift={(3.75, 0)}]
+    \node[font=\footnotesize\bfseries, text=AccentNavy] at (0, 3.15)
+      {(b) Exact $24$-cell ($D_4$) descent \& base--fibre split};
+
+    \begin{scope}[shift={(-0.35, 1.05)}]
+      \def\Rout{1.62}
+      \def\Rin{0.839}
+
+      \fill[TintNavy!35] (0,0) circle (\Rout);
+
+      % 1) Inner-inner 150-deg (12) and 60-deg (12) edges
+      \foreach \k in {0,...,11} {
+        \pgfmathsetmacro{\a}{15 + 30*\k}
+        \pgfmathsetmacro{\b}{15 + 30*(\k+5)}
+        \pgfmathsetmacro{\c}{15 + 30*(\k+2)}
+        \draw[AccentNavy!22, line width=0.35pt] (\a:\Rin) -- (\b:\Rin);
+        \draw[AccentNavy!28, line width=0.40pt] (\a:\Rin) -- (\c:\Rin);
+      }
+
+      % 2) Inner-outer 75-deg (24) and 15-deg (24) edges
+      \foreach \k in {0,...,11} {
+        \pgfmathsetmacro{\ain}{15 + 30*\k}
+        \pgfmathsetmacro{\aoA}{30*\k}
+        \pgfmathsetmacro{\aoB}{30*(\k+1)}
+        \pgfmathsetmacro{\aoC}{30*(\k+3)}
+        \pgfmathsetmacro{\aoD}{30*(\k-2)}
+        \draw[AccentNavy!24, line width=0.38pt] (\ain:\Rin) -- (\aoC:\Rout);
+        \draw[AccentNavy!24, line width=0.38pt] (\ain:\Rin) -- (\aoD:\Rout);
+        \draw[AccentNavy!45, line width=0.48pt] (\ain:\Rin) -- (\aoA:\Rout);
+        \draw[AccentNavy!45, line width=0.48pt] (\ain:\Rin) -- (\aoB:\Rout);
+      }
+
+      % 3) Outer-outer 60-deg (12) and 30-deg perimeter (12) edges
+      \foreach \k in {0,...,11} {
+        \pgfmathsetmacro{\a}{30*\k}
+        \pgfmathsetmacro{\b}{30*(\k+2)}
+        \pgfmathsetmacro{\c}{30*(\k+1)}
+        \draw[AccentNavy!35, line width=0.45pt] (\a:\Rout) -- (\b:\Rout);
+        \draw[AccentNavy!75, line width=0.70pt] (\a:\Rout) -- (\c:\Rout);
+      }
+
+      % Highlight the 6 invariant SU(3)_c = A_2 roots (regular outer hexagon!)
+      \draw[AccentTeal, line width=1.15pt]
+        (0:\Rout) -- (60:\Rout) -- (120:\Rout) -- (180:\Rout) -- (240:\Rout) -- (300:\Rout) -- cycle;
+
+      % Vertices
+      \foreach \k in {0,...,11} {
+        \pgfmathsetmacro{\ain}{15 + 30*\k}
+        \pgfmathsetmacro{\aout}{30*\k}
+        \fill[AccentNavy!75] (\ain:\Rin) circle (1.5pt);
+        \fill[AccentNavy] (\aout:\Rout) circle (1.8pt);
+      }
+      \foreach \ang in {0, 60, 120, 180, 240, 300} {
+        \fill[AccentTeal] (\ang:\Rout) circle (2.45pt);
+        \draw[white, line width=0.45pt] (\ang:\Rout) circle (2.45pt);
+      }
+
+      % Legend to the right of the polytope
+      \node[font=\scriptsize\bfseries, text=AccentTeal, anchor=west] at (1.74, 0.86) {$\SU(3)_c$};
+      \node[font=\tiny, text=InkMuted, anchor=west] at (1.74, 0.58) {($6$ fixed roots)};
+      \node[font=\scriptsize, text=AccentNavy, anchor=west] at (1.74, -0.66) {$D_4$ ($24$ roots)};
+      \node[font=\tiny, text=InkMuted, anchor=west] at (1.74, -0.94) {$96$ edges};
+    \end{scope}
+
+    % Auto-stacked boxes cleanly below the 24-cell
+    \node[cp-node, text width=5.75cm, inner sep=4pt, font=\scriptsize, align=center] (Tbox) at (0, -1.18)
+      {\textbf{Torus survival ladder:}\\
+       $240 \to 84 \to 60 \to 40 \to 24\;(D_4)$};
+
+    \node[cp-obstruction, text width=5.75cm, inner sep=4pt, font=\scriptsize, align=center,
+          below=0.20cm of Tbox] (BFbox)
+      {\textbf{Gauging $\fraku(1)_{B-L}$:} internal $Z(\GSM \oplus \fraku(1)_{B-L})$\\
+       strictly compact ($n_+ = 0$) $\;\perp\;$ Lorentz $\HH^3$};
+  \end{scope}
+
+\end{tikzpicture}
+\caption[Affine $E_8$ Kac order-3 classification and exact 24-cell descent]{Left: the affine $\widetilde{E}_8$ Dynkin diagram with Kac marks $a = (1, 2, 3, 4, 5, 6, 4, 2, 3)$ ($\sum a_i = 30$) and all four primitive solutions of $\sum a_i s_i = 3$ (Theorem~\ref{thm:kac3-uniqueness-return-monoid}); deleting node $\alpha_2$ ($K_1$) uniquely isolates the chiral, $\SU(5)^3$-anomaly-free grading $E_6 \times A_2$ forcing $N_g = 3$, whereas $K_2$ ($\SU(9)$) carries anomaly $+9$ and $K_3, K_4$ are vector-like. Right: exact $F_4$ Coxeter-plane projection of the $24$-cell $D_4$ ($24$ roots, $96$ edges, with the $6$ invariant $\SU(3)_c$ roots highlighted as an outer regular hexagon) reached by the four-step torus descent $240 \xrightarrow{v_{\mathrm{diag}}} 84 \xrightarrow{v_5} 60 \xrightarrow{v_1} 40 \xrightarrow{v_0} 24$ (Theorem~\ref{thm:torus-descent-d4}), paired with the base--fibre compactness verdict of Theorem~\ref{thm:base-fibre-compactification}.}
+\label{fig:kac3-e8-and-24cell}
+\end{figure}

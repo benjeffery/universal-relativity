@@ -1,0 +1,50 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,line cap=round,line join=round]
+  % Left: D^o(30) hexagon with antipodal complement involution iota(d) = 30/d
+  \begin{scope}[shift={(-3.85,-0.10)}]
+    \node[font=\small\bfseries,AccentNavy] at (0,2.50) {$D^\circ(30) \simeq S^1$};
+    \foreach \ang/\lab/\col in {90/2/AccentNavy, 30/6/AccentTeal, -30/3/AccentNavy,
+                                -90/15/AccentBurgundy, -150/5/AccentTeal, 150/10/AccentBurgundy}{
+      \coordinate (H\lab) at (\ang:1.42);
+    }
+    \draw[AccentNavy,line width=1.05pt]
+      (H2)--(H6)--(H3)--(H15)--(H5)--(H10)--(H2);
+    \draw[RuleGray,dashed,line width=0.7pt] (H2)--(H15);
+    \draw[RuleGray,dashed,line width=0.7pt] (H6)--(H5);
+    \draw[RuleGray,dashed,line width=0.7pt] (H3)--(H10);
+    \foreach \lab/\ang/\col in {2/90/AccentNavy, 6/30/AccentTeal, 3/-30/AccentNavy,
+                                15/-90/AccentBurgundy, 5/-150/AccentTeal, 10/150/AccentBurgundy}{
+      \fill[\col] (H\lab) circle (2.5pt);
+      \node[\col] at (\ang:1.78) {$\lab$};
+    }
+    \node[InkMuted,fill=white,inner sep=1.5pt,font=\scriptsize] at (0,0) {$\iota(d)=30/d$};
+    \node[InkMuted,align=center,font=\scriptsize] at (0,-2.30)
+      {$f=(6,6),\ \tilde\chi = \mu(30) = -1$};
+  \end{scope}
+
+  % Right: Squarefree sphere ladder + RP^2 quotient vs non-squarefree contraction
+  \begin{scope}[shift={(2.75,-0.10)}]
+    \node[font=\small\bfseries,AccentNavy] at (0.5,2.50) {Divisor-poset sphere ladder and radical collapse};
+
+    \node[cp-node,minimum width=5.8cm,inner sep=4.2pt] (s0) at (0.5,1.82)
+      {$D^\circ(6)\simeq S^0$\quad ($f=(2),\ \tilde\chi=+1$)};
+    \node[cp-highlight,minimum width=5.8cm,inner sep=4.2pt] (s1) at (0.5,0.72)
+      {$D^\circ(30)\simeq S^1$\quad ($f=(6,6),\ \tilde\chi=-1$)};
+    \node[cp-node,minimum width=5.8cm,inner sep=4.5pt] (s2) at (0.5,-0.58)
+      {$D^\circ(210)\simeq S^2\ \twoheadrightarrow\ \RR\PP^2 = D^\circ(210)/\iota$\\[-1pt]
+       {\scriptsize $f(\RR\PP^2)=(7,18,12),\ \chi=1$, exact $\ZZ/2$ torsion}};
+    \node[cp-highlight,minimum width=5.8cm,inner sep=4.2pt] (s3) at (0.5,-1.88)
+      {$D^\circ(2310)\simeq S^3$\quad ($f=(30,150,240,120),\ \tilde\chi=-1$)};
+
+    \draw[cp-arrow] (s0) -- (s1) node[midway,right=3pt,font=\scriptsize,InkMuted] {$\times 5$};
+    \draw[cp-arrow] (s1) -- (s2) node[midway,right=3pt,font=\scriptsize,InkMuted] {$\times 7$};
+    \draw[cp-arrow] (s2) -- (s3) node[midway,right=3pt,font=\scriptsize,InkMuted] {$\times 11$};
+
+    \node[cp-obstruction,minimum width=5.8cm,inner sep=3.8pt] (nsq) at (0.5,-2.82)
+      {\scriptsize Non-squarefree: $d \ge \operatorname{rad}(d) \le \operatorname{rad}(N)$ contracts $D^\circ(12), D^\circ(60)$ ($\tilde\chi=0$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Combinatorial topology of the frame-independent divisor complex $D^\circ(N)$. Left: the six proper divisors of $30$ form the equatorial hexagon $D^\circ(30) \simeq S^1$ with antipodal complement involution $\iota(d) = 30/d$. Right: adjoining distinct primes builds the homology spheres $S^{r-2}$ ($N = 6, 30, 210, 2310$), with quotient $\RR\PP^2 = D^\circ(210)/\iota$ carrying exact $\ZZ/2$ torsion, whereas non-squarefree moduli retract onto $\operatorname{rad}(N)$.}
+\label{fig:divisor-complex}
+\end{figure}

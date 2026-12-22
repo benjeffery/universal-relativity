@@ -1,0 +1,347 @@
+\section[Recursive covers, solenoid, and divisor complex]{Recursive covers, the solenoid \texorpdfstring{$\Sigma$}{Sigma}, the real leaf \texorpdfstring{$\RR$}{R}, and the divisor complex \texorpdfstring{$D^\circ(N)$}{D°(N)}}
+\label{sec:covers-solenoid}
+
+It is tempting to start from the integers $\ZZ$, form the quotient circle $\RR/\ZZ$, and treat finite covers $z \mapsto z^n$ as an afterthought. The recursive covering structure offers a dual view: downstairs on $S^1$, every power map $p_n(z) = z^n$ ($n \ge 2$) forgets root choices and cannot be inverted, whereas passing to the inverse limit of finite covers restores global reversibility upstairs on the solenoid $\Sigma = \varprojlim_{d \in \NN_+} S^1$, inside which the period subgroup $\ZZ$ is reconstructed geometrically as the exact intersection $\ZZ = \RR \cap \widehat{\ZZ}$ where the immersed real leaf $\RR$ (Pontryagin self-dual in its intrinsic locally compact topology, $\widehat{\RR} \cong \RR$) meets the profinite cover fibre $\widehat{\ZZ}$ in the short exact sequence
+\[
+  0 \longrightarrow \ZZ \longrightarrow \RR \times \widehat{\ZZ} \longrightarrow \Sigma \longrightarrow 0.
+\]
+(Here the degree labels $d \in \NN_+$ and unit period are already part of the model, so this intersection is a structural reconstruction of the period lattice rather than a circular derivation of $\NN_+$ from scratch.)
+
+Three structures emerge from this inverse limit. First, lifting the covers to $\Sigma$ restores reversibility upstairs while immersing the Pontryagin self-dual real leaf $\RR$ across the profinite fibre $\widehat{\ZZ}$ (Section~\ref{sec:solenoid-real-leaf}). Second, suspending $\Sigma$ radially singles out $p = 2$ by a linked-boundary radial twist, fixes a three-point periodic set $\{0, (0, 1), \infty\}$, and isolates $\mu_\infty \cong \QQ/\ZZ$ via cover coincidences (Section~\ref{sec:prime2-and-clock}). Third, cover factorisation yields the frame-independent divisor complex $D^\circ(N)$, building spheres $S^{r-2}$ whose antipodal quotients produce exact $\ZZ/2$ torsion on $\RR\PP^2$ and $\RR\PP^3$, twisted Hodge positivity, and an unconditional $J$-antipodal spinor gap (Section~\ref{sec:divisor-complex}).
+
+\subsection{Upstairs reversibility, the real leaf \texorpdfstring{$\RR$}{R}, and \texorpdfstring{$\ZZ = \RR \cap \widehat{\ZZ}$}{Z = R cap Z-hat}}
+\label{sec:solenoid-real-leaf}
+
+Define the \emph{circle solenoid} $\Sigma = \varprojlim_{d \in \NN_+} S^1$~\cite{Vietoris1927,VanDantzig1930,16BurAdelicFIC} as the set of coherent infinite histories
+\[
+  \Sigma = \bigl\{x = (x_d)_{d \in \NN_+} \in (S^1)^{\NN_+} : x_{de}^e = x_d \text{ for all } d, e \in \NN_+\bigr\},
+\]
+equipped with componentwise multiplication, making $\Sigma$ a commutative group. For each $d \in \NN_+$, write $\pi_d : \Sigma \to S^1$, $\pi_d(x) = x_d$, for the level-$d$ projection; the compatibility axiom says that $p_k \circ \pi_{dk} = \pi_d$ for all $d, k \in \NN_+$, so every covering step lifts unramified to $\Sigma$. Write
+\[
+  F_1 = \{x \in \Sigma : x_1 = 1\} \cong \widehat{\ZZ}
+\]
+for the profinite fibre over $1 \in S^1$, containing the canonical generator $u = (\ee^{2\pi\ii/d})_{d \in \NN_+}$.
+
+On $\Sigma$, every $n \in \NN_+$ acts both forward (by raising every level to the $n$-th power) and backward (by shifting the index):
+\[
+  (\alpha_n(x))_d = x_d^n, \qquad (\beta_n(x))_d = x_{dn} \qquad (x \in \Sigma,\ d \in \NN_+).
+\]
+Inside $\Sigma$, immerse the real line via the continuous injective homomorphism (the \emph{real leaf}) $\rho : \RR \to \Sigma$,
+\begin{equation}
+\label{eq:real-leaf}
+  (\rho(t))_d = \ee^{2\pi\ii t / d} \qquad (t \in \RR,\ d \in \NN_+),
+\end{equation}
+(note that $\rho$ is a dense immersion, not a topological embedding into the subspace topology of $\Sigma$, since $\rho(n!) \to 1_\Sigma$ coordinatewise). Define the canonical half-turn $\tau = (\ee^{\ii\pi/d})_{d \in \NN_+} \in \Sigma$ together with the Fourier character pairing $\chi_\xi(t) = \ee^{2\pi\ii \xi t} \in S^1$ ($\xi, t \in \RR$).
+
+\begin{theorem}[Solenoid reversibility, immersed real leaf $\RR$, and Pontryagin self-duality]
+\label{thm:solenoid-real-leaf}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Upstairs bijectivity and fibre asymmetry.} Every level projection $\pi_d : \Sigma \to S^1$ is surjective and satisfies $p_k \circ \pi_{dk} = \pi_d$. For every $n \in \NN_+$, $\alpha_n$ and $\beta_n$ are exact two-sided inverses on $\Sigma$. Moreover, $\alpha_n$ maps the profinite fibre $F_1$ injectively into itself (strictly for every $n \ge 2$, since $u = \rho(1) \in F_1$ has $(\beta_n(u))_1 = \ee^{2\pi\ii/n} \ne 1$, hence $u \notin \alpha_n(F_1)$), whereas $\beta_2$ moves $u \in F_1$ off $F_1$ since $(\beta_2(u))_1 = u_2 = -1 \ne 1$.
+  \item \emph{Real leaf and period intersection $\ZZ = \RR \cap \widehat{\ZZ}$.} The map $\rho : \RR \to \Sigma$ is an injective group homomorphism intertwining $\alpha_n(\rho(t)) = \rho(nt)$ and $\beta_n(\rho(t)) = \rho(t/n)$. A point $\rho(t)$ lies in the profinite fibre $F_1$ if and only if $t \in \ZZ$, and the canonical half-turn satisfies $\tau = \rho(1/2)$ with $\tau_1 = -1$ and $\alpha_2(\tau) = u$.
+  \item \emph{Pontryagin self-duality $\widehat{\RR} \cong \RR$~\cite{Pontryagin1934,Rudin1962}.} On $\RR$ with its intrinsic locally compact topology, the pairing $(\xi, t) \mapsto \chi_\xi(t) = \ee^{2\pi\ii \xi t}$ is continuous, symmetric, and biadditive, and $\xi \mapsto \chi_\xi$ is injective. Every continuous group homomorphism $\chi : \RR \to S^1$ equals $\chi_\xi$ for a unique $\xi \in \RR$.
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/RecursiveCoversAndSolenoid.lean}{levelProj\_unramified}, \leanref{FoundingObject/RecursiveCoversAndSolenoid.lean}{levelProj\_surjective}, \leanref{FoundingObject/RecursiveCoversAndSolenoid.lean}{alphaSol\_betaSol}, \leanref{FoundingObject/RecursiveCoversAndSolenoid.lean}{betaSol\_alphaSol}, \leanref{FoundingObject/RecursiveCoversAndSolenoid.lean}{alphaSol\_preserves\_fibre}, \leanref{FoundingObject/RecursiveCoversAndSolenoid.lean}{alphaSol\_injective\_on\_fibre}, \leanref{FoundingObject/RecursiveCoversAndSolenoid.lean}{betaSol\_leaves\_fibre\_witness}, \leanref{FoundingObject/RecursiveCoversAndSolenoid.lean}{alphaSol\_two\_not\_surjective\_on\_fibre}, \leanref{FoundingObject/RealLeafDualityAndPrime2Link.lean}{realLeaf\_injective}, \leanref{FoundingObject/RealLeafDualityAndPrime2Link.lean}{alphaSol\_realLeaf}, \leanref{FoundingObject/RealLeafDualityAndPrime2Link.lean}{betaSol\_realLeaf}, \leanref{FoundingObject/RealLeafDualityAndPrime2Link.lean}{realLeaf\_mem\_profiniteFibre\_iff}, \leanref{FoundingObject/RealLeafDualityAndPrime2Link.lean}{tauSol\_eq\_realLeaf\_half}, \leanref{FoundingObject/RealLeafDualityAndPrime2Link.lean}{continuous\_hom\_real\_eq\_realChar}}
+\end{theorem}
+
+\begin{proof}
+For~(1), given $z = \ee^{\ii\theta} \in S^1$ ($\theta = \arg z$) and $d \in \NN_+$, the element $x_e = \ee^{\ii d \theta / e}$ lies in $\Sigma$ and satisfies $\pi_d(x) = z$, so $\pi_d$ is surjective. For any $x \in \Sigma$ and $d, n \in \NN_+$, compatibility gives
+\[
+  (\alpha_n(\beta_n(x)))_d = x_{dn}^n = x_d \qquad\text{and}\qquad
+  (\beta_n(\alpha_n(x)))_d = x_{dn}^n = x_d,
+\]
+so $\alpha_n$ and $\beta_n$ are mutual inverses. If $x \in F_1$, then $(\alpha_n(x))_1 = x_1^n = 1$, so $\alpha_n(F_1) \subseteq F_1$ (injectively since $\alpha_n$ is bijective on $\Sigma$); for every $n \ge 2$, $u = \rho(1) \in F_1$ satisfies $(\beta_n(u))_1 = \ee^{2\pi\ii/n} \ne 1$, so $\beta_n(u) \notin F_1$ and therefore $u \notin \alpha_n(F_1)$ (certified explicitly at $n = 2$ in Lean).
+
+For~(2), $\rho(s + t) = \rho(s)\rho(t)$ is immediate from~\eqref{eq:real-leaf}. If $\rho(s) = \rho(t)$, then $\ee^{2\pi\ii(s - t)/d} = 1$, so $(s - t)/d \in \ZZ$ for every $d \in \NN_+$; choosing $d > |s - t|$ forces $s = t$, proving injectivity. Intertwining $\alpha_n(\rho(t)) = \rho(nt)$ and $\beta_n(\rho(t)) = \rho(t/n)$ follows from $(\ee^{2\pi\ii t/d})^n = \ee^{2\pi\ii(nt)/d}$ and $\ee^{2\pi\ii t/(dn)} = \ee^{2\pi\ii(t/n)/d}$. Finally, $\rho(t) \in F_1 \iff \ee^{2\pi\ii t} = 1 \iff t \in \ZZ$, and $\rho(1/2)_d = \ee^{\ii\pi/d} = \tau_d$.
+
+For~(3), symmetry $\chi_\xi(t) = \chi_t(\xi)$, continuity, and biadditivity are immediate; if $\chi_\xi = \chi_\eta$, evaluating at $t = 1/(2|\xi - \eta|)$ (if $\xi \ne \eta$) gives $\ee^{\pm \ii\pi} = -1 \ne 1$, so $\xi \mapsto \chi_\xi$ is injective. Conversely, given a continuous homomorphism $\chi : \RR \to S^1$, continuity at $0$ yields $a > 0$ such that $\RePart \chi(t) > 0$ for all $t \in [0, a]$. On $[0, 1]$, the lifted real function $g(u) = \arg \chi(au) \in (-\pi/2, \pi/2)$ is continuous and satisfies $g(u + v) = g(u) + g(v)$ whenever $u, v, u + v \in [0, 1]$. By induction $g(k/2^m) = g(1) \cdot k/2^m$ for all dyadic rationals in $[0, 1]$, and continuity extends $g(u) = g(1)\,u$ to all $u \in [0, 1]$. Setting $\xi = g(1)/(2\pi a)$, for any $t \ge 0$ choose $N > t/a$ so that $t/N \in [0, a]$; then $\chi(t) = \chi(t/N)^N = \ee^{\ii N g(t/(Na))} = \ee^{2\pi\ii \xi t} = \chi_\xi(t)$, and $\chi(-t) = \chi(t)^{-1}$ extends the identity to all $t \in \RR$.
+\end{proof}
+
+Notice what Theorem~\ref{thm:solenoid-real-leaf} does to the role of infinity. Inside $\Sigma = (\RR \times \widehat{\ZZ})/\ZZ$, the archimedean place is not an isolated point at infinity but the immersed real leaf $\RR$ (Pontryagin self-dual in its intrinsic topology), sitting on equal footing alongside every finite prime $p$ inside $\widehat{\ZZ} \cong \prod_p \ZZ_p$, with $\ZZ$ carved out where they intersect. On finite divisor levels (Section~\ref{sec:divisor-complex}), the complement involution $\iota_N(d) = N/d$ reinforces the same democracy by swapping cover and counterpart, turning what looks like infinity at one cover into an ordinary finite cover from the dual side. Working purely at the archimedean place $|\cdot|_\infty$ therefore violates Principle~II by secretly reinstating a preferred infinity: Section~\ref{sec:arithmetic-modular} will show that preserving every place forces $L^2(\Sigma)$ to be spectrally singular to $L^2(\RR_+^\times)$, and Section~\ref{sec:all-places-chamber} will show how the resulting all-places product formula yields explicit lower bounds on rational and CM-field $n$-observer Gram determinants given a finite-place denominator or height budget.
+
+\subsection{Unique \texorpdfstring{$p = 2$}{p = 2} linked-boundary twist, the three-point periodic set, and \texorpdfstring{$\mu_\infty$}{mu\_inf} isolation}
+\label{sec:prime2-and-clock}
+
+In the M\"obius band $\Sym^2(C_0)$, a half-turn along the core is linked to a reflection across the core exchanging the two sides of a cut. To model how finite covers interact with such a radial twist, pass to the linear suspension $\RR \times \Sigma$ with invertible forward and inverse covering actions
+\[
+  A_n(r, x) = (n r, \alpha_n(x)), \qquad A_n^{-1}(r, x) = (r / n, \beta_n(x)) \qquad (n \in \NN_+).
+\]
+For any shift $\tau \in \Sigma$, compare the \emph{linked deck transformation} $\calT_\tau(r, x) = (-r, \tau x)$ with its unlinked counterpart $\calT_\tau^{\mathrm{unl}}(r, x) = (r, \tau x)$. The radial reflection $J_r(r, x) = (-r, x)$ fixes the equator and squares to the identity. The full transformation squares to $(r,\tau^2 x)$. In particular $\tau=\rho(1/2)$ leaves the translation $\rho(1)$ after two steps, invisible on the base circle but equal to $-1$ at level two. The parity test below uses only the radial reflection and works for every shift.
+
+\begin{theorem}[Unique $p = 2$ linked-boundary obstruction]
+\label{thm:prime2-link}
+Let $\tau \in \Sigma$ and $q = (r, x) \in \RR \times \Sigma$.
+\begin{enumerate}
+  \item For every $n \in \NN_+$, $A_n$ and $A_n^{-1}$ are mutual inverses, and transporting $\calT_\tau$ by $A_n$ satisfies
+  \[
+    (A_n \circ \calT_\tau \circ A_n^{-1})(q) =
+    \begin{cases}
+      \calT_\tau^n(q) & \text{if } n \text{ is odd}, \\
+      J_r(\calT_\tau^n(q)) & \text{if } n \text{ is even},
+    \end{cases}
+  \]
+  where $J_r$ fixes every equatorial point $(0, x)$ and moves every nonpolar point $r \ne 0$.
+  \item \emph{Uniqueness of $p = 2$.} For every prime $p$ and every nonpolar point $q = (r, x)$ ($r \ne 0$),
+  \[
+    (A_p \circ \calT_\tau \circ A_p^{-1})(q) = \calT_\tau^p(q) \iff p \ne 2.
+  \]
+  In particular, for the half-turn $\tau = \rho(1/2)$, $p = 2$ is the unique prime whose linked transport leaves a radial pole-swap defect off the equator.
+  \item \emph{Unlinked negative control.} For every $n \in \NN_+$ (including $n = 2$), $(A_n \circ \calT_\tau^{\mathrm{unl}} \circ A_n^{-1})(q) = (\calT_\tau^{\mathrm{unl}})^n(q)$.
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/RecursiveCoversAndSolenoid.lean}{spherical\_solenoid\_twist\_defect}, \leanref{FoundingObject/RecursiveCoversAndSolenoid.lean}{prime2\_mobius\_twist\_defect}, \leanref{FoundingObject/RealLeafDualityAndPrime2Link.lean}{prime\_linked\_boundary\_defect\_iff}, \leanref{FoundingObject/RealLeafDualityAndPrime2Link.lean}{prime\_unlinked\_boundary\_no\_defect}}
+\end{theorem}
+
+\begin{proof}
+Directly from the definitions,
+\[
+  (A_n \circ \calT_\tau \circ A_n^{-1})(r, x)
+    = A_n\bigl(-r/n,\, \tau \beta_n(x)\bigr)
+    = \bigl(-r,\, \alpha_n(\tau)\,\alpha_n(\beta_n(x))\bigr)
+    = (-r, \tau^n x),
+\]
+whereas iterating $\calT_\tau$ $n$ times gives $\calT_\tau^n(r, x) = ((-1)^n r, \tau^n x)$. These agree when $n$ is odd and differ by $J_r$ when $n$ is even. For $r \ne 0$, $-r = r$ is impossible, so among primes $p$ the two sides agree if and only if $p$ is odd, i.e.\ $p \ne 2$. Removing the radial sign flip makes both $(A_n \circ \calT_\tau^{\mathrm{unl}} \circ A_n^{-1})(r, x)$ and $(\calT_\tau^{\mathrm{unl}})^n(r, x)$ equal to $(r, \tau^n x)$ for every $n \in \NN_+$.
+\end{proof}
+
+Now compactify the radial coordinate by adjoining two poles $0$ and $\infty$, setting $\widetilde\Sigma = \{0, \infty\} \sqcup (\RR \times \Sigma)$. Extend $A_p$ to an invertible map $\widetilde A_p : \widetilde\Sigma \to \widetilde\Sigma$ fixing $0$ and $\infty$, define radial rescaling $S_\lambda(r, x) = (\lambda r, x)$ (fixing $0, \infty$; a homeomorphism for $\lambda > 0$, collapsing the radial coordinate at $\lambda = 0$), and let $\GL_2(\RR)$ act by orientation $\varepsilon_g$ (acting trivially when $\det g > 0$, and mapping $0 \leftrightarrow \infty$, $(r, x) \mapsto (-r, x^{-1})$ when $\det g < 0$).
+
+\begin{proposition}[Three-point suspension periodic set]
+\label{prop:three-point-clock}
+\leavevmode
+\begin{enumerate}
+  \item For every integer $p \ge 2$ and every iterate $k \ge 1$, the periodic points of $\widetilde A_p^k$ on $\widetilde\Sigma$ are precisely the three pairwise distinct points $\{0, (0, 1), \infty\}$.
+  \item Both radial rescaling $S_\lambda$ (homeomorphic for $\lambda > 0$, and commuting algebraically for all $\lambda \in \RR$) and the $\GL_2(\RR)$ orientation action $\varepsilon_g$ commute with $\widetilde A_p$ and preserve the three-point periodic set $\{0, (0, 1), \infty\}$ (with scalar matrices acting trivially; $\varepsilon_g$ fixes the equatorial point $(0, 1)$ and swaps $0 \leftrightarrow \infty$ when $\det g < 0$, generating $S_2$).
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/RecursiveCoversAndSolenoid.lean}{compactSusp\_periodic\_iff\_three\_points}, \leanref{FoundingObject/RecursiveCoversAndSolenoid.lean}{three\_points\_pairwise\_distinct}, \leanref{FoundingObject/EquivariantCoversAndDivisors.lean}{radialRescale\_comm\_compactSuspAct}, \leanref{FoundingObject/EquivariantCoversAndDivisors.lean}{radialRescale\_fixes\_three\_points}, \leanref{FoundingObject/EquivariantCoversAndDivisors.lean}{suspOrientAct\_comm\_compactSuspAct}, \leanref{FoundingObject/EquivariantCoversAndDivisors.lean}{suspOrientAct\_preserves\_three\_points}, \leanref{FoundingObject/EquivariantCoversAndDivisors.lean}{suspOrientAct\_scalar\_inv}}
+\end{proposition}
+
+\begin{proof}
+For~(1), the poles $0$ and $\infty$ are fixed by $\widetilde A_p$, and for a finite point $(r, x) \in \RR \times \Sigma$ we have $\widetilde A_p^k(r, x) = (p^k r, \alpha_{p^k}(x))$. Equality with $(r, x)$ forces $(p^k - 1)r = 0$, hence $r = 0$ since $p^k \ge 2$. On the solenoid coordinate, $\alpha_{p^k}(x) = x$ means $x_m^{p^k} = x_m$, so $x_m^{p^k - 1} = 1$ for every $m \in \NN_+$. Setting $e = p^k - 1 \in \NN_+$ and applying solenoid compatibility at $(d, e)$ immediately gives
+\[
+  x_d = x_{de}^e = x_{de}^{p^k - 1} = 1
+\]
+for every $d \in \NN_+$, forcing $x = 1$. Part~(2) is immediate from $p(\lambda r) = \lambda(pr)$, $p(-r) = -(pr)$, and $\alpha_p(x^{-1}) = \alpha_p(x)^{-1}$, with $\varepsilon_g$ fixing $(0, 1)$ and swapping $0 \leftrightarrow \infty$ when $\det g < 0$.
+\end{proof}
+
+\input{figures/fig-solenoid-and-clock}
+
+Downstairs on the unit circle $S^1$, asking which points ever return to coincidence under distinct finite covers isolates the roots of unity $\mu_\infty \cong \QQ/\ZZ$---and separates them cleanly from rational algebraic points on $S^1$ coming from $\QQ \subset \RR\PP^1$ via the Cayley map $\kappa(x) = (x - \ii)/(x + \ii)$.
+
+\begin{proposition}[Cover coincidences isolate $\mu_\infty$ and exclude Pythagorean units]
+\label{prop:mu-inf-isolation}
+Write $e(\theta) = \ee^{2\pi\ii\theta} \in S^1$ for $\theta \in \RR$.
+\begin{enumerate}
+  \item \emph{Coincidence isolation.} There exist distinct degrees $m \ne n$ in $\NN_+$ with $p_m(e(\theta)) = p_n(e(\theta))$ if and only if $\theta \in \QQ$ (i.e.\ $e(\theta) \in \mu_\infty$). Equivalently, in mark-free torsor form, two points $e(\theta_1), e(\theta_2) \in S^1$ coincide under some finite cover $p_n$ if and only if $\theta_1 - \theta_2 \in \QQ$.
+  \item \emph{Pythagorean negative control.} The Cayley image of $2 \in \RR\PP^1$ is $\kappa(2) = (3 - 4\ii)/5 \in S^1$, yet $((3 - 4\ii)/5)^n \ne 1$ for every $n \in \NN_+$.
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/RelativeCentreAndModularLattice.lean}{coverMap\_coincidence\_iff\_rational\_angle}, \leanref{FoundingObject/RelativeCentreAndModularLattice.lean}{pair\_return\_iff\_rational\_sep}, \leanref{FoundingObject/RelativeCentreAndModularLattice.lean}{cayley\_two\_not\_root\_of\_unity}}
+\end{proposition}
+
+\begin{proof}
+For~(1), $p_m(e(\theta)) = p_n(e(\theta))$ holds if and only if $(m - n)\theta \in \ZZ$; for $m \ne n$ this is equivalent to $\theta \in \QQ$ (if $\theta = a/b$ with $b \in \NN_+$, take $m = 2b$ and $n = b$). Similarly $p_n(e(\theta_1)) = p_n(e(\theta_2)) \iff n(\theta_1 - \theta_2) \in \ZZ$, which holds for some $n \in \NN_+$ if and only if $\theta_1 - \theta_2 \in \QQ$.
+
+For~(2), $\kappa(2) = (2 - \ii)/(2 + \ii) = (2 - \ii)^2/5 = (3 - 4\ii)/5$. Suppose $((2 - \ii)/(2 + \ii))^n = 1$ for some $n \ge 1$, so $(2 - \ii)^n = (2 + \ii)^n$. Write $(2 - \ii)^n = a_n + b_n \ii$ with $a_n, b_n \in \ZZ$; then $(2 + \ii)^n = a_n - b_n \ii$, so equality forces $b_n = 0$. From $(a_{k+1}, b_{k+1}) = (2a_k + b_k, -a_k + 2b_k)$, an immediate induction modulo~$5$ gives
+\[
+  a_n + 2b_n \equiv 0 \pmod{5}, \qquad a_n - 2b_n \equiv 4^n \pmod{5} \qquad (n \ge 1).
+\]
+Setting $b_n = 0$ would force $4^n \equiv a_n \equiv 0 \pmod{5}$, which is impossible.
+\end{proof}
+
+\subsection{Reciprocal bridges and six incidences at the Roman triple point}
+\label{sec:reciprocal-bridges}
+
+One can go from one pole to the other and back, and find that one has moved. The ordinary circle misses this motion altogether. Its double cover sees a change of sign. To see what the triple cover records we shall need to remember how we arrived at the origin of Steiner's surface.
+
+Write $L=\calT_\tau$ for the linked half-turn of Section~\ref{sec:prime2-and-clock}, with $\tau=\rho(1/2)$, and put $D=L^2$. On the complement $\RR\times\Sigma$ of the poles consider the reciprocal bridges
+\[
+ B_b(r,x)=(r,b/x),\qquad b\in\Sigma .
+\]
+Reciprocity here concerns the phase. The change of sign of $r$ occurs on the legs. We keep the parameter since $A_n B_b=B_{\alpha_n b}A_n$.
+
+\begin{proposition}[Two legs and two bridges]
+\label{prop:two-leg-word}
+A double leg acts by $D(r,x)=(r,\rho(1)x)$. The excursion with successive steps $L,L,B_b,L,L,B_c$ acts by
+\[
+ B_c D B_b D(r,x)=(r,cb^{-1}x).
+\]
+It closes precisely for $c=b$. The six phases immediately before the steps are
+\[
+ x,\quad \tau x,\quad \tau^2x,\quad b/(\tau^2x),\quad b/(\tau x),\quad b/x .
+\]
+The product of each pair read inwards from the ends is $b$.
+\leanrefs{\leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{double\_leg}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{winding}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{bridge\_transport}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{cycle}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{itinerary\_pairs}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{fixed\_history}}
+\end{proposition}
+
+\begin{proof}
+Each pair of legs restores the radius and contributes $\tau^2=\rho(1)$. The first bridge inverts the accumulated phase, cancelling the next full turn. The multiplier of $D$ at level $d$ is $\ee^{2\pi\ii/d}$. Thus $D$ fixes no history although it fixes every level-one observation.
+\end{proof}
+
+The list counts occurrences. For instance, $x=b=1$ repeats the first phase at the last occurrence. At a single level the equation $B_b(r,x)=(r,x)$ asks for one of two square roots of $b_d$. The two roots at level $2d$ have the same square at level $d$. Consequently there is just one coherent phase fixed by the bridge, namely $\beta_2 b$.
+
+Which six occurrences should we take on the Roman surface of Theorem~\ref{thm:degree2-observer-roman}? The six pinch points suggest themselves. But their source axes, the permutations of $[0:1:\pm1]$, lie on no conic. Substitution of both signs kills the three mixed coefficients of a quadratic, and the three pairwise sums of its diagonal coefficients then vanish.
+
+Instead take the three coordinate lines in the source. The right-hand columns list the two ends of each line above the triple point.
+\[
+\begin{array}{c|c|cc}
+ &\text{point on the line}&[a:b]=[1:0]&[a:b]=[0:1]\\ \hline
+ L_0 &[0:a:b]& e_1&e_2\\
+ L_1 &[b:0:a]& e_2&e_0\\
+ L_2 &[a:b:0]& e_0&e_1
+\end{array}
+\]
+In a circle chart on each line we have
+\[
+ z=\frac{a+b+\ii(a-b)}{a+b-\ii(a-b)},\qquad
+ z+z^{-1}=\frac{4ab}{a^2+b^2}.
+\]
+The varying image coordinate is $ab/(a^2+b^2)$. Equality of two readings factors into equality of the projective points or exchange of $a,b$. The exchange fixes the pinches $z=\pm1$ and interchanges the ends $z=\pm\ii$. Each axis occurs on two lines. Forgetting the line makes the other end of $e_1$ ambiguous between $e_0$ and $e_2$.
+
+\begin{proposition}[The level of the incidence hexagon]
+\label{prop:incidence-hexagon}
+On these six flags let $F$ exchange ends on a line and let $N$ change lines at the same axis. Represent the two moves by reciprocal bridges separated by one full winding. An injective phase assignment satisfying
+\[
+ P(Ff)=P(f)^{-1},\qquad P(Nf)=\rho(1)_d P(f)^{-1}
+\]
+exists exactly at $d=3$. One circuit $(NF)^3$ on the flags has a lifted displacement of exact order $n$ at level $3n$.
+\leanrefs{\leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{no\_pinch\_conic}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{roman\_line}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{line\_fibres}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{chart\_law}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{flag\_geometry}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{no\_endpoint\_descent}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{six\_phases}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{phase\_transport}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{exact\_flag\_level}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{lifted\_moves}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{fibre\_period}}
+\end{proposition}
+
+\begin{proof}
+Alternating the two moves visits all six flags. As $NF$ has order three, $\rho(1)_d^3=1$. Level one identifies the three flags of each orbit. At level three number the ends by $s=0,1$ in the order displayed and put
+\[
+ m(i,s)=(-1)^s(4i-3),\qquad P(i,s)=\rho\bigl(m(i,s)/4\bigr)_3 .
+\]
+The six codes exhaust the odd residues modulo $12$. The two moves are $m\mapsto-m$ and $m\mapsto4-m$. Thus $P^6=-1$ and $P^3$ recovers the end. At level $3n$ the same moves give $D^3$, multiplication by $\ee^{2\pi\ii/n}$ on every history.
+\end{proof}
+
+In particular the incidence circuit leaves a minus sign at level six. The closed excursion of Proposition~\ref{prop:two-leg-word} still closes there. Keeping these two orders distinct explains how a closed observation can carry a nontrivial displacement on its lifts.
+
+\begin{example}[Two triples and their harmonic companions]
+\label{ex:harmonic-flags}
+At level three the bridges in the excursion continue the phase step of the legs precisely when $x_3^2=b_3\tau_3$. Take $b=c=1$ and $x=\rho(1/4)$. The six quarter-turn codes in time order are $1,3,5,-5,-3,-1$. Normalising the first, second and last phases to $0,1,\infty$ by a cross-ratio gives
+\[
+ 0,\ 1,\ 3/2,\ 2,\ 3,\ \infty .
+\]
+The bridge acts by $z\mapsto3/z$. Changing chart to $X=z/(3-z)$ and reading every other entry gives
+\[
+ \begin{array}{c|ccc}
+ P^3=+\ii &0&1&\infty\\
+ P^3=-\ii &2&-1&1/2
+ \end{array}
+ \qquad C(X)=\frac1{1-X},\qquad H(X)=\frac{2-X}{1-2X}.
+\]
+Here $C$ advances a row and $H$ exchanges rows. The two entries of each column are harmonic conjugates with respect to the other two entries of the upper row. For instance, in the coordinate $1/(X-1)$ the pair $1,\infty$ becomes $\infty,0$ and its companions $0,2$ become $-1,1$. The map $C$ transports this calculation around the table. The fixed points of $C$ satisfy $X^2-X+1=0$. The two complex poles of the frame lie off both real rows.
+\leanrefs{\leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{ordered\_orbit}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{orbit\_cross\_ratios}, \leanref{Frontiers/TwoLegBridgeAndRomanNormalisation.lean}{uniform\_steps}, \leanref{Frontiers/RomanSheetTraceAndSzegoTransfer.lean}{frame\_from\_phases}, \leanref{Frontiers/RomanSheetTraceAndSzegoTransfer.lean}{polar\_frame}, \leanref{Frontiers/RomanSheetTraceAndSzegoTransfer.lean}{unique\_half}, \leanref{Frontiers/RomanSheetTraceAndSzegoTransfer.lean}{harmonic\_companion}}
+\end{example}
+
+
+The three marks in either row also measure a change of frame. For a fractional linear map $f$ write $b=f(0)$, $y=f(1)$, $h=1/f(\infty)$ in a chart where these are finite. Distinct images give
+\[
+ a=\frac{y-b}{1-yh},\qquad c=ah,\qquad
+ f(z)=\frac{az+b}{cz+1}=b+\frac{(a-bc)z}{1+cz}.
+\]
+Thus the relative shift, multiplier and shear can all be read from the marks. Any two alone leave a one-parameter stabiliser. A common change of chart conjugates the comparison. In Section~\ref{sec:ym-honeycomb} we shall compare the measurements around a closed path.
+\leanrefs{\leanref{Frontiers/RomanSheetTraceAndSzegoTransfer.lean}{reconstruct\_frame}, \leanref{Frontiers/RomanSheetTraceAndSzegoTransfer.lean}{each\_mark\_needed}, \leanref{Frontiers/RomanSheetTraceAndSzegoTransfer.lean}{shift\_scale\_shear}}
+
+
+\subsection{The divisor complex \texorpdfstring{$D^\circ(N)$}{D°(N)}, projective quotients, and antipodal spinors}
+\label{sec:divisor-complex}
+
+Individual degree-$N$ covers $\alpha_{g, N}$ on $C_0$ (Proposition~\ref{prop:frame-covers}) depend on the projective frame $g \in \PGL_2(\RR)$, yet the poset of intermediate covers between $1$ and $N$ does not. Say that the degree-$N$ cover family \emph{factors through degree $d$}, written $\mathrm{CoversFactor}(N, d)$, if there exists $k \in \NN_+$ such that $\alpha_{g, d} \circ \alpha_{g, k} = \alpha_{g, N}$ for all $g \in \GL_2(\RR)$.
+
+For any integer $N \ge 2$, let
+\[
+  D^\circ(N) = \{d \in \NN_+ : d \mid N,\ 1 < d < N\}
+\]
+be the poset of proper nontrivial divisors of $N$ ordered by divisibility, and identify $D^\circ(N)$ with its order complex: the abstract simplicial complex whose $k$-simplices are strictly increasing divisibility chains $d_0 < d_1 < \dots < d_k$ in $D^\circ(N)$. Write $f_k(D^\circ(N))$ for the number of $k$-simplices, $\tilde\chi(D^\circ(N)) = \sum_{k \ge 0} (-1)^k f_k(D^\circ(N)) - 1$ for the reduced Euler characteristic, $S(r, m)$ for the Stirling numbers of the second kind, and $\operatorname{rad}(N) = \prod_{p \mid N} p$ for the radical of $N$.
+
+\begin{theorem}[Frame-independent divisor complex $D^\circ(N)$ and radical contraction]
+\label{thm:divisor-complex}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Frame independence.} For all $N, d \in \NN_+$, $\mathrm{CoversFactor}(N, d) \iff d \mid N$. Hence the intermediate proper covers of degree $N$ coincide with $D^\circ(N)$ independently of the projective frame $g \in \PGL_2(\RR)$.
+  \item \emph{Squarefree spheres and Philip Hall's identity.} If $N = p_1 \cdots p_r$ is squarefree with $r \ge 1$ distinct prime factors, then $D^\circ(N)$ is the barycentric subdivision of $\partial\Delta^{r-1} \simeq S^{r-2}$. Its $k$-simplex count equals the number of ordered surjections $\{1, \dots, r\} \twoheadrightarrow \{1, \dots, k + 2\}$,
+  \[
+    f_k(D^\circ(N)) = (k + 2)!\,S(r, k + 2),
+  \]
+  and its reduced Euler characteristic satisfies Philip Hall's identity~\cite{Hall1936,64RotOnthefQRG}:
+  \[
+    \tilde\chi(D^\circ(N)) = \sum_{k = 0}^{r - 2} (-1)^k (k + 2)!\,S(r, k + 2) - 1 = (-1)^r = \mu(N).
+  \]
+  In particular, the first four composite primorials $P_2, P_3, P_4, P_5$ give $D^\circ(6) \simeq S^0$ ($f = (2)$, $\tilde\chi = +1$), $D^\circ(30) \simeq S^1$ ($f = (6, 6)$, $\tilde\chi = -1$), $D^\circ(210) \simeq S^2$ ($f = (14, 36, 24)$, $\tilde\chi = +1$), and $D^\circ(2310) \simeq S^3$ ($f = (30, 150, 240, 120)$, $\tilde\chi = -1$) (for a prime $N$, $D^\circ(N)$ is empty, representing $S^{-1}$ in the augmented convention).
+  \item \emph{Non-squarefree radical contraction.} If $N \ge 1$ is not squarefree, then $\operatorname{rad}(N) \in D^\circ(N)$ ($\operatorname{rad}(N) < N$), and the order-preserving map $d \mapsto \operatorname{rad}(d)$ satisfies $\operatorname{rad}(d) \mid d$ and $\operatorname{rad}(d) \mid \operatorname{rad}(N)$ for every $d \in D^\circ(N)$. By Quillen's poset-contraction lemma~\cite[\S~1.5]{Quillen1978}, $D^\circ(N)$ is contractible (witnessed at $N = 12$, $\operatorname{rad}(12) = 6$, $f = (4, 3)$, $\tilde\chi = 0$, and $N = 60$, $\operatorname{rad}(60) = 30$, $f = (10, 21, 12)$, $\tilde\chi = 0$).
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/EquivariantCoversAndDivisors.lean}{coversFactor\_iff\_dvd}, \leanref{FoundingObject/EquivariantCoversAndDivisors.lean}{properDivs\_eq\_intermediate\_covers}, \leanref{FoundingObject/DivisorIntersectionComplex.lean}{card\_properDivChains\_eq\_orderedSurj}, \leanref{FoundingObject/DivisorIntersectionComplex.lean}{philip\_hall\_bool\_lattice}, \leanref{FoundingObject/DivisorIntersectionComplex.lean}{squarefree\_divisor\_poset\_fvectors\_and\_euler}, \leanref{FoundingObject/DivisorIntersectionComplex.lean}{nonsquarefree\_divisor\_poset\_fvectors\_and\_euler}, \leanref{FoundingObject/DivisorIntersectionComplex.lean}{non\_squarefree\_rad\_retraction}, \leanref{FoundingObject/DivisorIntersectionComplex.lean}{rad\_concrete\_witnesses}}
+\end{theorem}
+
+\begin{proof}
+For~(1), if $N = dk$ then Proposition~\ref{prop:frame-covers}(1) gives $\alpha_{g, d} \circ \alpha_{g, k} = \alpha_{g, N}$ in every frame $g$. Conversely, if $\alpha_{g, d} \circ \alpha_{g, k} = \alpha_{g, N}$ for all $g$, set $g = I$, $M = dk + N + 1$, and evaluate at $z = \ee^{2\pi\ii/M} \in S^1$ to obtain $z^{dk} = z^N$; since $0 < dk, N < M$, this forces $dk = N$, so $d \mid N$.
+
+For~(2), associating each $d \in D^\circ(N)$ to its nonempty proper subset of prime factors maps strictly increasing chains $d_0 < d_1 < \dots < d_k$ bijectively onto ordered partitions of $\{p_1, \dots, p_r\}$ into $k + 2$ nonempty blocks (the increments $d_0$, $d_1/d_0$, \dots, $d_k/d_{k-1}$, $N/d_k$), i.e.\ onto surjections $\{1, \dots, r\} \twoheadrightarrow \{1, \dots, k + 2\}$, of which there are $(k + 2)!\,S(r, k + 2)$. The Stirling recurrence $S(r + 1, m) = m S(r, m) + S(r, m - 1)$ telescopes the alternating sum to $\sum_{m=1}^r (-1)^m m!\,S(r, m) = (-1)^r$, giving $\tilde\chi(D^\circ(N)) = (-1)^r = \mu(N)$.
+
+For~(3), if $p^2 \mid N$ then $\operatorname{rad}(N) \le N/p < N$, so $1 < \operatorname{rad}(N) < N$. For every $d \in D^\circ(N)$, $d \ge \operatorname{rad}(d) \le \operatorname{rad}(N)$ in the divisibility poset, giving the two-step order-homotopy $d \ge \operatorname{rad}(d) \le \operatorname{rad}(N)$ contracting $D^\circ(N)$ to the point $\operatorname{rad}(N)$~\cite[\S~1.5]{Quillen1978}.
+\end{proof}
+
+At any composite squarefree level $N = p_1 \cdots p_r$ ($r \ge 2$), swapping a divisor $d$ with its complementary cover $N/d$ defines the \emph{complement involution}
+\[
+  \iota_N(d) = \frac{N}{d} \qquad (d \in D^\circ(N)).
+\]
+On the sphere $D^\circ(N) \simeq S^{r-2}$, $\iota_N$ acts as the antipodal map, so the quotient $D^\circ(N)/\iota_N$ models the real projective space $\RR\PP^{r-2}$. At $N = 210 = 2 \cdot 3 \cdot 5 \cdot 7$, the first two-sphere level, this quotient carries non-trivial integral torsion.
+
+\begin{theorem}[Complement involution and exact $\ZZ/2$ torsion on $\RR\PP^2 = D^\circ(210)/\iota$]
+\label{thm:rp2-torsion}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Antipodal involution and hemisphere-swap.} For every squarefree $N > 1$, $\iota_N(d) = N/d$ is a fixed-point-free, order-reversing involution on $D^\circ(N)$. For any prime multiplier $p$, $\iota_{pN}(d) = p\,\iota_N(d)$ on $d \mid N$; thus unscaled inclusion $d \mapsto d$ does not commute with $\iota$ (e.g.\ $\iota_{60}(2) = 30 \ne 15 = \iota_{30}(2)$), while adjoining a fresh prime $p \nmid N$ maps the lower hemisphere $d \mid N$ onto the complementary upper hemisphere $p \mid (pN/d)$.
+  \item \emph{Exact $\ZZ/2$ torsion on $\RR\PP^2 = D^\circ(210)/\iota$.} Identifying each $k$-simplex $s$ of $D^\circ(210)$ with its reversed antipodal image $\iota_{210}(s)$ (with orientation sign $(-1)^{k(k+1)/2}$) produces a cellular decomposition of $\RR\PP^2 = D^\circ(210)/\iota$ with $f$-vector $(7, 18, 12)$ and Euler characteristic $\chi = 1$. Its integral boundary matrices $\partial_1 \in \Mat_{7 \times 18}(\ZZ)$ and $\partial_2 \in \Mat_{18 \times 12}(\ZZ)$ satisfy $\partial_1 \partial_2 = 0$, and there exist a nonzero $1$-cycle $c \in \ZZ^{18}$ and a $2$-chain $y \in \ZZ^{12}$ such that
+  \[
+    \partial_1 c = 0, \qquad \partial_2 y = 2c, \qquad \text{and}\qquad \partial_2 z \ne c \quad\text{for all } z \in \ZZ^{12}.
+  \]
+  Hence $[c] \in H_1(\RR\PP^2; \ZZ)$ has exact order $2$.
+  \item \emph{Pole-pair deletion leaves a M\"obius subcomplex bounded by $D^\circ(30)$.} Deleting the open star of the single antipodal pole orbit $\{7, 30\}$ from $D^\circ(210)/\iota$ removes a closed $2$-disk and leaves a closed M\"obius subcomplex with $f$-vector $(6, 12, 6)$ and $\chi = 0$, whose boundary circle is precisely the embedded equatorial hexagon $D^\circ(30) \simeq S^1$ (every edge of $D^\circ(30)$ is incident to exactly one remaining triangle).
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/DivisorIntersectionComplex.lean}{iota\_antipodal\_involution}, \leanref{FoundingObject/DivisorIntersectionComplex.lean}{hemisphere\_swap\_and\_noncommute}, \leanref{FoundingObject/DivisorIntersectionComplex.lean}{rp2\_orbits\_valid}, \leanref{FoundingObject/DivisorIntersectionComplex.lean}{rp2\_bdry\_matches\_quotient}, \leanref{FoundingObject/DivisorIntersectionComplex.lean}{rp2\_bdry\_comp\_zero}, \leanref{FoundingObject/DivisorIntersectionComplex.lean}{rp2\_exact\_z2\_torsion}, \leanref{FoundingObject/DivisorIntersectionComplex.lean}{mobius\_strip\_from\_rp2\_pole\_deletion}}
+\end{theorem}
+
+\begin{proof}
+For~(1), $\iota_N(\iota_N(d)) = d$, and $d_1 \mid d_2 \implies (N/d_2) \mid (N/d_1)$. If $\iota_N(d) = d$, then $d^2 = N$, contradicting squarefreeness of $N$ since $d > 1$. For any $p \in \NN_+$ and $d \mid N$, $(pN)/d = p(N/d)$, so unscaled inclusion breaks $\iota$-commutation ($\iota_{60}(2) = 30 \ne 15 = \iota_{30}(2)$), while for $p \nmid N$ the image consists precisely of multiples of $p$.
+
+For~(2) and~(3), because $\iota_{210}$ acts freely on simplices of $D^\circ(210)$, the $14$ vertices, $36$ edges, and $24$ triangles pair into $7$, $18$, and $12$ orbit representatives with $\chi = 7 - 18 + 12 = 1$. Reversing a $k$-simplex reverses its ordered vertex list with permutation sign $(-1)^{k(k+1)/2}$, determining the integral cellular boundary matrices $\partial_1$ and $\partial_2$ uniquely. Direct integer matrix verification (carried out in \leanref{FoundingObject/DivisorIntersectionComplex.lean}{rp2\_exact\_z2\_torsion}) checks $\partial_1 \partial_2 = 0$, $\partial_1 c = 0$, and $\partial_2 y = 2c$, while an explicit $\FF_2$-dual cocycle $\varphi : \mathrm{Fin}\,18 \to \ZZ/2\ZZ$ satisfies $\varphi(\im \partial_2) = 0$ and $\varphi(c) = 1$, ruling out any $z \in \ZZ^{12}$ with $\partial_2 z = c$. Removing the open star of the single vertex orbit $\{7, 30\}$ deletes $1$ vertex, $6$ incident edges, and $6$ incident triangles (a $2$-disk in $\RR\PP^2$, leaving a M\"obius band of $f$-vector $(6, 12, 6)$ and $\chi = 0$ bounded by the $6$-cycle $D^\circ(30)$, where Lean verifies the surviving cell counts and boundary compatibility).
+\end{proof}
+
+\input{figures/fig-divisor-complex}
+
+Advancing one primorial higher to $N = 2310 = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 11$ lifts the antipodal quotient from non-orientable $\RR\PP^2$ to orientable $\RR\PP^3 = D^\circ(2310)/\iota$, and turning on the nontrivial $\ZZ/2$ local-coefficient twist eliminates every zero mode of the top and bottom Hodge Laplacians for every positive weighting simultaneously.
+
+\begin{theorem}[Orientable $\RR\PP^3 = D^\circ(2310)/\iota$ and twisted Hodge positivity]
+\label{thm:rp3-twisted-hodge}
+\leavevmode
+\begin{enumerate}
+  \item \emph{General $\varepsilon$-twisted antipodal chain complex.} For every squarefree $N > 1$, the canonical chains $c = (d_0 < \dots < d_k)$ in $D^\circ(N)$ with $d_0 d_k < N$ form exact half-sets ($2|\mathrm{canon}_k| = |\mathrm{chains}_k|$), and the $\varepsilon$-twisted quotient boundary $\partial_\varepsilon$ ($\varepsilon = +1$ untwisted, $\varepsilon = -1$ nontrivial $\ZZ/2$ local system, with reversal sign $(-1)^{k(k+1)/2}$) satisfies $\partial_\varepsilon \circ \partial_\varepsilon = 0$ in all degrees $k$.
+  \item \emph{Cellular $\RR\PP^3 = D^\circ(2310)/\iota$.} At $N = 2310$, $D^\circ(2310)/\iota$ is an orientable cellular $\RR\PP^3$ with $f$-vector $(15, 75, 120, 60)$ and $\chi = 0$. It carries an explicit fundamental $3$-cycle $Z_3 \in \{\pm 1\}^{60}$ ($\partial_3 Z_3 = 0$, given by the prime-step permutation sign) and an explicit $2$-torsion $1$-cycle $c_1 = (2,6) - (3,6) + (3,1155)$ with $12$-triangle hemisphere $\partial_2 B_2 = 2 c_1$ and $\FF_2$-cocycle $\omega(e) = [v_1^2 > 2310]$ proving $\partial_2 z \ne c_1$ for all $z$ (explicitly certifying the nontrivial generators of the classical homology $H_*(\RR\PP^3; \ZZ) \cong [\ZZ, \ZZ/2, 0, \ZZ]$).
+  \item \emph{Unconditional twisted Hodge positivity.} Under the nontrivial $\ZZ/2$ twist ($\varepsilon = -1$), both the $0$-form energy $\langle x, \Delta_0^{(\mathrm{tw})} x \rangle$ and the $3$-form energy $\langle y, \Delta_3^{(\mathrm{tw})} y \rangle$ are strictly positive for every nonzero $x \in \RR^{15}$, $y \in \RR^{60}$, and every choice of positive edge weights $w \in \RR_{>0}^{75}$ or face weights $w \in \RR_{>0}^{120}$.
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/RP3DivisorQuotientAndTwistedHomology.lean}{quotBdry\_comp\_zero}, \leanref{FoundingObject/RP3DivisorQuotientAndTwistedHomology.lean}{rp3\_f\_vector\_euler\_and\_bdry\_sq\_zero}, \leanref{FoundingObject/RP3DivisorQuotientAndTwistedHomology.lean}{rp3\_untwisted\_homology\_witnesses}, \leanref{FoundingObject/RP3DivisorQuotientAndTwistedHomology.lean}{twEnergy0\_pos}, \leanref{FoundingObject/RP3DivisorQuotientAndTwistedHomology.lean}{twEnergy3\_pos}}
+\end{theorem}
+
+\begin{proof}
+For~(1), since $N$ is squarefree, $d_0 d_k = N$ is impossible for any chain (if $d_0 = N/d_k$, then $d_0 \mid d_k$ forces $d_0^2 \mid N$), so $d_0 d_k < N$ selects one representative from each $\iota_N$-orbit and the simplicial sign identity descends to $\partial_\varepsilon^2 = 0$. For~(2) and~(3), the $15, 75, 120, 60$ canonical simplices and boundary operators are verified in \leanref{FoundingObject/RP3DivisorQuotientAndTwistedHomology.lean}{rp3\_untwisted\_homology\_witnesses}; under $\varepsilon = -1$, any zero-energy $0$-chain would have to be parallel along the odd-holonomy cycle $c_1$ (forcing $x = -x = 0$ by connectivity), and any zero-energy $3$-chain vanishes along a $59$-step dual spanning tree closed by an odd dual loop (\leanref{FoundingObject/RP3DivisorQuotientAndTwistedHomology.lean}{twEnergy0\_pos}, \leanref{FoundingObject/RP3DivisorQuotientAndTwistedHomology.lean}{twEnergy3\_pos}).
+\end{proof}
+
+Lifting the complement involution $\iota$ from scalar signs to two-component complex spinors $\CC^2$ via the quaternionic map $J(a, b) = (-\bar b, \bar a)$ ($J^2 = -I$, commuting with $\SU(2)$) produces a parallel topological gap with no background section required. Because $J^2 = -I$, enforcing $\Psi(\iota d) = J(\Psi(d))$ on a finite connected graph $(V, E)$ with fixed-point-free involution $\iota$ requires a half-selection $V_+ \subset V$ ($d \in V_+ \iff \iota d \notin V_+$).
+
+\begin{theorem}[Free $J$-antipodal spinor gap, Kramers degeneracy, and $D^\circ(30)$ ground state]
+\label{thm:free-spinor-kramers}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Unconditional $\SU(2)$-invariant gap.} On any finite connected graph $(V, E)$ with positive edge weights $w$, fixed-point-free involution $\iota$, and half-selection $V_+$, the Dirichlet bundle energy $\mathcal{E}_w(\Psi) = \sum_{(u,v) \in E} w_{uv} \|\Psi(u) - \Psi(v)\|^2$ is $\SU(2)$-invariant and strictly positive for every nonzero spinor section $\Psi : V \to \CC^2$ satisfying $\Psi(\iota d) = J(\Psi(d))$ on $V_+$.
+  \item \emph{Kramers orthogonality and maximal Bloch rest mass~\cite{Kramers1930}.} Every anti-unitary operator $\Theta$ with $\Theta^2 = -I$ (certified on $\CC^n$) obeys $\langle v, \Theta v \rangle = 0$. For any nonzero section on $\CC^V$ with antipodal Bloch data, realising $\Theta$ via $(V_+, \iota)$ symmetrises the Kramers-averaged probability distribution ($p_{\mathrm{avg}}(\iota d) = p_{\mathrm{avg}}(d)$), forcing zero mean Bloch vector and maximal rest mass $M_{\mathrm{rest}}^2 = 1$.
+  \item \emph{Squarefree weight dichotomy and consecutive-half $D^\circ(30)$ spectral drop.} For every squarefree $N$, $d \mid N$, and exponent $\beta \in \NN$ (and identically for real $\beta > 0$), the multiplicative symmetrised weight $\varphi(d)\varphi(N/d)/N^\beta = \varphi(N)/N^\beta$ is constant across $D^\circ(N)$, whereas the additive symmetrised weight is non-constant on $D^\circ(30)$ at $\beta = 2$ ($257/1800 \ne 59/450$). On the unit-weight hexagon $D^\circ(30)$ equipped with the \emph{consecutive} half-selection $V_+ = \{0, 1, 2\}$ ($\iota(j) = j + 3 \bmod 6$, using half the directed-edge energy), the free $J$-antipodal ground-state energy is $E_{\mathrm{free}, 0} = 2 - \sqrt{2}$ (with a $4$-real-dimensional eigenspace), strictly below the scalar odd-parity eigenvalue $\lambda_{\mathrm{odd}, 0} = 1$. (The choice of half-selection is material: under the alternating half-selection $\{0, 2, 4\}$, opposite cross terms cancel by skew-symmetry of $J$, yielding Rayleigh quotient identically $2$.)
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/FreeAntipodalSpinorGapAndKramers.lean}{jLift\_sq}, \leanref{Arithmetic/FreeAntipodalSpinorGapAndKramers.lean}{su2\_commutes\_with\_jLift}, \leanref{Arithmetic/FreeAntipodalSpinorGapAndKramers.lean}{free\_bundle\_energy\_pos}, \leanref{Arithmetic/FreeAntipodalSpinorGapAndKramers.lean}{bundleEnergy\_su2\_invariant}, \leanref{Arithmetic/FreeAntipodalSpinorGapAndKramers.lean}{kramers\_orthogonal}, \leanref{Arithmetic/FreeAntipodalSpinorGapAndKramers.lean}{pAvg\_symmetric\_and\_mRestSq\_one}, \leanref{Arithmetic/FreeAntipodalSpinorGapAndKramers.lean}{wSym\_constant\_of\_squarefree}, \leanref{Arithmetic/FreeAntipodalSpinorGapAndKramers.lean}{wAdd\_d30\_beta2\_nonconstant}, \leanref{Arithmetic/FreeAntipodalSpinorGapAndKramers.lean}{d30\_free\_ground\_state\_lt\_odd}}
+\end{theorem}
+
+\begin{proof}
+For~(1), $\mathcal{E}_w(\Psi) = 0$ with $w_{uv} > 0$ on a connected graph forces $\Psi$ to be constant; picking $d \in V_+$ then gives $\Psi(d) = \Psi(\iota d) = J(\Psi(d))$, forcing $\Psi = 0$ since $J$ has no nonzero fixed points. Every $g \in \SU(2)$ has the form $\bigl(\begin{smallmatrix} a & -\bar b \\ b & \bar a \end{smallmatrix}\bigr)$ ($|a|^2 + |b|^2 = 1$), which commutes with $J$ and preserves $\|\cdot\|^2$. For~(2), anti-unitarity and $\Theta^2 = -I$ give $\langle v, \Theta v \rangle = \langle \Theta^2 v, \Theta v \rangle = -\langle v, \Theta v \rangle = 0$; averaging $|v(d)|^2 + |(\Theta v)(d)|^2$ makes $p_{\mathrm{avg}}(\iota d) = p_{\mathrm{avg}}(d)$, cancelling antipodal Bloch vectors identically. For~(3), multiplicativity of $\varphi$ on coprime pairs $(d, N/d)$ makes $\varphi(d)\varphi(N/d) = \varphi(N)$ independent of $d$, while on $D^\circ(30)$ with consecutive half-selection $\{0, 1, 2\}$ the $J$-twist reduces $\tfrac12\mathcal{E}_1$ to a $3$-site Dirichlet path Laplacian whose lowest eigenvalue is $2 - \sqrt{2} < 1$.
+\end{proof}
+
+Two native structures from this section now carry us directly into Section~\ref{sec:modular-lattices}. First, taking the projective modular group $\mathrm{PSL}_2(\ZZ) \cong C_2 * C_3$ (whose mod-$2$ quotient $\mathrm{PSL}_2(\FF_2) \cong S_3$ permutes a three-point clock) and its double cover $\SL_2(\ZZ) \cong C_4 *_{C_2} C_6$ gives the integer span $(\Mat_2(\ZZ), \det) \cong U_1 \oplus U_2$, realising the split $(2,2)$ real form of Figure~\ref{fig:founding-and-real-forms}. Second, the first circular divisor complex $D^\circ(30) \simeq S^1$ at $N = 30 = 2 \cdot 3 \cdot 5$ turns out to be the \emph{unique} composite modulus satisfying first-return symmetry, positivity, and unimodularity---and its pairing lands directly on $E_8$.

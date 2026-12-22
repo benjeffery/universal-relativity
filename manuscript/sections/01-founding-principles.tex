@@ -1,0 +1,167 @@
+\section{Founding principles}
+\label{sec:founding-principles}
+
+Before introducing any manifold, Lie algebra, or coordinate chart, it is worth isolating the three minimal structural constraints that drive the rest of this paper. If one begins with the unit circle $\{z \in \CC : |z| = 1\}$ equipped with its standard coordinates, one has already smuggled in an origin ($z = 1$), a unit radius, and a preferred multiplication. Conversely, if one allows only bijective symmetries on a bare set, nothing can fold multiple sheets onto a base or distinguish an upstairs history from a downstairs observation.
+
+This section states the three founding principles---non-invertibility downstairs, absence of a distinguished origin, infinity, or scale, and an inviolate boundary inside self-contained pair comparisons---in purely set-theoretic and group-theoretic terms, proves their immediate consequences, and tests each rule against a concrete negative control. In Section~\ref{sec:singular-founder} we will instantiate all three principles simultaneously inside one mark-free, scale-free projective space $\PP(\fraksl_2(\RR))$.
+
+\begin{convention}[Global notation]
+\label{conv:global}
+Throughout this paper we write $\NN_+ = \{1, 2, 3, \dots\}$ for the multiplicative monoid of positive integers, $\ii = \sqrt{-1}$ for the imaginary unit (reserving $\iota$ for the complement involution $\iota(d) = N/d$ on divisor posets in Section~\ref{sec:covers-solenoid}), and $\Mat_2(R)$ for $2 \times 2$ matrices over a ring $R$. To prevent clashes across sections, $\calM^\circ$ denotes the open M\"obius interior inside $\PP(\fraksl_2(\RR))$, $\mathbf{M}_n$ the cyclic monoid $\mu_n \cup \{0\}$ of Section~\ref{sec:arithmetic-modular}, and $M_{2,11}$ the integral Alexander module of $T(2,11)$ in Section~\ref{sec:frobenius-knots}. When even indefinite lattices enter in Section~\ref{sec:modular-lattices}, we follow Borcherds's signature convention $\II_{2,26} = (-\Lambda_{24}) \oplus U_1 \oplus U_2$: norm-$2$ roots of a rooted positive-definite lattice $L$ acquire norm $-2$ in $-L$ (while $\Lambda_{24}$ itself is rootless, with norm-$(-2)$ Conway roots living in the hyperbolic extension). Globally this negates the positive-definite convention of the Lean lattice certificates ($\langle \cdot, \cdot \rangle_{\mathrm{TeX}} = -\texttt{hypPair}$).
+\end{convention}
+
+\subsection{Principle~I: Non-invertibility downstairs}
+\label{sec:principle-I}
+
+An invertible self-map of a set $X$ merely relabels its points; it cannot produce a genuine covering projection in which distinct upstairs sheets collapse to a single downstairs image. The simplest multiplicative structure that forces sheet collapse downstairs is a surjective action of $\NN_+$ that fails to be injective at every nontrivial degree.
+
+\begin{definition}[Non-invertible cover action]
+\label{def:non-invertible-cover}
+A \emph{non-invertible cover action} on a set $X$ is a map $\alpha : \NN_+ \times X \to X$, written $\alpha_n(x)$, such that:
+\begin{enumerate}
+  \item $\alpha_1(x) = x$ for all $x \in X$;
+  \item $\alpha_m(\alpha_n(x)) = \alpha_{mn}(x)$ for all $m, n \in \NN_+$ and $x \in X$;
+  \item $\alpha_n : X \to X$ is surjective for every $n \in \NN_+$; and
+  \item $\alpha_n : X \to X$ is not injective for any $n \ge 2$.
+\end{enumerate}
+\leanrefs{\leanref{Principles/FoundingPrinciples.lean}{NonInvertibleCoverAction}}
+\end{definition}
+
+The point of keeping surjectivity and non-injectivity separate is that together they immediately force the underlying carrier to be infinite and rule out any single-valued downstairs inverse.
+
+\begin{proposition}[Downstairs non-invertibility and forced infinitude]
+\label{prop:downstairs-noninvertibility}
+Let $\alpha$ be a non-invertible cover action on a set $X$.
+\begin{enumerate}
+  \item For every $n \ge 2$, the map $\alpha_n$ is not bijective and admits no left inverse $s : X \to X$ satisfying $s \circ \alpha_n = \id_X$.
+  \item The set $X$ is infinite.
+\end{enumerate}
+\leanrefs{\leanref{Principles/FoundingPrinciples.lean}{not\_bijective\_of\_nonInjective\_cover}, \leanref{Principles/FoundingPrinciples.lean}{no\_left\_inverse\_of\_nonInjective\_cover}, \leanref{Principles/FoundingPrinciples.lean}{infinite\_of\_nonInvertible\_cover}}
+\end{proposition}
+
+\begin{proof}
+For (1), a bijection or a map with a left inverse $s$ (since $s(\alpha_n(x)) = x$) must be injective, contradicting axiom~(4) for $n \ge 2$. For (2), if $X$ were finite, then every surjective self-map $X \to X$ would be injective by the pigeonhole principle; applying this to $\alpha_2$ contradicts axiom~(4).
+\end{proof}
+
+\begin{example}[Controls for Definition~\ref{def:non-invertible-cover}]
+\label{ex:cover-controls}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Negative control.} On any set $X$, the trivial action $\alpha_n = \id_X$ satisfies axioms (1)--(3) of Definition~\ref{def:non-invertible-cover} yet violates axiom~(4) at $n = 2$ (\leanref{Principles/FoundingPrinciples.lean}{identity\_action\_not\_nonInvertible}).
+  \item \emph{Positive witness.} On the unit circle $S^1 = \{z \in \CC : |z| = 1\}$, the power maps $p_n(z) = z^n$ satisfy Definition~\ref{def:non-invertible-cover} (\leanref{Principles/FoundingPrinciples.lean}{circlePowerCoverAction}). Indeed, $p_1 = \id_{S^1}$ and $p_m(p_n(z)) = z^{mn} = p_{mn}(z)$; every $w \in S^1$ has the $n$-th root $\ee^{\ii \arg(w)/n} \in S^1$, so $p_n$ is surjective; and for every $n \ge 2$ the primitive root $\zeta_n = \ee^{2\pi\ii/n}$ satisfies $\zeta_n \ne 1$ while $p_n(\zeta_n) = 1 = p_n(1)$, so $p_n$ is not injective.
+\end{enumerate}
+\end{example}
+
+Whenever two levels of a covering tower are compared along a divisibility relation $d \mid m$, the step between them either collapses to the identity or exposes a genuine non-invertible cover.
+
+\begin{proposition}[Terminating versus proper-quotient divisor dichotomy]
+\label{prop:divisor-dichotomy}
+Let $d, m \in \NN_+$ satisfy $d \mid m$. Then precisely one of the following mutually exclusive cases occurs:
+\begin{enumerate}
+  \item \emph{Terminating:} $m = d$, and for any non-invertible cover action $\alpha$ on $X$ the quotient step is the bijection $\alpha_1 = \id_X$.
+  \item \emph{Proper quotient step:} $m = dk$ for a unique integer $k \ge 2$, and $\alpha_m = \alpha_d \circ \alpha_k$ factors through a surjective, non-bijective map $\alpha_k$.
+\end{enumerate}
+\leanrefs{\leanref{Principles/FoundingPrinciples.lean}{terminating\_or\_unramified\_of\_dvd}, \leanref{Principles/FoundingPrinciples.lean}{terminating\_not\_unramified}, \leanref{Principles/FoundingPrinciples.lean}{cover\_step\_dichotomy}}
+\end{proposition}
+
+\begin{proof}
+Write $m = dk$ with $k \in \NN_+$ (unique by cancellation $dk = dk' \implies k = k'$ in $\NN_+$). Either $k = 1$ (giving $m = d$) or $k \ge 2$. These two cases are mutually exclusive because $m = d = dk$ implies $k = 1$. When $k = 1$, $\alpha_1 = \id_X$ is bijective; when $k \ge 2$, $\alpha_m = \alpha_d \circ \alpha_k$ by multiplicativity, and $\alpha_k$ is surjective by axiom~(3) and non-bijective by Proposition~\ref{prop:downstairs-noninvertibility}(1).
+\end{proof}
+
+\begin{remark}
+\label{rem:upstairs-reversibility}
+Non-invertibility is strictly a downstairs phenomenon. In Section~\ref{sec:covers-solenoid} we pass to the projective limit $\Sigma = \varprojlim S^1$, where keeping the entire compatible history of lifts turns the covering maps $p_n$ into genuine bijections upstairs while preserving their non-invertible collapse on every finite quotient.
+\end{remark}
+
+\subsection{Principle~II: No distinguished origin, infinity, or scale}
+\label{sec:principle-II}
+
+Example~\ref{ex:cover-controls}(2) shows that the circle $S^1$ admits a non-invertible cover action $p_n(z) = z^n$. However, writing $z \mapsto z^n$ quietly picks out $1 \in S^1$ as a distinguished origin: rotating the circle does not commute with $p_n$ for any $n \ge 2$. In fact, demanding equivariance under bare circle rotations kills every higher-degree map at once.
+
+\begin{proposition}[Rigidity of rotation-equivariant circle maps]
+\label{prop:rotation-rigidity}
+Write $R_u(z) = uz$ for rigid rotation of $S^1$ by $u \in S^1$.
+\begin{enumerate}
+  \item Every map $q : S^1 \to S^1$ satisfying $q(R_u(z)) = R_u(q(z))$ for all $u, z \in S^1$ is a rigid degree-$1$ rotation: $q(z) = q(1)\,z$ for all $z \in S^1$. In particular, $q$ is bijective.
+  \item While $p_1 = \id_{S^1}$ is rotation-equivariant, no power map $p_n(z) = z^n$ with $n \ge 2$ is rotation-equivariant.
+\end{enumerate}
+\leanrefs{\leanref{Principles/FoundingPrinciples.lean}{rotation\_equivariant\_eq\_degree\_one}, \leanref{Principles/FoundingPrinciples.lean}{rotation\_equivariant\_bijective}, \leanref{Principles/FoundingPrinciples.lean}{power\_map\_not\_rotation\_equivariant}}
+\end{proposition}
+
+\begin{proof}
+For (1), evaluating $q(uz) = u\,q(z)$ at $z = 1$ gives $q(u) = u\,q(1) = q(1)\,u$ for every $u \in S^1$. Multiplication by $q(1)^{-1} \in S^1$ is a two-sided inverse, so $q$ is bijective.
+
+For (2), if $p_n$ ($n \ge 2$) were rotation-equivariant, part~(1) would give $u^n = p_n(u) = p_n(1)\,u = u$, and cancelling $u \ne 0$ would yield $u^{n-1} = 1$ for every $u \in S^1$. Take $u = \zeta_n = \ee^{2\pi\ii/n}$. If $\zeta_n^{n-1} = 1$, then $1 = \zeta_n^n = \zeta_n^{n-1}\zeta_n = \zeta_n$, which is impossible since $n \ge 2$ (\leanref{Principles/FoundingPrinciples.lean}{exists\_unit\_complex\_pow\_pred\_ne\_one}).
+\end{proof}
+
+The lesson of Proposition~\ref{prop:rotation-rigidity} is structural rather than technical: a non-invertible cover cannot be a single map commuting with the full regular rotation action on $S^1$. Instead, the symmetry group must act on the \emph{family} of covers (as $\PGL_2(\RR)$ will do on $C_0$ in Section~\ref{sec:singular-founder}).
+
+Before introducing that projective action, we record what it means purely group-theoretically for a space to carry neither a distinguished origin nor a fixed two-point scale. A fixed-point-free involution---such as Boolean negation $b \mapsto \neg b$ on a two-element set or the antipodal map $z \mapsto -z$ on $S^1$---already rules out any fixed origin (\leanref{Principles/FoundingPrinciples.lean}{free\_involution\_no\_fixed\_point}, \leanref{Principles/FoundingPrinciples.lean}{bool\_not\_fixed\_empty}, \leanref{Principles/FoundingPrinciples.lean}{antipodal\_no\_fixed\_point}), yet a rigid metric circle still assigns an invariant distance to any pair of distinct points. Eliminating both origin and scale requires two conditions.
+
+\begin{definition}[No distinguished origin or scale]
+\label{def:no-origin-or-scale}
+An action of a group $G$ on a set $X$ has \emph{no distinguished origin or scale} if:
+\begin{enumerate}
+  \item $G$ acts $2$-transitively on $X$: for any $a, b, c, d \in X$ with $a \ne b$ and $c \ne d$, there exists $g \in G$ such that $g \cdot a = c$ and $g \cdot b = d$; and
+  \item every two-point stabiliser acts nontrivially: for any $a, b \in X$ with $a \ne b$, there exist $g \in G$ and $c \in X$ such that $g \cdot a = a$, $g \cdot b = b$, and $g \cdot c \ne c$.
+\end{enumerate}
+\leanrefs{\leanref{Principles/FoundingPrinciples.lean}{NoDistinguishedOriginOrScale}}
+\end{definition}
+
+Condition~(1) says that no point---in particular, no point at infinity---and no ordered pair of distinct points is special; an observer may mark only a \emph{relative} infinity. Condition~(2) says that even after choosing two distinct reference points (for instance $0$ and $\infty$), there remain symmetries fixing both while rescaling the rest of the space.
+
+\begin{proposition}[Consequences and finite controls for Principle~II]
+\label{prop:no-origin-or-scale}
+Let a group $G$ act on a set $X$ with $|X| \ge 2$ and no distinguished origin or scale.
+\begin{enumerate}
+  \item No point $x \in X$ is fixed by all of $G$.
+  \item For every pair of distinct points $a, b \in X$, there exists a third point $c \in X$ distinct from both $a$ and $b$; in particular $|X| \ge 3$.
+  \item \emph{Positive and negative controls.} The symmetric group $S_4$ acting on a four-element set satisfies Definition~\ref{def:no-origin-or-scale}, whereas $S_2$ acting on a two-element set is $2$-transitive yet admits no action with no distinguished origin or scale.
+\end{enumerate}
+\leanrefs{\leanref{Principles/FoundingPrinciples.lean}{no\_global\_fixed\_point\_of\_two\_transitive}, \leanref{Principles/FoundingPrinciples.lean}{exists\_third\_point\_of\_no\_scale}, \leanref{Principles/FoundingPrinciples.lean}{perm\_fin4\_no\_origin\_or\_scale}, \leanref{Principles/FoundingPrinciples.lean}{perm\_bool\_not\_no\_origin\_or\_scale}}
+\end{proposition}
+
+\begin{proof}
+For (1), given $x \in X$ pick any $y \in X$ with $y \ne x$ (possible since $|X| \ge 2$). By $2$-transitivity there exists $g \in G$ with $g \cdot x = y \ne x$, so $x$ is not a global fixed point.
+
+For (2), given $a \ne b$, condition~(2) supplies $g \in G$ and $c \in X$ with $g \cdot a = a$, $g \cdot b = b$, and $g \cdot c \ne c$. Hence $c \ne a$ and $c \ne b$.
+
+For (3), $S_4$ is $2$-transitive on $\{0, 1, 2, 3\}$, and for any distinct $a, b$ the transposition swapping the remaining two elements fixes $a$ and $b$ while moving a third point. On a two-element set, part~(2) fails immediately because no third distinct element exists.
+\end{proof}
+
+\begin{remark}
+\label{rem:projective-foreshadow}
+Principles~I--III at the set-theoretic level admit countable models (such as $\QQ/\ZZ$ with multiplication by $n$), so they do not uniquely force the real continuum on their own. In Section~\ref{sec:singular-founder} we exhibit their real projective realisation: $\PGL_2(\RR)$ acting on $C_0 \cong \RR\PP^1$ satisfies Definition~\ref{def:no-origin-or-scale} with room to spare (it is sharply $3$-transitive, and fixing any two points leaves the one-parameter dilation group moving every third point). Complexification extends this symmetry to $\PGL_2(\CC)$ on $\CC\PP^1$, removing complex scale as well; Section~\ref{sec:julia-circle} will show that non-invertible scaled covers $w \mapsto cw^n$ ($n \ge 2$) then spontaneously select a unique covariant circle radius without fixing any external ruler. Equally, once finite covers are adjoined in Section~\ref{sec:covers-solenoid}, the absence of a distinguished infinity acts across places as well as across points: keeping only the archimedean valuation $|\cdot|_\infty$ secretly privileges $\infty$ over the finite primes $p$, whereas retaining every finite place enforces the all-places product formula $\prod_v |x|_v = 1$ (controlling archimedean covolume collapse whenever the finite-place height is bounded, Section~\ref{sec:all-places-chamber}).
+\end{remark}
+
+\subsection{Principle~III: The inviolate circle and pair comparison}
+\label{sec:principle-III}
+
+Without an ambient space or an external ruler, the only internal measurements available on a bare space $X$ are comparisons between pairs of points of $X$. Forming the ordered product $X \times X$ introduces an arbitrary distinction between first and second entries whenever the two points are distinct. Quotienting by the swap $(x, y) \sim (y, x)$ removes that label and passes to the symmetric square
+\[
+  \Sym^2(X) = (X \times X) / \{(x, y) \sim (y, x)\},
+\]
+whose elements we write as unordered pairs $\{x, y\}$. The original space $X$ embeds canonically along the diagonal $\Delta_X : X \hookrightarrow \Sym^2(X)$, $\Delta_X(x) = \{x, x\}$, and every permutation $\sigma \in \Sym(X)$ acts functorially on $\Sym^2(X)$ by $\Sym^2(\sigma)(\{x, y\}) = \{\sigma(x), \sigma(y)\}$ (\leanref{Principles/FoundingPrinciples.lean}{UnorderedPair}, \leanref{Principles/FoundingPrinciples.lean}{diagEmbed}, \leanref{Principles/FoundingPrinciples.lean}{sym2\_perm\_functorial}).
+
+\begin{proposition}[Inviolate diagonal and ordered-fibre dichotomy]
+\label{prop:inviolate-diagonal}
+Let $X$ be any set and let $\pi : X \times X \to \Sym^2(X)$ be the quotient map $(x, y) \mapsto \{x, y\}$.
+\begin{enumerate}
+  \item \emph{Equivariance and stratum preservation.} The diagonal embedding $\Delta_X$ is $\Sym(X)$-equivariant, $\{x, y\} \in \Delta_X(X)$ if and only if $x = y$, and every $\sigma \in \Sym(X)$ preserves both the diagonal $\Delta_X(X)$ and its complement $\Sym^2(X) \setminus \Delta_X(X)$. In particular, no permutation of $X$ sends a diagonal point into the distinct-pair interior or vice versa.
+  \item \emph{Fibre dichotomy.} For every $\{x, y\} \in \Sym^2(X)$, the ordered-pair fibre $\pi^{-1}(\{x, y\})$ is the singleton $\{(x, x)\}$ when $x = y$, and the two-element swap orbit $\{(x, y), (y, x)\}$ when $x \ne y$.
+\end{enumerate}
+\leanrefs{\leanref{Principles/FoundingPrinciples.lean}{diagEmbed\_equivariant}, \leanref{Principles/FoundingPrinciples.lean}{distinct\_pair\_not\_on\_diag}, \leanref{Principles/FoundingPrinciples.lean}{sym2\_perm\_preserves\_diag\_and\_interior}, \leanref{Principles/FoundingPrinciples.lean}{no\_perm\_maps\_diag\_to\_interior}, \leanref{Principles/FoundingPrinciples.lean}{pair\_fiber\_dichotomy}}
+\end{proposition}
+
+\begin{proof}
+For (1), $\Sym^2(\sigma)(\Delta_X(x)) = \{\sigma(x), \sigma(x)\} = \Delta_X(\sigma(x))$ directly from the definitions. An unordered pair $\{x, y\}$ equals $\{z, z\}$ for some $z \in X$ if and only if $x = z = y$, i.e.\ $x = y$. Because every $\sigma \in \Sym(X)$ is injective, $\sigma(x) = \sigma(y)$ holds if and only if $x = y$, so $\Sym^2(\sigma)$ maps $\Delta_X(X)$ onto itself and $\Sym^2(X) \setminus \Delta_X(X)$ onto itself.
+
+For (2), $\{p_1, p_2\} = \{x, y\}$ holds if and only if $(p_1, p_2) = (x, y)$ or $(p_1, p_2) = (y, x)$, which collapses to the singleton $\{(x, x)\}$ when $x = y$ and gives two distinct ordered pairs when $x \ne y$.
+\end{proof}
+
+\begin{remark}[From $\Sym^2(X)$ to the M\"obius band]
+\label{rem:sym2-mobius}
+When $X$ is a topological circle $S^1$, Morton~\cite{67MorSymmetW9U} proved that $\Sym^2(S^1)$ is homeomorphic to the closed M\"obius band, with the diagonal $\Delta_{S^1}(S^1)$ as its boundary circle winding twice round the core of antipodal pairs. Proposition~\ref{prop:inviolate-diagonal} captures the permutation-level skeleton of that geometry: every bijection preserves both the boundary copy of $X$ (fibre size $1$) and the interior of distinct pairs (fibre size $2$). By contrast, a non-injective cover $\alpha_n$ ($n \ge 2$) keeps the diagonal forward-invariant while mapping distinct points in the same fibre onto the diagonal (for example $p_2(\{1, -1\}) = \{1, 1\}$), an off-diagonal collision whose upstairs sheet information is recovered in Section~\ref{sec:covers-solenoid}.
+\end{remark}
+
+We now exhibit the real projective space $\PP(\fraksl_2(\RR))$ in which Principles~I, II, and~III live together---carrying the circle $C_0$, its open M\"obius interior $\calM^\circ$, and its elliptic complex-structure disk $D^2$ as its three invariant strata.

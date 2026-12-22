@@ -1,0 +1,74 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.96]
+  % ---- Left panel: P(sl_2(R)) = M^o u C_0 u D^2 and crossing chords ----
+  \begin{scope}[shift={(-4.1,0)}]
+    % Ambient exterior M^o (hyperbolic, det < 0)
+    \fill[TintNavy, rounded corners=6pt] (-2.75,-2.35) rectangle (2.75,2.45);
+    \draw[RuleGray, rounded corners=6pt, line width=0.5pt] (-2.75,-2.35) rectangle (2.75,2.45);
+    \node[font=\footnotesize\bfseries, text=AccentNavy, anchor=north west] at (-2.58,2.32) {$\PP(\fraksl_2(\RR))$};
+    \node[font=\scriptsize, text=InkMuted, anchor=north east] at (2.58,2.30) {$\calM^\circ$ ($\det < 0$)};
+
+    % Elliptic disk D^2 (det > 0)
+    \fill[TintTeal] (0,-0.05) circle (1.45);
+    \draw[AccentNavy, line width=1.15pt] (0,-0.05) circle (1.45);
+    \node[font=\scriptsize, text=AccentTeal] at (0.60,-0.58) {$D^2 \simeq \HH^+$};
+    \node[font=\scriptsize, text=InkMuted] at (0.60,-0.86) {$(\det > 0)$};
+    \node[font=\scriptsize\bfseries, text=AccentNavy, anchor=east] at (-1.35,1.28) {$C_0$};
+    \node[font=\scriptsize, text=InkMuted, anchor=east] at (-1.42,0.98) {$(\det = 0)$};
+
+    % Four boundary points on C_0: 0 (bottom), inf (top), 1 (right), -1 (left)
+    \coordinate (pInf) at (0, 1.40);
+    \coordinate (pZero) at (0, -1.50);
+    \coordinate (pOne) at (1.45, -0.05);
+    \coordinate (pNeg) at (-1.45, -0.05);
+    \coordinate (pCentre) at (0, -0.05);
+
+    % Crossing chords A_1 = {0, inf} and A_2 = {1, -1}
+    \draw[AccentBurgundy, line width=0.95pt] (pInf) -- (pZero);
+    \draw[AccentOchre, line width=0.95pt] (pNeg) -- (pOne);
+
+    % Points
+    \foreach \pt/\lbl/\pos in {pInf/$\infty$/above, pZero/$0$/below, pOne/$1$/right, pNeg/$-1$/left} {
+      \fill[AccentNavy] (\pt) circle (2.0pt);
+      \node[font=\scriptsize, text=InkDark, \pos=2pt] at (\pt) {\lbl};
+    }
+
+    % Shared elliptic centre [A_1, A_2] -> i
+    \fill[AccentTeal] (pCentre) circle (2.7pt);
+    \draw[white, line width=0.5pt] (pCentre) circle (2.7pt);
+    \node[font=\scriptsize, text=AccentTeal, fill=TintTeal, inner sep=1pt, anchor=south west]
+      at (0.08,0.08) {$[A_1,A_2] \mapsto \ii$};
+
+    % Chord labels
+    \node[font=\scriptsize, text=AccentBurgundy, anchor=east] at (-0.06,0.70) {$A_1$};
+    \node[font=\scriptsize, text=AccentOchre, anchor=south] at (-0.75,-0.02) {$A_2$};
+
+    \node[font=\footnotesize, text=InkMuted] at (0,-2.70) {(a) Real founding space and crossing chords};
+  \end{scope}
+
+  % ---- Right panel: Real-form bifurcation diamond inside (M_2(C), det) ----
+  \begin{scope}[shift={(3.95,0)}]
+    \node[cp-node, minimum width=3.4cm] (M2C) at (0,1.72)
+      {$(\Mat_2(\CC), \det)$\\[-1pt]\scriptsize complexification};
+
+    \node[cp-highlight, inner sep=5pt] (Herm) at (-2.08,0.0)
+      {$\Herm_2(\CC)$\\[-1pt]\scriptsize sig.\ $(1,3)$: $B^3 \sqcup S^2 \sqcup (\mathrm{dS}_3/\{\pm 1\})$};
+
+    \node[cp-node, inner sep=5pt] (M2R) at (2.18,0.0)
+      {$\Mat_2(\RR)$\\[-1pt]\scriptsize sig.\ $(2,2)$: modular base};
+
+    \node[cp-node, draw=AccentOchre, fill=TintBurgundy!45, minimum width=3.6cm] (Sym2R) at (0,-1.72)
+      {$\Sym_2(\RR) = \Herm_2(\CC) \cap \Mat_2(\RR)$\\[-1pt]\scriptsize sig.\ $(1,2)$ real slice ($y = 0$)};
+
+    \draw[cp-arrow] (Herm.north) -- (M2C.south west);
+    \draw[cp-arrow] (M2R.north) -- (M2C.south east);
+    \draw[cp-arrow] (Sym2R.north west) -- (Herm.south);
+    \draw[cp-arrow] (Sym2R.north east) -- (M2R.south);
+
+    \node[font=\footnotesize, text=InkMuted] at (0,-2.70) {(b) Real-form bifurcation inside $\Mat_2(\CC)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the singular founding space $\PP(\fraksl_2(\RR)) = \calM^\circ \sqcup C_0 \sqcup D^2$; the Lie bracket of the crossing chords $A_1 = P(0,\infty)$ and $A_2 = P(1,-1)$ lands in $D^2$ at the elliptic complex structure $\ii \in \HH^+$. Right: inside $(\Mat_2(\CC), \det)$, the Lorentzian frame space $\Herm_2(\CC)$ of signature $(1,3)$ and the split $(2,2)$ modular space $\Mat_2(\RR)$ are distinct real forms meeting along the real $(1,2)$ slice $\Sym_2(\RR)$.}
+\label{fig:founding-and-real-forms}
+\end{figure}

@@ -1,0 +1,451 @@
+\section[The all-places resonance chamber]{The all-places resonance chamber: transfer spectra, adelic anti-collapse, and non-commuting KMS dynamics}
+\label{sec:all-places-chamber}
+
+Section~\ref{sec:wigner-nobservers} closed with a sharp warning: over the complex disc $\mathbb{D}$ alone, the $\PSU(1,1)$-invariant $n$-observer covolume $\det \widehat{S}_n = \prod_{i < j} r^2(a_i, a_j)$ can collapse continuously toward $0$ whenever two observers approach each other. That collapse is a symptom of retaining only the archimedean valuation $|\cdot|_\infty$ and discarding every finite prime $p$ (breaking the symmetry of Principle~II across places). Equally, Section~\ref{sec:arithmetic-modular} showed that diagonal pinching kills modular flow, leaving open what algebraic structure is required to generate non-zero connected thermal correlations and continuous time evolution without smuggling in external Hamiltonians.
+
+Three linked theorems resolve these questions inside the full all-places resonance chamber. First, Lagrange interpolation converts the $k + 1$ preimage weights of a degree-$(k+1)$ Blaschke cover $F_{q,k}(w) = w(w^k - q)/(1 - q w^k)$ into an exact finite-dimensional transfer spectrum on $\mathrm{span}\{1, w, \dots, w^{k+1}\}$: every low monomial $w^m$ ($1 \le m \le k$) is an eigenmode with eigenvalue $(-q)^m$, degree $k + 1$ introduces the mixing term $(1 - q^2)z$, and on the degree-$2$ $6 \times 6$ transfer matrix any hyperbolic deformation $r \in (0, 1)$ opens a strict gap $1 - r = 2/(\ee^\rho + 1) > 0$ that widens under $k$-fold refinement (Section~\ref{sec:blaschke-transfer-spectrum}). Second, restoring every finite prime via the scalar adelic product formula $|q|\prod_p |q|_p = 1$ converts any finite-place denominator or valuation budget into an explicit positive lower bound on rational and CM-field Cauchy--Blaschke covolumes---with simultaneous unit-disc containment removing external conjugate bounds automatically, contrasted against the $\QQ(\sqrt{2})$ Pell-unit escape control---while the Smith $240$ law ($240 \mid p^4 - 1$) exposes why Toeplitz-Gram compression loses the primes $2, 3, 5$ (Section~\ref{sec:all-places-anticollapse}). Third, extremal KMS restrictions factorise across commuting registers and fixed graded eigenvalue constraints freeze continuous time, whereas moving twists and the arbitrary-rank discrete Heisenberg--Weil seesaw ($c = 1$ uniform duality, $p^{-4}$ residual overlap) generate explicit non-zero connected KMS correlations (Section~\ref{sec:kms-seesaw-dynamics}). Finally, we assemble these pieces together with the unmarked three-point clocks and Steiner's Roman surface into one geometric picture: two three-pointed mirrors inside an all-places resonance chamber (Section~\ref{sec:mirror-resonator-picture}).
+
+\subsection{Exact \texorpdfstring{$k$}{k}-fold Blaschke transfer spectrum and hyperbolic spectral gap}
+\label{sec:blaschke-transfer-spectrum}
+
+Over any field $K$, fix $k \ge 1$, a chamber bias parameter $q \in K$, and a target point $z \in K^\times$. To avoid collision with the unrescaled Blaschke family $B_{r,k}(w) = w(w^k - r^k)/(1 - r^k w^k)$ of Section~\ref{sec:blaschke-clock}, write
+\[
+  F_{q, k}(w) = \frac{w(w^k - q)}{1 - q w^k} \qquad \bigl(\text{so } B_{r, k} = F_{r^k, k}\bigr).
+\]
+The preimages $w \in K$ solving $F_{q,k}(w) = z$ (with $1 - q w^k \ne 0$) are the roots of the monic polynomial
+\[
+  P_{k, q, z}(w) = w^{k+1} + q z w^k - q w - z.
+\]
+Whenever $P_{k,q,z}$ has $k + 1$ pairwise distinct roots $w_0, \dots, w_k \in K$ with $1 - q w_i^k \ne 0$ (which automatically ensures $F'_{q,k}(w_i) = P'_{k,q,z}(w_i)/(1 - q w_i^k) \ne 0$), set $P'(w_i) = \prod_{j \ne i}(w_i - w_j)$ and define the Euler--Lagrange divided-difference sums $S_j = \sum_{i=0}^k w_i^j / P'(w_i)$ ($j \in \NN$) and $S_{-1} = \sum_{i=0}^k w_i^{-1} / P'(w_i)$. Summing over the $k + 1$ preimages weighted by the exact Blaschke Jacobian defines the finite-dimensional $k$-fold transfer operator on the monomial subspace $\mathrm{span}\{1, w, \dots, w^{k+1}\}$:
+\[
+  (\calL_{q, k} w^m)(z) = \sum_{i = 0}^k \frac{z}{w_i F'_{q,k}(w_i)}\,w_i^m.
+\]
+
+\begin{theorem}[Euler--Lagrange recurrence, $k$-fold Blaschke transfer action, and hyperbolic spectral gap]
+\label{thm:kfold-blaschke-transfer}
+Let $K$ be any field, $k \ge 1$, $q \in K$, $z \in K^\times$, and let $w_0, \dots, w_k \in K$ be $k + 1$ pairwise distinct roots of $P_{k,q,z}$ with $1 - q w_i^k \ne 0$.
+\begin{enumerate}
+  \item \emph{Euler--Lagrange divided-difference recurrence.} Every root satisfies $w_i \ne 0$, $S_j = 0$ for all $0 \le j < k$, $S_k = 1$, and $S_{-1} = z^{-1}$. For every $t \ge 1$, the divided-difference sums obey the linear recurrence
+  \[
+    S_{k+t} + q z S_{k+t-1} - q S_t - z S_{t-1} = 0,
+  \]
+  giving the exact closed form $S_{k+t} = (-qz)^t$ for all $1 \le t < k$ and the boundary value $S_{2k} = (-qz)^k + q$.
+  \item \emph{Exact transfer action on $\mathrm{span}\{1, w, \dots, w^{k+1}\}$.} On every monomial $w^m$ with $0 \le m \le k + 1$,
+  \[
+    (\calL_{q, k} 1)(z) = 1, \qquad
+    (\calL_{q, k} w^m)(z) = (-q)^m z^m \quad (1 \le m \le k),
+  \]
+  \[
+    (\calL_{q, k} w^{k+1})(z) = (1 - q^2)\,z + (-q)^{k+1} z^{k+1}.
+  \]
+  In particular, along the $k$-fold refinement transport square $q = r^k$ of Theorem~\ref{thm:blaschke-clock} ($F_{r^k, k} = B_{r, k}$), $(\calL_{r^k, k} w^k)(z) = (-1)^k r^{k^2} z^k$.
+  \item \emph{Flat-clock and concrete $k = 2$ controls.} At $q = 0$, every mode $1 \le m \le k$ vanishes identically and $(\calL_{0, k} w^{k+1})(z) = z$. Over $\CC$ at $k = 2$, $q = 1/2$, $z = 1$, three explicit distinct roots of $P_{2, 1/2, 1}$ witness $(\calL_{1/2, 2} w)(1) = -1/2 \ne 0$.
+  \item \emph{Degree-$2$ $6 \times 6$ transfer matrix, hyperbolic gap, and $k$-fold gap opening.} On the $6$-dimensional basis $\{1, z, \dots, z^5\}$ for the degree-$2$ Blaschke cover $F_{r, 1}(w) = w(w - r)/(1 - rw)$, the upper-triangular transfer matrix $T_6(r)$ (matching the Vieta residue action on columns $0, 1, 2, 3$) has exact characteristic polynomial
+  \[
+    \det\bigl(x I_6 - T_6(r)\bigr) = (x - 1)(x + r)(x - r^2)(x + r^3)(x - r^4)(x + r^5),
+  \]
+  collapsing at the flat-clock control $r = 0$ to the nilpotent polynomial $x^5(x - 1)$. For every hyperbolic distance $\rho > 0$ with $r = (\ee^\rho - 1)/(\ee^\rho + 1)$, one has $0 < r < 1$ and the exact spectral gap $1 - r = 2/(\ee^\rho + 1) > 0$; under $k$-fold refinement ($k \ge 2$), the gap strictly widens:
+  \[
+    0 < 1 - r^k < 1 - r^{k^2}.
+  \]
+\end{enumerate}
+\leanrefs{\leanref{FoundingObject/KFoldBlaschkeTransferSpectrum.lean}{eulerSum\_lt\_eq\_zero}, \leanref{FoundingObject/KFoldBlaschkeTransferSpectrum.lean}{eulerSum\_eq\_one}, \leanref{FoundingObject/KFoldBlaschkeTransferSpectrum.lean}{eulerSum\_neg\_one}, \leanref{FoundingObject/KFoldBlaschkeTransferSpectrum.lean}{eulerSum\_recurrence}, \leanref{FoundingObject/KFoldBlaschkeTransferSpectrum.lean}{eulerSum\_pow\_closed\_form}, \leanref{FoundingObject/KFoldBlaschkeTransferSpectrum.lean}{eulerSum\_2k\_exact}, \leanref{FoundingObject/KFoldBlaschkeTransferSpectrum.lean}{transferK\_weight\_eq}, \leanref{FoundingObject/KFoldBlaschkeTransferSpectrum.lean}{transferK\_zero}, \leanref{FoundingObject/KFoldBlaschkeTransferSpectrum.lean}{transferK\_eigenmode}, \leanref{FoundingObject/KFoldBlaschkeTransferSpectrum.lean}{transferK\_k\_intertwine}, \leanref{FoundingObject/KFoldBlaschkeTransferSpectrum.lean}{transferK\_k\_plus\_one}, \leanref{FoundingObject/KFoldBlaschkeTransferSpectrum.lean}{transferK\_flat\_eigenmode}, \leanref{FoundingObject/KFoldBlaschkeTransferSpectrum.lean}{transferK\_k2\_nonzero\_witness}, \leanref{Arithmetic/WeightedPersistence3AdicMarkovAndBlaschkeGap.lean}{transferMat6\_upper\_triangular}, \leanref{Arithmetic/WeightedPersistence3AdicMarkovAndBlaschkeGap.lean}{transferMat6\_det\_charpoly}, \leanref{Arithmetic/WeightedPersistence3AdicMarkovAndBlaschkeGap.lean}{transferMat6\_flat\_clock\_control}, \leanref{Arithmetic/WeightedPersistence3AdicMarkovAndBlaschkeGap.lean}{blaschkeB2\_residue\_weight}, \leanref{Arithmetic/WeightedPersistence3AdicMarkovAndBlaschkeGap.lean}{transferMat6\_columns\_match\_vieta}, \leanref{Arithmetic/WeightedPersistence3AdicMarkovAndBlaschkeGap.lean}{blaschke\_gap\_hyperbolic}, \leanref{Arithmetic/WeightedPersistence3AdicMarkovAndBlaschkeGap.lean}{kfold\_refinement\_gap\_opening}}
+\end{theorem}
+
+\begin{proof}
+Lagrange interpolation writes every polynomial $f$ of degree at most $k$ as $f(X) = \sum_{i=0}^k f(w_i) \prod_{j \ne i}(X - w_j)/P'(w_i)$; comparing leading $X^k$ coefficients for $f(X) = X^j$ yields $S_j = 0$ for $j < k$ and $S_k = 1$, while substituting $X = 0$ into $1 = \sum_i \prod_{j \ne i}(-w_j)/P'(w_i)$ and using $\prod_{j=0}^k (-w_j) = P_{k,q,z}(0) = -z$ gives $S_{-1} = z^{-1}$. Multiplying $P_{k,q,z}(w_i) = 0$ by $w_i^{t-1}/P'(w_i)$ and summing over $i$ yields the recurrence in~(1), which inductively gives $S_{k+t} = (-qz)^t$ for $t < k$ and $S_{2k} = (-qz)^k + q$ at $t = k$. Differentiating $w(w^k - q) = z(1 - q w^k)$ shows $z/(w_i F'_{q,k}(w_i)) = z(1 - q w_i^k)/(w_i P'(w_i))$, so
+\[
+  (\calL_{q, k} w^m)(z) = z(S_{m-1} - q S_{m+k-1}).
+\]
+Substituting $S_{-1} = z^{-1}$, $S_0 = \dots = S_{k-1} = 0$, $S_k = 1$, $S_{k+t} = (-qz)^t$, and $S_{2k} = (-qz)^k + q$ produces every eigenvalue and the mixing term $(1 - q^2)z$ at $m = k + 1$ directly. In~(4), upper-triangularity of $T_6(r)$ reads its characteristic polynomial directly off its diagonal $(1, -r, r^2, -r^3, r^4, -r^5)$, $1 - (\ee^\rho - 1)/(\ee^\rho + 1) = 2/(\ee^\rho + 1) > 0$, and $0 < r < 1$ with $k \ge 2$ gives $k < k^2$, hence $r^{k^2} < r^k$ and $1 - r^k < 1 - r^{k^2}$.
+\end{proof}
+
+\subsection{All-places product formula, Smith \texorpdfstring{$240$}{240} rank collapse, and Cauchy--Blaschke anti-collapse}
+\label{sec:all-places-anticollapse}
+
+For any rational unit $q \in \QQ^\times$, write $\supp(q)$ for the finite set of primes dividing either the reduced numerator or reduced denominator of $q$, and define its archimedean and $p$-adic logarithmic norms by
+\[
+  h_\infty(q) = \log |q|, \qquad h_p(q) = -v_p(q)\log p.
+\]
+Principle~II places the archimedean leaf $\RR$ on equal footing with every finite prime $p$. Across all places simultaneously, those norms obey the exact global balance law~\cite{Weil1967}: without bounding finite-place denominators, rational pairs such as $a_0 = 0, a_1 = 1/N$ still send $\det\widehat{S}_2 = N^{-2} \to 0$ as $N \to \infty$, whereas retaining all finite primes under a fixed finite-place denominator or valuation budget converts that global balance directly into a positive archimedean floor.
+
+\begin{theorem}[All-places product formula and denominator-bounded Cauchy--Blaschke anti-collapse]
+\label{thm:all-places-product-formula}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Scalar adelic product formula and omitted-prime failure.} For every $q \in \QQ^\times$ and every finite set of primes $S \supseteq \supp(q)$,
+  \[
+    h_\infty(q) + \sum_{p \in S} h_p(q) = 0 \qquad\Longleftrightarrow\qquad |q|\prod_{p \in S} p^{-v_p(q)} = 1.
+  \]
+  Omitting even a single prime breaks global balance: at $q = 2$ without $p = 2$, $h_\infty(2) = \log 2 \ne 0$, and at $q = 1/2$ omitting $p = 2$ destroys the height lower bound.
+  \item \emph{Conditional finite-place height floor and rational $n = 2$ Szeg\H{o} bound.} If $v_p(q) \ge -e_p$ for all $p \in S \supseteq \supp(q)$, then $|q| \ge \prod_{p \in S} p^{-e_p}$ (in particular $|q| \ge 1$ whenever $q \in \ZZ \setminus \{0\}$). More generally, for $G_\infty \in \QQ^\times$, $k \ge 0$, and finite-place budget bounds $\sum_{p \in S} e_p \le \delta$ and $\sum_{p \in S} g_p \le g_{\mathrm{tot}}$, local inequalities $h_p(G_\infty) \le 2 e_p + k g_p$ ($p \in S \supseteq \supp(G_\infty)$) force $h_\infty(G_\infty) \ge -2\delta - k g_{\mathrm{tot}}$. For distinct rational points $a_0 = m_0/d, a_1 = m_1/d \in (-1, 1)$ with common denominator $d > 0$ ($|m_0|, |m_1| < d$, hence $d \ge 2$), the $2 \times 2$ Szeg\H{o}--Cauchy determinant obeys the exact denominator-bounded floor
+  \[
+    \det S_2(a_0, a_1) = \frac{(a_0 - a_1)^2}{(1 - a_0^2)(1 - a_1^2)(1 - a_0 a_1)^2} \ge \frac{1}{d^2(d^2 - m_0^2)(d^2 - m_1^2)} > 0.
+  \]
+  \item \emph{Three layers of denominator-bounded algebraic Cauchy--Blaschke anti-collapse.}
+  \begin{itemize}
+    \item \emph{Layer~A (single observer / CM fields $\QQ, \QQ(\ii), \QQ(\omega)$):} For any $q \in \QQ^\times$ with $q > 0$, the product formula alone locks $\prod_{p \in S} p^{v_p(q)} \le q$ with zero external conjugate bounds (witnessed explicitly at $n = 2, 3$ over $\QQ$ and $n = 2$ over $\QQ(\ii), \QQ(\omega)$).
+    \item \emph{Layer~B (multi-observer CM inviolate-disc locking):} Let $f \ge 1$ and $n \ge 2$, and suppose $a_{ij} \in \mathbb{D}$ ($1 \le i \le f$, $1 \le j \le n$) are pairwise distinct for each conjugate embedding $i$. Because every conjugate covolume $v_i = \prod_{j < l} r^2(a_{ij}, a_{il})$ lies strictly in $(0, 1)$, the general conjugate upper bound $B_i$ drops automatically to $B_i = 1$, forcing
+    \[
+      \prod_{i = 1}^f v_i \le v_1 \qquad (\text{strictly when } f \ge 2)
+    \]
+    with no external archimedean bound needed.
+    \item \emph{Layer~C ($\QQ(\sqrt{2})$ Pell-unit negative control):} In $\QQ(\sqrt{2})$, the fundamental unit $u_1 = \sqrt{2} - 1$ and its Galois conjugate $u_2 = -\sqrt{2} - 1$ satisfy $(u_1^m)^2(u_2^m)^2 = 1$ and $h_p(1) = 0$ for every $m \ge 1$ and every prime $p$, yet $0 < (u_1^m)^2 < (1/4)^m$ collapses exponentially precisely because its conjugate $|u_2^m| > 1$ escapes the inviolate disc $\mathbb{D}$.
+  \end{itemize}
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{scalar\_product\_formula}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{abs\_product\_formula}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{omitted\_prime\_negative\_control}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{half\_drop\_prime\_two\_neg\_control}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{gram\_height\_lower\_bound}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{arch\_abs\_ge\_prod\_pow\_neg}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{szegoDet2Q\_div\_lower\_bound}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{layerA\_single\_observer\_anticollapse}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{layerA\_witnesses\_Q\_Qi\_Qw}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{layerB\_cm\_inviolate\_disk\_anticollapse}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{layerC\_pell\_unit\_negative\_control}}
+\end{theorem}
+
+\begin{proof}
+Writing $|q| = \prod_{p \in S} p^{v_p(q)}$ from unique prime factorisation in $\NN_+$ yields~(1) and the lower bound $|q| = \prod_{p \in S} p^{v_p(q)} \ge \prod_{p \in S} p^{-e_p}$ in~(2) immediately, while summing $h_p(G_\infty) \le 2 e_p + k g_p$ over $p \in S$ and using $h_\infty(G_\infty) = -\sum_{p \in S} h_p(G_\infty)$ yields $h_\infty(G_\infty) \ge -2\delta - k g_{\mathrm{tot}}$. Clearing $d$ in $\det S_2(m_0/d, m_1/d)$ gives $d^6(m_0 - m_1)^2 / \bigl((d^2 - m_0^2)(d^2 - m_1^2)(d^2 - m_0 m_1)^2\bigr)$; since $m_0 \ne m_1$ and $|m_0|, |m_1| < d$ force $d \ge 2$ (hence $4 \le d^2$), we have $(m_0 - m_1)^2 \ge 1$ and $0 < d^2 - m_0 m_1 < 2d^2$, so $(d^2 - m_0 m_1)^2 \le 4 d^4 \le d^8$, yielding the stated rational Szeg\H{o} floor. For Layer~B, $|1 - a\bar b|^2 - |a - b|^2 = (1 - |a|^2)(1 - |b|^2) > 0$ traps every $r^2(a_{ij}, a_{il})$ strictly inside $(0, 1)$, so $0 < v_i < 1$ for every $i$, making $\prod_{i=1}^f v_i = v_1 \prod_{i \ge 2} v_i \le v_1$ immediate without auxiliary bounds. For Layer~C, $u_1 u_2 = -1$ gives norm $1$, while $\sqrt{2} > 11/8$ gives $0 < u_1 < 1/2$, hence $u_1^{2m} < (1/4)^m$ and $|u_2^m| = u_1^{-m} > 1$.
+\end{proof}
+
+Layer~B and Layer~C together show why Principles~II and~III reinforce each other: under a finite-place denominator budget, all finite places keep the global norm $\prod_i v_i$ bounded away from $0$, while the inviolate unit disc $\mathbb{D}$ traps every Galois conjugate inside $(0, 1)$ so no hidden conjugate can blow up to pay for an archimedean collapse.
+
+Alongside the magnitude product formula $|q|\prod_p |q|_p = 1$, the same rational arithmetic enforces its exact additive-phase dual $\prod_v \psi_v(x) = 1$, locks coherent $p$-fold refinement isometry uniquely to $\RePart a = 1/2$, and lifts scalar balance to arbitrary multi-observer real-embedding families anchored in $\infty_\RR \cup \{\infty_p\}$.
+
+\begin{theorem}[Adelic phase compatibility, half-density isometry, and all-infinities log-covolume balance]
+\label{thm:adelic-phase-and-balance}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Adelic additive character product formula.} For every $x \in \QQ$ and prime $p$, the B\'ezout-defined $p$-primary fractional part $r_p(x) \in \ZZ[1/p] \cap [0, 1)$ is the unique rational such that $x - r_p(x)$ is $p$-locally integral ($p \nmid \mathrm{den}(x - r_p(x))$). Defining $\psi_\infty(x) = \ee^{-2\pi\ii x}$ and $\psi_p(x) = \ee^{2\pi\ii r_p(x)}$ yields unit-modulus additive homomorphisms trivial on $\ZZ$ and on all primes not dividing $\mathrm{den}(x)$ satisfying
+  \[
+    \psi_\infty(x)\prod_{p \in S} \psi_p(x) = 1 \qquad (S \supseteq \supp(\mathrm{den}(x))),
+  \]
+  paired with omitted-prime ($x = 1/2$, $S = \emptyset$) and archimedean sign-flip ($x = 1/3$) negative controls.
+  \item \emph{Coherent-refinement half-density law.} For every integer $p \ge 2$ and complex exponent $a \in \CC$,
+  \[
+    p\,\bigl|p^{-a}\bigr|^2 = 1 \iff \RePart a = \frac{1}{2},
+  \]
+  with unitary multiplicative residual phase $\ee^{-\ii t \log p}$ and off-critical-line negative control.
+  \item \emph{All-infinities log-covolume balance ($\infty_\RR \cup \{\infty_p\}$).} For any finite family of positive real embeddings $\sigma_1, \dots, \sigma_f > 0$ with rational norm $N = \prod_{i=1}^f \sigma_i \in \QQ^\times$ and any finite prime set $S \supseteq \supp(N)$,
+  \[
+    \sum_{i = 1}^f \log \sigma_i + \sum_{p \in S} h_p(N) = 0,
+  \]
+  specialising to $\QQ, \QQ(\ii), \QQ(\omega)$ ($f = 1$) and $\QQ(\sqrt{2})$ ($f = 2$). Dropping any single non-unit archimedean observer ($\sigma_j \ne 1$) or any single prime $p_0 \mid N$ leaves an exact nonzero residual.
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/AdelicPhaseCompatibility.lean}{padicFracPart\_unique}, \leanref{Arithmetic/AdelicPhaseCompatibility.lean}{archPsi\_add}, \leanref{Arithmetic/AdelicPhaseCompatibility.lean}{padicPsi\_add}, \leanref{Arithmetic/AdelicPhaseCompatibility.lean}{adelic\_phase\_product\_formula}, \leanref{Arithmetic/AdelicPhaseCompatibility.lean}{magnitude\_and\_phase\_product\_formula}, \leanref{Arithmetic/AdelicPhaseCompatibility.lean}{neg\_control\_omitted\_prime\_half}, \leanref{Arithmetic/AdelicPhaseCompatibility.lean}{neg\_control\_wrong\_sign\_third}, \leanref{Arithmetic/AdelicPhaseCompatibility.lean}{half\_density\_iff\_re\_eq\_half}, \leanref{Arithmetic/AdelicPhaseCompatibility.lean}{half\_density\_amplitude\_phase\_split}, \leanref{Arithmetic/AdelicPhaseCompatibility.lean}{unitary\_phase\_mul}, \leanref{Arithmetic/AdelicPhaseCompatibility.lean}{neg\_control\_off\_critical\_line}, \leanref{Arithmetic/AllInfinitiesLogCovolumeBalance.lean}{all\_infinities\_log\_covolume\_balance}, \leanref{Arithmetic/AllInfinitiesLogCovolumeBalance.lean}{all\_infinities\_balance\_f1\_witnesses}, \leanref{Arithmetic/AllInfinitiesLogCovolumeBalance.lean}{all\_infinities\_balance\_sqrt2\_witnesses}, \leanref{Arithmetic/AllInfinitiesLogCovolumeBalance.lean}{drop\_archimedean\_fin\_breaks\_balance}, \leanref{Arithmetic/AllInfinitiesLogCovolumeBalance.lean}{drop\_prime\_place\_breaks\_balance}}
+\end{theorem}
+
+\begin{proof}
+In~(1), by B\'ezout's identity $x - \sum_{p \in S} r_p(x)$ has denominator coprime to every prime dividing $\mathrm{den}(x)$ and therefore lies in $\ZZ$; exponentiating $2\pi\ii\bigl(\sum_{p \in S} r_p(x) - x\bigr) \in 2\pi\ii\ZZ$ gives $\psi_\infty(x)\prod_{p \in S}\psi_p(x) = 1$. In~(2), $p\,|p^{-a}|^2 = p^{1 - 2\RePart a}$ equals $1$ if and only if $1 - 2\RePart a = 0$ since $\log p > 0$. In~(3), $\sum_{i=1}^f \log \sigma_i = \log \prod_{i=1}^f \sigma_i = h_\infty(N)$, so Theorem~\ref{thm:all-places-product-formula}(1) gives exact balance while omitting any term $\log\sigma_j \ne 0$ or $h_{p_0}(N) \ne 0$ leaves minus that term.
+\end{proof}
+
+A subtle arithmetic pitfall arises when comparing the primitive ambient incidence pairing against a restricted Toeplitz--Gram model $G_{q, k}(i, j) = q^{k - |i - j|}$ at finite primes.
+
+\begin{obstruction}[Ambient primitivity vs.\ Smith $240$ modulo-$\{2, 3, 5\}$ rank collapse]
+\label{obs:smith-240-collapse}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Sharp $240$ divisibility.} Every prime $p > 5$ satisfies $240 \mid (p^4 - 1)$, and $240$ is sharp: $\gcd(7^4 - 1, 11^4 - 1) = 240$.
+  \item \emph{Exact Smith normal form of the Toeplitz--Gram family.} For all $q \in \ZZ$ and $k \ge 1$, the $(k+1) \times (k+1)$ matrix $G_{q, k}(i, j) = q^{k - |i - j|}$ is unimodularly equivalent over $\ZZ$ to the diagonal Smith form
+  \[
+    \diag\bigl(1,\; q^2 - 1,\; q^k(q^2 - 1),\; \dots,\; q^k(q^2 - 1)\bigr).
+  \]
+  \item \emph{Forced mod-$\{2, 3, 5\}$ collapse vs.\ ambient primitivity.} At $q = p^2$ ($p > 5$), $q^2 - 1 = p^4 - 1 \equiv 0 \pmod{\ell}$ for every $\ell \in \{2, 3, 5\}$, forcing $G_{p^2, k}$ to drop to rank $1$ over $\FF_\ell$ (with explicit nonzero kernel vector $(1, -p^2)^\top$ on $H_1(p^2)$), whereas $H_1(11^2)$ stays invertible modulo $7$. By contrast, the ambient residual-subgroup incidence matrix at every prime $p$ and depth $k$ equals the identity matrix $I_{k+1}$ over every commutative ring.
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{dvd\_240\_pow\_four\_sub\_one}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{gcd\_7\_11\_pow\_four\_sub\_one}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{restrictedGram\_smith\_diagonal}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{restrictedGram\_rank\_one\_mod\_235}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{H1\_mod\_collapse}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{H1\_mod\_seven\_nondegenerate}, \leanref{Arithmetic/AllPlacesProductFormulaAndGramDegeneracy.lean}{ambient\_incidence\_identity\_minor}}
+\end{obstruction}
+
+\begin{proof}
+For any prime $p > 5$, $p$ is odd so $p^2 - 1 \equiv 0 \pmod 8$ and $p^2 + 1 \equiv 2 \pmod 4$, giving $16 \mid (p^4 - 1)$; Fermat's little theorem gives $3 \mid (p^2 - 1)$ and $5 \mid (p^4 - 1)$, so $\lcm(16, 3, 5) = 240 \mid (p^4 - 1)$. Unimodular row and column eliminations clearing off-diagonal powers of $q$ from $G_{q, k}$ yield the Smith diagonal directly; reducing modulo $\ell \in \{2, 3, 5\}$ at $q = p^2$ kills every diagonal entry after the first, collapsing rank to $1$, whereas the ambient incidence check $(p^j \mid p^i \text{ and } p^{k-j} \mid p^{k-i}) \iff i = j$ leaves $I_{k+1}$ nondegenerate in every characteristic.
+\end{proof}
+
+At each finite prime $\ell$, the local geometric counterpart to the archimedean hyperbolic ball $\HH^3$ is the $(\ell + 1)$-regular Bruhat--Tits tree of $\PGL_2(\QQ_\ell)$~\cite{72BruTitI,Serre1980}, anchored at hyperspecial self-dual lattices. Proposition~\ref{prop:bruhat-tits-gluing} certifies the underlying arithmetic determinant-product, valuation-metric, sphere-counting, Ramanujan-inequality, and cyclic component-group identities, pairing them with the classical Bruhat--Tits and Tate-curve geometric identifications.
+
+\begin{proposition}[Finite-place mirror invariants: hyperspecial lattice gluing, Bruhat--Tits sphere/gap arithmetic, and Tate component order]
+\label{prop:bruhat-tits-gluing}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Local-to-global hyperspecial lattice gluing.} For every nonsingular $B \in \Mat_d(\ZZ)$ ($d \ge 1$) and $S \supseteq \supp(|\det B|)$, $\det(B^\top B) = \bigl(\prod_{p \in S} p^{v_p(\det B)}\bigr)^2$ (matching the finite-place contribution of Theorem~\ref{thm:all-places-product-formula}). Hyperspecial self-duality ($v_p(\det B) = 0 \iff p \nmid \det B$) guarantees invertibility of both $B$ and $B^\top B$ modulo $p$, dropping any prime factor strictly shrinks the product (witnessed on explicit $2 \times 2$, $3 \times 3$, and $4 \times 4$ Smith lattices over $\{2, 3, 5, 7\}$), and bad-prime rescaling $\ell^m I_d$ ($d \ge 1$, $m \ge 1$) scales $\det(B^\top B)$ by $\ell^{2dm}$ while breaking mod-$\ell$ invertibility.
+  \item \emph{Valuation metric, $(\ell + 1)$-regular sphere count, and strict Ramanujan inequality.} On diagonal homothety classes, the valuation distance $d(a, b) = |a - b|$ is a homothety-invariant metric; the $(\ell + 1)$-regular sphere counts $s_\ell(k) = (\ell + 1)\ell^{k - 1}$ sum to ball size $1 + (\ell + 1)(\ell^R - 1)/(\ell - 1)$ for all $\ell \ge 2$ and $R \in \NN$; and the strict Ramanujan spectral-gap inequality
+  \[
+    2\sqrt{\ell} < \ell + 1 \qquad\Longleftrightarrow\qquad \frac{2\sqrt{\ell}}{\ell + 1} < 1
+  \]
+  holds for every prime $\ell \ge 2$, failing sharply at $\ell = 1$ ($2\sqrt{1} = 2$).
+  \item \emph{Tate $I_n$ component-group order.} For multiplicative Tate valuation $v_\ell(q) = n \ge 1$, the cyclic component group $\ZZ/n\ZZ$ has cardinality and order $c_\ell = n$, trivial if and only if $n = 1$.
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/BruhatTitsLatticeGlueAndTateReduction.lean}{matrix\_gram\_det\_eq\_prod\_sq}, \leanref{Arithmetic/BruhatTitsLatticeGlueAndTateReduction.lean}{hyperspecial\_self\_dual\_iff}, \leanref{Arithmetic/BruhatTitsLatticeGlueAndTateReduction.lean}{hyperspecial\_mod\_p\_invertible}, \leanref{Arithmetic/BruhatTitsLatticeGlueAndTateReduction.lean}{latticeB2\_smith\_and\_glue\_witness}, \leanref{Arithmetic/BruhatTitsLatticeGlueAndTateReduction.lean}{latticeB3\_smith\_and\_glue\_witness}, \leanref{Arithmetic/BruhatTitsLatticeGlueAndTateReduction.lean}{latticeB4\_smith\_and\_glue\_witness}, \leanref{Arithmetic/BruhatTitsLatticeGlueAndTateReduction.lean}{btDist\_metric\_and\_homothety}, \leanref{Arithmetic/BruhatTitsLatticeGlueAndTateReduction.lean}{btBall\_sum\_eq\_div}, \leanref{Arithmetic/BruhatTitsLatticeGlueAndTateReduction.lean}{ramanujan\_spectral\_gap}, \leanref{Arithmetic/BruhatTitsLatticeGlueAndTateReduction.lean}{ramanujan\_gap\_sharp\_at\_one}, \leanref{Arithmetic/BruhatTitsLatticeGlueAndTateReduction.lean}{tate\_component\_group\_card\_and\_order}, \leanref{Arithmetic/BruhatTitsLatticeGlueAndTateReduction.lean}{tate\_I1\_iff\_trivial\_component\_group}, \leanref{Arithmetic/BruhatTitsLatticeGlueAndTateReduction.lean}{bad\_prime\_scaling\_det}, \leanref{Arithmetic/BruhatTitsLatticeGlueAndTateReduction.lean}{bad\_prime\_scaling\_non\_hyperspecial}}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows from $\det(B^\top B) = (\det B)^2$, unique prime factorisation of $|\det B|$, and invertibility of units in $\ZZ/p\ZZ$. In~(2), the geometric sum $(\ell - 1)\sum_{k=1}^R (\ell + 1)\ell^{k-1} = (\ell + 1)(\ell^R - 1)$ telescopes directly, while $(\ell + 1)^2 - 4\ell = (\ell - 1)^2 > 0$ for $\ell \ge 2$ yields $2\sqrt{\ell} < \ell + 1$ with equality at $\ell = 1$. Part~(3) is immediate from $|\ZZ/n\ZZ| = n$.
+\end{proof}
+
+\subsection{Extremal KMS commuting-register no-go, fixed-ring rigidity, and the arbitrary-rank seesaw}
+\label{sec:kms-seesaw-dynamics}
+
+Section~\ref{sec:modular-hierarchy} established the four-layer modular/thermal-time hierarchy and showed that diagonal pinching freezes modular flow. Three further structural obstructions determine what kind of coupling is required for genuine thermal correlations and continuous time evolution.
+
+\begin{obstruction}[Extremal KMS commuting-register no-go, chained $1/m$ suppression, and fixed-ring rigidity]
+\label{obs:kms-commuting-and-fixed-ring}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Extremal KMS commuting-register no-go.} Let $\calA$ be a complex $\star$-algebra with an $\alpha$-invariant $\star$-subalgebra $\calA_0$ and a normalised positive $\mathrm{KMS}_\beta$ functional $\Phi$ ($\Phi(ab) = \Phi(b\alpha(a))$) that is extremal on $\calA_0$. If $X \in \calA$ is fixed by $\alpha$ and admits self-adjoint square roots $X = Y^2$ and $1 - X = Z^2$ commuting with $\calA_0$, then $\psi_X(a) = \Phi(aX)$ and $\psi_{1-X}(a) = \Phi(a(1 - X))$ are positive $\mathrm{KMS}_\beta$ functionals summing to $\Phi|_{\calA_0}$, forcing exact factorisation
+  \[
+    \Phi(a X) = \Phi(X)\,\Phi(a) \qquad \text{for all } a \in \calA_0.
+  \]
+  Finite $\Mat_n(\CC)$ Gibbs states are extremal (instantiated on $\Mat_3(\CC) \otimes \Mat_2(\CC)$ with commuting register $I_3 \otimes R$), whereas the two-temperature mixture $\frac{1}{2}(\rho_\beta \otimes |0\rangle\langle 0| + \rho_{2\beta} \otimes |1\rangle\langle 1|)$ violates factorisation on commuting observables (and fails the fixed-$\beta$ KMS identity on the second sector) for every $\beta > 0$.
+  \item \emph{Chained $1/m$ suppression vs.\ parallel control.} Along an $m$-step product chain obeying the non-commutative telescoping identity and an additive per-step defect budget $\sum_{j=0}^{m-1} \mathrm{err}_j \le B$, any uniform per-step defect $e$ obeys $e \le B/m$ and the strict Bernoulli--exponential sandwich
+  \[
+    1 - \ee^{-B} < 1 - \left(1 - \frac{B}{m}\right)^m \le B \qquad (m \ge 2,\ 0 < B < m),
+  \]
+  contrasted with an unchained parallel $\Theta(1)$ control and an exact Pythagorean $\SO(2, \QQ)$ telescoping witness.
+  \item \emph{Fixed-ring eigenvalue rigidity vs.\ moving-twist restoration.} For any $r \ge 2$, $d \ge 1$, and $N = (r^2 - 1)d \ge 3$, any nonzero scalar eigenvalue obeying $\lambda^d = \lambda^{r^2 d}$ forces $\lambda^N = 1$ with discreteness gap $|\ee^{2\pi\ii/N} - 1| = 2\sin(\pi/N) > 0$. Consequently, any continuous curve $f : \RR \to \CC$ with $f(0) = 1$ and $f(t)^N = 1$ for all $t$ is identically constant: $f(t) = 1$ (failing at the $r = 1$ negative control). Replacing a fixed root-of-unity constraint by a continuous one-parameter moving character $t \mapsto \ee^{\ii\omega t}$ ($\omega = 2\pi/3$) restores continuous evolution with $[r]^*$-intertwining and $\ZZ/p\ZZ$ Weyl twist-shift conjugation $W_\theta T_a W_{-\theta} = \zeta^{\theta \cdot a} T_a$.
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/KMSCommutingNoGoAndMovingTwist.lean}{extremal\_kms\_commuting\_nogo}, \leanref{Arithmetic/KMSCommutingNoGoAndMovingTwist.lean}{gibbs\_traceState\_extremal}, \leanref{Arithmetic/KMSCommutingNoGoAndMovingTwist.lean}{waveAV\_wall3\_gibbs\_witness}, \leanref{Arithmetic/KMSCommutingNoGoAndMovingTwist.lean}{waveAV\_nonextremal\_kms\_violation}, \leanref{Arithmetic/KMSCommutingNoGoAndMovingTwist.lean}{chainProd\_sub\_eq\_telescope}, \leanref{Arithmetic/KMSCommutingNoGoAndMovingTwist.lean}{chained\_uniform\_budget\_bound}, \leanref{Arithmetic/KMSCommutingNoGoAndMovingTwist.lean}{chained\_bernoulli\_exp\_sandwich}, \leanref{Arithmetic/KMSCommutingNoGoAndMovingTwist.lean}{unchained\_parallel\_negative\_control}, \leanref{Arithmetic/KMSCommutingNoGoAndMovingTwist.lean}{pythagorean\_so2\_telescoping\_witness}, \leanref{Arithmetic/KMSCommutingNoGoAndMovingTwist.lean}{wall5\_continuous\_root\_rigidity}, \leanref{Arithmetic/KMSCommutingNoGoAndMovingTwist.lean}{movingTwist\_restoration}, \leanref{Arithmetic/KMSCommutingNoGoAndMovingTwist.lean}{weyl\_twist\_shift\_conjugation}}
+\end{obstruction}
+
+\begin{proof}
+In~(1), since $Y$ commutes with $\calA_0$ and $Y^* = Y$, $\psi_X(a^* a) = \Phi(a^* a Y^2) = \Phi((aY)^*(aY)) \ge 0$, and $\psi_X(ab) = \Phi(abX) = \Phi(b X \alpha(a)) = \psi_X(b\alpha(a))$ using $\alpha(X) = X$ and $[X, \calA_0] = 0$; similarly for $\psi_{1-X}$. Extremality of $\Phi|_{\calA_0}$ forces $\psi_X = c\,\Phi|_{\calA_0}$, and evaluating at $a = 1$ fixes $c = \Phi(X)$. In~(2), the elementary inequality $1 - x < \ee^{-x}$ ($x = B/m > 0$) raises to $(1 - B/m)^m < \ee^{-B}$, giving the strict lower bound, while Bernoulli's inequality $(1 - B/m)^m \ge 1 - B$ gives the upper bound. In~(3), the discrete finite set $\{\lambda \in \CC : \lambda^N = 1\}$ has positive separation $2\sin(\pi/N)$, so a connected image $f(\RR)$ containing $1$ cannot leave $\{1\}$.
+\end{proof}
+
+Obstruction~\ref{obs:kms-commuting-and-fixed-ring}(1) shows that whenever the restriction $\Phi|_{\calA_0}$ is extremal, generating nonzero connected thermal correlations with an $\alpha$-invariant observable requires breaking commutativity with $\calA_0$. Lifting the discrete Weyl operators of Proposition~\ref{prop:symplectic-odd-even-heisenberg} to arbitrary matrix ranks $(k, r)$---adopting here the minus-shift convention $(T_A^{(11)}\psi)(X) = \psi(X - A)$ (related to Section~\ref{sec:nobserver-cauchy-symplectic}'s plus-shift by $T_A^{(11)} = T_{-A}^{(10)}$)---supplies that exact non-commuting seesaw engine.
+
+\begin{theorem}[Arbitrary-rank Heisenberg--Weil seesaw, $p^{-4}$ residual overlap, and non-zero connected KMS correlation]
+\label{thm:arbitrary-rank-seesaw-kms}
+Let $p$ be an odd prime, $\zeta_p = \ee^{2\pi\ii/p}$, $\chi_p(a) = \zeta_p^a$ on $\ZZ/p\ZZ$, and let $k, r \ge 1$. On $V = (\ZZ/p\ZZ)^{k \times r} \to \CC$, write $(T_A \psi)(X) = \psi(X - A)$ and $(W_B \psi)(X) = \chi_p(\langle B, X \rangle)\psi(X)$ with Frobenius pairing $\langle B, A \rangle = \sum_{i, j} B_{ij} A_{ij}$.
+\begin{enumerate}
+  \item \emph{Arbitrary-rank $(k, r)$ discrete Heisenberg--Weil seesaw.} The minus-shift and clock operators obey $T_A W_B = \chi_p(-\langle B, A \rangle) W_B T_A$. The symmetric Weyl operators $D_{A, B} = \chi_p(2^{-1}\langle B, A\rangle)\,T_A W_B$ are unitary ($D_{A,B}^\dagger = D_{-A,-B}$), obey Hilbert--Schmidt orthogonality $\tr(T_A W_B) = p^{kr}\delta_{A,0}\delta_{B,0}$ and the exact Heisenberg cocycle
+  \[
+    D_{A_1, B_1} D_{A_2, B_2} = \chi_p\!\left(2^{-1}\bigl(\langle B_1, A_2\rangle - \langle A_1, B_2\rangle\bigr)\right) D_{A_1 + A_2, B_1 + B_2},
+  \]
+  and satisfy quantifier-uniform rectangular theta-seesaw duality with locked scalar $c = 1$ across all twists and columns (whereas non-constant column rescaling breaks uniformity).
+  \item \emph{Level-$pn$ scaling and $p^{-4}$ residual-plane overlap.} For any $\QQ$-bilinear pairing $E$, $(pn)\,E(p^{-1}x, p^{-1}y) = (n/p)\,E(x, y)$, and on an integral pairing the $p$-torsion exponent vanishes uniformly ($\forall e \in \FF_p,\ n e = 0$) if and only if $p \mid n$. On the $p^2$-dimensional space $(\ZZ/p\ZZ)^2 \to \CC$, rank-$1$ position and momentum deck projectors $P_a, Q_b$ obey $P_a Q_b P_a = p^{-2} P_a$, lifting on tensor squares to exact residual overlap $P_{4,a} Q_{4,b} P_{4,a} = p^{-4} P_{4,a}$ ($1/81$ at $p = 3$, $1/625$ at $p = 5$), strict Gram determinant $1 - p^{-4} > 0$ ($80/81$, $624/625$), and the intertwiner obstruction $RT = p^{-4} RT \implies RT = 0$.
+  \item \emph{Explicit non-zero connected KMS correlation.} At $p = 3$, take the faithful Gibbs state $\rho = \diag(1/2, 1/3, 1/6)$ ($\tr \rho = 1$) with minus-shift $T_1$ and non-commuting Weyl operators $a = T_1^\dagger W_1$ and $X = T_1$ ($[X, a] \ne 0$). Then $\Phi(a) = 0$ and $\Phi(X) = 0$, yet the connected KMS correlation is strictly non-zero:
+  \[
+    \Phi(a X) - \Phi(a)\Phi(X) = -\frac{1}{6} + \frac{1}{6}\zeta_3 \ne 0,
+  \]
+  contrasted directly with the exact vanishing connected correlation on commuting-register product states.
+\end{enumerate}
+\leanrefs{\leanref{Physics/ArbitraryRankDiscreteSeesawAndKMS.lean}{weyl\_comm}, \leanref{Physics/ArbitraryRankDiscreteSeesawAndKMS.lean}{weyl\_hilbert\_schmidt\_ortho}, \leanref{Physics/ArbitraryRankDiscreteSeesawAndKMS.lean}{weylD\_adjoint}, \leanref{Physics/ArbitraryRankDiscreteSeesawAndKMS.lean}{weylD\_cocycle}, \leanref{Physics/ArbitraryRankDiscreteSeesawAndKMS.lean}{seesaw\_uniform\_scalar\_one}, \leanref{Physics/ArbitraryRankDiscreteSeesawAndKMS.lean}{seesaw\_nonuniform\_rescaling\_control}, \leanref{Physics/ArbitraryRankDiscreteSeesawAndKMS.lean}{level\_pn\_sympE\_scaling}, \leanref{Physics/ArbitraryRankDiscreteSeesawAndKMS.lean}{level\_pn\_torsion\_phase\_dichotomy}, \leanref{Physics/ArbitraryRankDiscreteSeesawAndKMS.lean}{residual\_plane\_pqp}, \leanref{Physics/ArbitraryRankDiscreteSeesawAndKMS.lean}{residual\_tensor\_square\_overlap\_and\_gram}, \leanref{Physics/ArbitraryRankDiscreteSeesawAndKMS.lean}{weyl\_p3\_nonzero\_connected\_kms}, \leanref{Physics/ArbitraryRankDiscreteSeesawAndKMS.lean}{wall3\_commuting\_register\_zero\_corr}}
+\end{theorem}
+
+\begin{proof}
+Part~(1) computes $(T_A W_B \psi)(X) = \chi_p(\langle B, X - A \rangle)\psi(X - A) = \chi_p(-\langle B, A\rangle)(W_B T_A \psi)(X)$ directly on $(\ZZ/p\ZZ)^{k \times r}$ using oddness of $p$ to invert $2$ in $\ZZ/p\ZZ$. For~(2), bilinearity pulls $p^{-2}$ out of $E(p^{-1}x, p^{-1}y)$, and each rank-$1$ position projector $P_a = |\delta_a\rangle\langle\delta_a|$ and momentum projector $Q_b = |e_b\rangle\langle e_b|$ on the $p^2$-dimensional space $(\ZZ/p\ZZ)^2 \to \CC$ has $|\langle \delta_a, e_b \rangle|^2 = p^{-2}$, giving $P_a Q_b P_a = p^{-2} P_a$ and squaring to $p^{-4}$ on the tensor square. For~(3), since $T_1$ has zero diagonal, $\Phi(a) = \tr(\rho T_1^\dagger W_1) = 0$ and $\Phi(X) = \tr(\rho T_1) = 0$, whereas the minus-shift commutation $T_1 W_1 = \zeta_3^{-1} W_1 T_1$ gives $a X = T_1^\dagger W_1 T_1 = \zeta_3 W_1 = \diag(\zeta_3, \zeta_3^2, 1)$, yielding
+\[
+  \Phi(a X) = \frac{1}{2}\zeta_3 + \frac{1}{3}\zeta_3^2 + \frac{1}{6} = \frac{1}{2}\zeta_3 + \frac{1}{3}(-1 - \zeta_3) + \frac{1}{6} = -\frac{1}{6} + \frac{1}{6}\zeta_3 \ne 0. \qedhere
+\]
+\end{proof}
+
+Finally, the discrete matrix Weil transform glues across distinct finite primes without losing its locked duality scalar $c = 1$, anchored on rational vectors by the unramified indicator vacuum $\mathbf{1}_{\ZZ_p^r}$.
+
+\begin{proposition}[Unramified $\mathbf{1}_{\ZZ_p}$ vacuum, multi-prime CRT Weil transform, and discrete Poisson summation]
+\label{prop:adelic-crt-seesaw}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Local-integrality vacuum vs.\ finite-place infinity.} Every $x \in \QQ^\times$ obeys the disjoint dichotomy $v_p(x) \ge 0$ (local integrality) or $v_p(x) \le -1$ (finite-place infinity). On rational vectors $x \in \QQ^r$ (and hence by density on $\QQ_p^r$), the Bruhat--Schwartz indicator $\mathbf{1}_{\ZZ_p^r}$ is invariant under $\GL_r(\ZZ)$ (in particular $\GL_2(\ZZ)$ and $\SL_2(\ZZ)$), whereas the non-integral diagonal matrix $\diag(p, p^{-1})$ breaks invariance by landing at $v_p(p^{-1}) = -1$.
+  \item \emph{Multi-prime CRT matrix Weil transform and discrete Poisson summation.} Under the identification $\chi_p(a) = \psi_p(a/p)$, the additive character $\chi_{p_1 p_2}$ on $\ZZ/(p_1 p_2)\ZZ$ factorises via B\'ezout's identity across coprime primes, lifting the matrix Weil transform $W_\theta$ on $(\ZZ/M\ZZ)^{k \times r}$ to composite moduli $M$ with adjointness ($c = 1$) and the scaled Parseval identity $\langle W_\theta f, W_\theta g \rangle = M^{kr}\langle f, g \rangle$ (an isometry after $M^{-kr/2}$ normalisation whenever $|\theta| = 1$). Moreover, discrete Poisson summation holds across the full character group (and fails when a place is dropped), while the unramified Hecke Euler factor inverts as a formal power series with Satake coefficients and stays non-vanishing under the Ramanujan bound (contrasted with a Ramanujan-violating negative control).
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/AdelicKirillovSeesawAndPoissonGlue.lean}{localInt\_or\_finite\_place\_infinity}, \leanref{Arithmetic/AdelicKirillovSeesawAndPoissonGlue.lean}{indZpVec\_gl\_int\_invariant}, \leanref{Arithmetic/AdelicKirillovSeesawAndPoissonGlue.lean}{neg\_control\_nonintegral\_diag\_breaks\_invariance}, \leanref{Arithmetic/AdelicKirillovSeesawAndPoissonGlue.lean}{chi\_eq\_padicPsi}, \leanref{Arithmetic/AdelicKirillovSeesawAndPoissonGlue.lean}{chi\_crt\_factorization\_bezout}, \leanref{Arithmetic/AdelicKirillovSeesawAndPoissonGlue.lean}{weil\_seesaw\_adjointness}, \leanref{Arithmetic/AdelicKirillovSeesawAndPoissonGlue.lean}{weil\_seesaw\_parseval}, \leanref{Arithmetic/AdelicKirillovSeesawAndPoissonGlue.lean}{weilTransform\_crt\_factorization}, \leanref{Arithmetic/AdelicKirillovSeesawAndPoissonGlue.lean}{discrete\_poisson\_summation}, \leanref{Arithmetic/AdelicKirillovSeesawAndPoissonGlue.lean}{neg\_control\_poisson\_dropped\_place}, \leanref{Arithmetic/AdelicKirillovSeesawAndPoissonGlue.lean}{hecke\_euler\_power\_series\_inv}, \leanref{Arithmetic/AdelicKirillovSeesawAndPoissonGlue.lean}{hecke\_euler\_nonvanishing\_ramanujan}, \leanref{Arithmetic/AdelicKirillovSeesawAndPoissonGlue.lean}{neg\_control\_ramanujan\_violation}}
+\end{proposition}
+
+\begin{proof}
+In~(1), any $A \in \GL_r(\ZZ)$ has integer inverse $A^{-1}$ and therefore maps $\ZZ_p^r$ bijectively onto itself, while $\diag(p, p^{-1})$ sends $(0, 1)^\top$ to $(0, p^{-1})^\top$ with $v_p(p^{-1}) = -1$. In~(2), B\'ezout's relation $u p_1 + v p_2 = 1$ splits $x/(p_1 p_2) \equiv (v x)/p_1 + (u x)/p_2 \pmod{\ZZ}$, factorising the additive character and the finite Fourier/Weil sums directly; discrete Poisson summation follows from character orthogonality on finite cyclic groups, and $(1 - a_p X + p X^2)$ is invertible in $\CC[[X]]$ with non-vanishing factorisation for $|\alpha_p|, |\beta_p| = \sqrt{p}$ when $\RePart s > 1/2$.
+\end{proof}
+
+\subsection{A Yang--Mills comparison on the infinite honeycomb}
+\label{sec:ym-honeycomb}
+
+Paint every vertical bond of a honeycomb with a minus sign. The sign can be removed by changing the field on alternate rows. Now put the minus signs in alternate \emph{columns}. There is no such change of variables. A circuit of any hexagon brings the field back with the opposite sign. We shall see exactly how far apart these hexagons can be if the energy is to control the field.
+
+\begin{lemma}[The two orders of transport]
+\label{lem:six-bonds}
+For isometries $S,T$ put
+\[
+ \mathcal E(u,v)=d(u,v)^2+d(u,Sv)^2+d(u,Tv)^2.
+\]
+Then $d(STv,TSv)^2\le 12\mathcal E(u,v)$.
+\leanrefs{\leanref{Frontiers/YangMills/InfiniteHoneycombHolonomy.lean}{loop\_bound}}
+\end{lemma}
+
+\begin{proof}
+Follow the six bonds
+\[
+ STv\longrightarrow Su\longrightarrow Sv\longrightarrow u
+ \longrightarrow Tv\longrightarrow Tu\longrightarrow TSv.
+\]
+Each of the three distances occurs twice. Apply the triangle inequality and square by Cauchy--Schwarz.
+\end{proof}
+
+\begin{example}[A relative sign from the bridge]
+\label{ex:relative-sign}
+At level $3n$ take the phases $x,y$ before and after $m$ incidence circuits of Proposition~\ref{prop:incidence-hexagon}. The displacement can be measured without knowing the initial phase. Take the equatorial projections $P_x=\tfrac12\bigl(\begin{smallmatrix}1&\bar x\\ x&1\end{smallmatrix}\bigr)$ and $P_y$, and the pole projection $P_+=\operatorname{diag}(1,0)$. In the marked frame
+\[
+ 4\operatorname{tr}(P_+P_xP_y)-1=y\bar x=\ee^{2\pi\ii m/n},
+ \qquad
+ 2\operatorname{tr}(P_xP_y)-1=\Re(y\bar x).
+\]
+Reversing the order conjugates the first reading. Omitting the pole loses its imaginary part.
+
+For even $n$, moving $m$ by $n/2$ reverses the sign. For instance at $n=70k$ the readings at $m=kr$ and $k(r+35)$ are $z,-z$. Keep the two amplitudes and take $S=\operatorname{diag}(z,-z)$, $T(a,b)=(b,a)$. The record $z^j a+(-z)^j b$ acquires the factor $(-1)^j$ under exchange. Thus $ST=-TS$, whereas $S^2T=TS^2$. In the maximum norm Lemma~\ref{lem:six-bonds} gives $\|v\|^2\le3\mathcal E$ and hence $\|u\|^2+\|v\|^2\le11\mathcal E$. Taking $T=I$ instead admits a nonzero constant mode at $r=0$. We have used a winding \emph{and} a specified exchange of the two lifts.
+\leanrefs{\leanref{Frontiers/RomanSheetTraceAndSzegoTransfer.lean}{trace\_readout}, \leanref{Frontiers/RomanSheetTraceAndSzegoTransfer.lean}{native\_character}, \leanref{Frontiers/RelativeHexagon.lean}{opposite}, \leanref{Frontiers/RelativeHexagon.lean}{concrete}, \leanref{Frontiers/RelativeHexagon.lean}{modulation}, \leanref{Frontiers/RelativeHexagon.lean}{doubled}, \leanref{Frontiers/RelativeHexagon.lean}{gap}, \leanref{Frontiers/RelativeHexagon.lean}{no\_exchange}}
+\end{example}
+
+On the infinite graph each cell $(i,j)\in\ZZ^2$ carries a site of each sublattice. Let $u,v\in\ell^2(\ZZ^2,\RR)$ be their fields. Use the three distances of Lemma~\ref{lem:six-bonds} with the identity link and the two transports
+\[
+ Sv(i,j)=v(i+1,j),\qquad Tv(i,j)=(-1)^{b(i)}v(i,j+1),
+ \qquad b:\ZZ\longrightarrow\{0,1\}.
+\]
+Write $\mathcal E_b$ for this energy. Call a face \emph{charged} if its sign product is $-1$. Multiplying the field at each site by a sign and transforming its incident bonds accordingly preserves this product. The charge here is a holonomy. It uses no assignment of electric charge to a vertex.
+
+\begin{theorem}[Spacing of charged faces]
+\label{thm:honeycomb-spacing}
+The infimum of $\mathcal E_b(u,v)/(\|u\|^2+\|v\|^2)$ over nonzero pairs is positive if and only if there is a finite $L$ such that every interval of $L$ consecutive integers contains an $i$ with $b(i)\ne b(i+1)$. In that case
+\[
+ \|u\|^2+\|v\|^2\le(2+42L^2)\mathcal E_b(u,v).
+\]
+If every face is charged, the right side can be replaced by $6\mathcal E_b(u,v)$.
+\leanrefs{\leanref{Frontiers/YangMills/InfiniteHoneycombHolonomy.lean}{anticommutation}, \leanref{Frontiers/YangMills/InfiniteHoneycombHolonomy.lean}{infinite\_gap}, \leanref{Frontiers/YangMills/InfiniteHoneycombHolonomy.lean}{flat\_box}, \leanref{Frontiers/YangMills/InfiniteHoneycombHolonomy.lean}{no\_gap}, \leanref{Frontiers/YangMills/TransportDefect.lean}{face}, \leanref{Frontiers/YangMills/TransportDefect.lean}{uniform}, \leanref{Frontiers/YangMills/TransportDefect.lean}{criterion}}
+\end{theorem}
+
+\begin{proof}
+Write $K=ST-TS$. Directly,
+\[
+ |Kv(i,j)|^2=4\,{\bf1}_{b(i)\ne b(i+1)}\,|v(i+1,j+1)|^2 .
+\]
+When every face is charged we obtain $\|v\|^2\le3\mathcal E_b$. Exchange the sublattices and reverse both shifts to obtain the same estimate for $u$.
+
+In general put $f(i,j)=v(i+1,j+1)$. From $(i,j)$ go to the first charged face to the right, including the starting face. This takes $m<L$ steps. Telescope the horizontal differences up to that face and bound the final value by $|Kv(i+m,j)|/2$. Squaring a sum of at most $L$ terms gives
+\[
+ |f(i,j)|^2\le L\sum_{\ell=0}^{L-1}
+ \bigl(|Kv(i+\ell,j)|^2+|(I-S)f(i+\ell,j)|^2\bigr).
+\]
+Summing over all cells and using translation invariance gives
+\[
+ \|v\|^2\le L^2\bigl(\|Kv\|^2+\|(I-S)v\|^2\bigr)
+ \le 14L^2\mathcal E_b.
+\]
+The two contributions are $12$ from Lemma~\ref{lem:six-bonds} and $2$ from the path $v,u,Sv$. Now use $\|u\|^2\le2\|u-v\|^2+2\|v\|^2$.
+
+Conversely, an $n$-column strip of constant sign admits a field supported on an $n\times n$ box. Take both sublattices equal to one there for the positive sign and to $(-1)^j$ for the negative sign. Precisely $4n$ boundary bonds contribute, against squared norm $2n^2$. Arbitrarily wide constant strips give quotients $2/n$ tending to zero.
+\end{proof}
+
+
+\begin{proposition}[Six relative observations on shared edges]
+\label{prop:roman-overlap}
+Let $\zeta=\tau_3=\ee^{\pi\ii/3}$ and $s_x=(1,x)^{\mathsf T}/\sqrt2$ for $|x|=1$, so $P_x=s_xs_x^\dagger$. For two phases the overlap of the corresponding unit vectors is
+\[
+ s_x^\dagger s_y=A(y\bar x),\qquad A(r)=\frac{1+r}{2}.
+\]
+On the six marks of Example~\ref{ex:harmonic-flags} in circular order, the product of successive phase ratios is one, whereas
+\[
+ \operatorname{tr}(P_{x_0}P_{x_1}\cdots P_{x_5})
+ = A(\zeta)^6=-\frac{27}{64}.
+\]
+There is a simultaneous assignment of these same six marks to the sites of the infinite honeycomb for which the product of overlaps around the face between columns $i,i+1$ is
+\[
+ \frac9{64}(-1)^{b(i)+b(i+1)} .
+\]
+Dividing each overlap by its modulus gives the connection of Theorem~\ref{thm:honeycomb-spacing} up to changes of phase at the sites.
+\leanrefs{\leanref{Frontiers/YangMills/GoldenWalk.lean}{circuit}, \leanref{Frontiers/YangMills/GoldenWalk.lean}{neighbours}, \leanref{Frontiers/YangMills/GoldenWalk.lean}{shared\_face}}
+\end{proposition}
+
+\begin{proof}
+The trace is the product of the six overlaps by rank one. Individual choices of phase for the vectors cancel. Since $\zeta^2-\zeta+1=0$, we have $A(\zeta)^2=3\zeta/4$. This gives the first product. Circular order matters. In the alternating incidence order the flip at code $3$ goes to the opposite phase and the overlap vanishes.
+
+To sew neighbouring faces, fix the flag of code one, of phase $x=\rho(1/4)_3$. Its two Roman moves $F,N$ give the ratios $r_0=\bar\zeta$, $r_1=\zeta$ respectively. In fact the choice of this flag is immaterial up to opposition if both overlaps have to be nonzero. At an odd code $m$ the ratios are $\zeta^{-m},\zeta^{2-m}$. One of them is $-1$ unless $m\equiv1\bmod6$.
+
+Assign the phases
+\[
+ X_{ij}=(-1)^j x,\qquad Y_{ij}=(-1)^j x\,r_{b(i)}
+\]
+to the two sublattices. Each site has one value shared by all its incident faces. From $X_{ij}$ to $Y_{ij},Y_{i+1,j},Y_{i,j+1}$ the three overlaps are $a_i,a_{i+1},t_i$, where
+\[
+ a_i=A(r_{b(i)}),\quad t_i=A(-r_{b(i)}),\quad
+ |a_i|^2=\frac34,\quad |t_i|^2=\frac14 .
+\]
+The six successive factors around the face give
+\[
+ a_{i+1}\overline{t}_{i+1}|a_{i+1}|^2\,t_i\overline{a}_i
+ =\frac9{64}(-1)^{b(i)+b(i+1)} .
+\]
+Indeed, writing $h_i=a_i/|a_i|$ and $\eta=(2\zeta-1)/\sqrt3=\ii$, one has $t_i/|t_i|=(-1)^{b(i)}\eta h_i$. Multiply the unit vectors at the two sites by $\eta^{-j}$ and $\eta^{-j}\bar h_i$, respectively. The three normalised overlaps become $1,1,(-1)^{b(i)}$. The bound for complex fields follows by adding the real and imaginary estimates in this frame.
+\end{proof}
+
+Thus there are two distinct negative products. The regular hexagon uses each mark once. On the graph, neighbouring faces must agree on the ends of their shared edge. Repetition of a mark is then allowed. We have kept the moduli as well as the phases. For example, weighting the squared bond errors by the squared overlap moduli preserves at least a quarter of the unweighted bound.
+
+\begin{convention}[Transport along the cut]
+\label{conv:golden-move}
+Advance one edge of the alternating $F,N$ incidence walk whenever the fixed-cut walk crosses a cube face. Each crossing changes the sum of the five coordinates by $1$ or $-1$. Both changes interchange the two move labels. Consequently the move at tick $i$ is determined by $j_h(i)$ modulo two, up to one initial interchange. Interchanging the two labels everywhere changes all vertical signs together and is removed by $(-1)^j$. The choice to advance at each crossing is the link between the two walks. The six relative measurements determine the overlaps once this link is given.
+\end{convention}
+
+\begin{corollary}[The sign read by the golden walk]
+\label{cor:golden-gap}
+Under Convention~\ref{conv:golden-move} take $b(i)=j_h(i)\bmod2$ with the integer observations of~\eqref{eq:golden-slice}. Among any seven consecutive face products at least one is $-9/64$. Every regular integral cut gives
+\[
+ \mathcal E_b(u,v)\ge\frac1{2060}\bigl(\|u\|^2+\|v\|^2\bigr).
+\]
+\leanrefs{\leanref{Frontiers/YangMills/GoldenWalk.lean}{eight}, \leanref{Frontiers/YangMills/GoldenWalk.lean}{changes}, \leanref{Frontiers/YangMills/GoldenWalk.lean}{walk\_gap}, \leanref{Frontiers/YangMills/GoldenWalk.lean}{walk\_product}}
+\end{corollary}
+
+\begin{proof}
+At an integer $i$ only $F_r(\alpha i)$ can change the parity. Within a tenth of an integer it is zero, and within a tenth of a half-integer it is $-1$ or $1$. Every eight consecutive multiples of $\alpha$ meet both open arcs. Indeed the cyclic order of the first eight multiples, starting at zero, is
+\[
+ 0,\ 5,\ 2,\ 7,\ 4,\ 1,\ 6,\ 3
+\]
+in units of $\alpha$ modulo one. The largest spacing is $2-3\alpha<1/5$. Translating this configuration preserves its spacings. The seven intervening transitions therefore include a sign change. Apply Theorem~\ref{thm:honeycomb-spacing} with $L=7$.
+
+This spacing cannot be reduced uniformly. In Figure~\ref{fig:penrose-walk} the seven ticks from $-3$ to $3$ all see class two, flanked by class three at $\pm4$. The visits to class four occur between ticks. Figure~\ref{fig:golden-honeycomb} shows the eight faces between these nine observations. The energy constant need not be sharp.
+\end{proof}
+
+\input{figures/fig-golden-honeycomb}
+
+\begin{remark}[Which limit preserves the estimate?]
+A separate copy of the alternating honeycomb on each of countably many sheets, with energy weights $0<w_s\le1$ and the unweighted squared norm, has a positive lower bound exactly when $\inf_s w_s>0$. Sum the single-sheet estimate for sufficiency. For necessity put a unit field on one site of one sheet. Its energy is $3w_s$. In particular inverse-degree weighting loses the gap along an unbounded tower, even though each finite degree cutoff has a gap.
+\leanrefs{\leanref{Frontiers/InfiniteSheetLimits.lean}{stack\_bound}, \leanref{Frontiers/InfiniteSheetLimits.lean}{gap\_iff}, \leanref{Frontiers/InfiniteSheetLimits.lean}{cutoff\_contrast}}
+
+There is a different estimate if the children of all parents are disjoint. Suppose $(x,i)\mapsto c(x,i)$ is injective and $\|U_{x,i}v\|^2=w_i\|v\|^2$ for finitely many branches. For $W=\sum_i w_i>1$, the reverse triangle inequality gives
+\[
+ \sum_{x,i}\|U_{x,i}f(x)-f(c(x,i))\|^2
+ \ge(\sqrt W-1)^2\sum_x\|f(x)\|^2.
+\]
+Indeed the two arrays have norms $\sqrt W\|f\|$ and at most $\|f\|$. Three isometric branches give $(\sqrt3-1)^2$. If the three children are merged by $c(x,i)=x+i$ modulo three, every individual translation is bijective and yet the constant field with identity links costs nothing. The distinction between a branch and its recorded endpoint is essential.
+\leanrefs{\leanref{Frontiers/YangMills/DisjointSheetEnergy.lean}{weighted\_bound}, \leanref{Frontiers/YangMills/DisjointSheetEnergy.lean}{ternary}, \leanref{Frontiers/YangMills/DisjointSheetEnergy.lean}{histories}, \leanref{Frontiers/YangMills/DisjointSheetEnergy.lean}{merging}}
+\end{remark}
+
+\begin{proposition}[Two observations of one intermediate state]
+\label{prop:two-step-observation}
+Let $D_j$ be four nonnegative energies and put $D_{12}=D_1+D_2$, $D_{34}=D_3+D_4$. These pairs are observed at the two cuts $c=1,4$ in Section~\ref{sec:golden-walk}. For two transfers $A,B$ and $y=Ax$ suppose
+\[
+ \begin{aligned}
+ \|x\|^2-\|y\|^2&\ge aD_{12}(y),&
+ \|y\|^2-\|By\|^2&\ge aD_{34}(y),\\
+ D_{12}(y)+D_{34}(y)&\ge\kappa\|y\|^2,& a,\kappa&>0 .
+ \end{aligned}
+\]
+Then $(1+a\kappa)\|BAx\|^2\le\|x\|^2$. If $\rho=\|BAx\|^2/\|x\|^2>0$ and $0<m\tau\le\min(1,a\kappa)$ with $\tau>0$, then $-\log\rho/\tau\ge m/2$.
+\leanrefs{\leanref{Frontiers/PenroseFrontierSampling.lean}{coverage}, \leanref{Frontiers/PenroseFrontierSampling.lean}{two\_step\_bound}, \leanref{Frontiers/PenroseFrontierSampling.lean}{reflected\_rate}, \leanref{Frontiers/PenroseFrontierSampling.lean}{blind\_mode}}
+\end{proposition}
+
+\begin{proof}
+Add the losses at the same $y$ and use $\|By\|\le\|y\|$. The last assertion follows from $\log(1+t)\ge t/2$ on $[0,1]$. The cuts $2,3$ both see $\{2,3\}$ and can miss a mode supported entirely in class one.
+\end{proof}
+
+For example, with alternating columns the simultaneous update
+\[
+ (u,v)\longmapsto
+ \tfrac16\bigl(3u+v+Sv+Tv,\ 3v+u+S^{-1}u+T^{-1}u\bigr)
+\]
+loses at least $\mathcal E_b/6$ in squared norm by the parallelogram law. Hence its squared-norm ratio is at most $35/36$.
+\leanrefs{\leanref{Frontiers/YangMills/InfiniteHoneycombHolonomy.lean}{transfer\_loss}, \leanref{Frontiers/YangMills/InfiniteHoneycombHolonomy.lean}{transfer\_bound}}
+
+The distinction from the four-dimensional Yang--Mills problem~\cite{06JafQuantuY7H} is particularly visible in the box test. Here one can inspect a given connection and bound the width of its flat strips. In a fluctuating gauge field one must estimate the cost of a state concentrating on approximately flat regions. For matrix transports one must also compare the loop operators on a common fibre, since different loops can preserve different vectors. A physical mass bound requires a gauge-invariant transfer on the complement of the vacuum, a common positive rate in physical time as the cutoff is removed, and reconstruction of the continuum theory. The two Roman moves give an explicit background on which to test the first estimate.
+
+
+\subsection{Two three-pointed mirrors and the all-places resonance chamber}
+\label{sec:mirror-resonator-picture}
+
+Stepping back from Sections~\ref{sec:founding-principles}--\ref{sec:kms-seesaw-dynamics}, three pieces assemble the entire founding construction into a single geometric resonator (Figure~\ref{fig:mirror-resonator-all-places}):
+
+\begin{enumerate}
+  \item \emph{Two three-pointed mirrors ($3 + 3 = 6$).} Each single observer frame carries the unmarked three-point periodic set $\{0, 1, \infty\}$ on the compact suspension (Proposition~\ref{prop:three-point-clock}), with $\mathrm{PSL}_2(\ZZ) \cong C_2 * C_3$ (double cover $\SL_2(\ZZ)$) generating the hyperbolic modular ring $\ZZ[\SL_2(\ZZ)] \cong U_1 \oplus U_2$ (Theorem~\ref{thm:modular-ring-and-base-typeiv}). To compare two triples one must specify their relative position. In Figure~\ref{fig:mirror-resonator-all-places} we take the cubic fibre $\{b^{-1},\omega b^{-1},\omega^2 b^{-1}\}$ of Theorem~\ref{thm:degree2-observer-roman} and its antipodal image. Up to a common similarity these are the two rows of Example~\ref{ex:harmonic-flags} in the phase circle. The regular hexagon records six incidences over the Roman triple point. The projected pinch points have the same outline, although their source axes lie on no conic. Proposition~\ref{prop:roman-overlap} distinguishes the two orders of comparison by their products of overlaps.
+  \item \emph{The resonance chamber.} Between the two poles $0$ and $\infty$, every non-invertible cover $w \mapsto c w^n$ ($n \ge 2$) spawns its unique repelling inviolate Julia circle $R_* = |c|^{-1/(n-1)}$ without fixing any external scale (Theorem~\ref{thm:julia-circle}). Finite Blaschke covers rescaled to radius $R_*$ via $B^{(R_*)}(w) = R_* B(w/R_*)$ preserve this circle while tilting the chamber along $\HH^3 = \SL_2(\CC)/\SU(2)$ (Theorem~\ref{thm:blaschke-clock}), producing exact Wigner--Gauss--Bonnet holonomy around non-collinear triples (Theorem~\ref{thm:wigner-holonomy-curvature}), non-abelian $K_n$ Bianchi closure across all $n$ observers (Theorem~\ref{thm:kn-bianchi-cocycle}), and exact finite-dimensional transfer eigenmodes $(-q)^m z^m$ with hyperbolic gap $1 - r > 0$ (Theorem~\ref{thm:kfold-blaschke-transfer}). Integer-degree cover coincidences isolate the torsion subgroup $\mu_\infty \cong \QQ/\ZZ$ (Proposition~\ref{prop:mu-inf-isolation}), while first-return unimodularity separately selects composite degree $30$ and the even unimodular root lattice $H_{30} \cong E_8$ (Theorems~\ref{thm:degree30-uniqueness} and~\ref{thm:octonions-and-e8}).
+  \item \emph{Every finite place is another mirror.} Because Principle~II never privileges one infinity, the archimedean place is not an isolated point at infinity but the Pontryagin self-dual real leaf $\RR$ ($\widehat{\RR} \cong \RR$) sitting inside the solenoid $\Sigma = (\RR \times \widehat{\ZZ})/\ZZ$ on democratic footing alongside every finite prime $p$ (Theorem~\ref{thm:solenoid-real-leaf}), reinforced on finite divisor levels by the complement involution $\iota_N(d) = N/d$ swapping cover and counterpart (Theorem~\ref{thm:rp2-torsion}). The chamber therefore carries mirrors at every place $\infty_\RR \cup \{\infty_p\}$ simultaneously---with $p = 2$ uniquely singled out by its linked-boundary twist (Theorem~\ref{thm:prime2-link}) and each finite prime $\ell$ carrying its $(\ell + 1)$-regular Bruhat--Tits tree with strict Ramanujan gap $2\sqrt{\ell} < \ell + 1$ and unramified $\mathbf{1}_{\ZZ_\ell}$ vacuum (Propositions~\ref{prop:bruhat-tits-gluing} and~\ref{prop:adelic-crt-seesaw}). Global standing-wave compatibility across all mirrors is the exact magnitude--phase pair of Theorems~\ref{thm:all-places-product-formula} and~\ref{thm:adelic-phase-and-balance}~\cite{Weil1967}:
+  \[
+    \prod_v |x|_v = 1 \qquad\text{and}\qquad \prod_v \psi_v(x) = 1.
+  \]
+  Retaining all places together underpins three distinct rigidity results established in Sections~\ref{sec:arithmetic-modular} and~\ref{sec:all-places-chamber}: the spectral singularity $L^2(\Sigma) \perp L^2(\RR_+^\times)$ (Theorem~\ref{thm:spectral-singularity}), denominator-bounded Cauchy--Blaschke anti-collapse (Theorem~\ref{thm:all-places-product-formula}), and the mod-$\{2, 3, 5\}$ rank collapse of Toeplitz--Gram compression via $240 \mid (p^4 - 1)$ (Obstruction~\ref{obs:smith-240-collapse}).
+\end{enumerate}
+
+\input{figures/fig-mirror-resonator-all-places}

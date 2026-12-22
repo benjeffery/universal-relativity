@@ -1,0 +1,240 @@
+\section[Wigner curvature, \texorpdfstring{$n$}{n}-observer covolumes, and the \texorpdfstring{$K_n$}{Kn} Bianchi tower]{Wigner--Gauss--Bonnet curvature, \texorpdfstring{$n$}{n}-observer Cauchy--Blaschke covolumes, and the \texorpdfstring{$K_n$}{Kn} Bianchi tower}
+\label{sec:wigner-nobservers}
+
+Section~\ref{sec:h3-2pn} analysed a single hyperbolic displacement $H_1 \in B^3$ along one ray, establishing the radial-gauge crossover $r_* = \sqrt{2} - 1$ and the exact 2PN/3PN Blaschke clock separations. Genuine curvature, however, appears only when two non-collinear displacements compose---producing a spatial Wigner rotation around a triangle---and full multi-observer geometry requires lifting from three or four observers to an arbitrary finite family $a_1, \dots, a_n$ inside the unit ball without privileging any origin or infinity.
+
+Three exact, arbitrary-rank invariants emerge from this step. First, two non-collinear Poincar\'e displacements generate an $\SU(2)$ Wigner--Gauss--Bonnet holonomy whose signed angle $\theta_{\mathrm{Wig}}$ enters at 2PN ($O(u^2)$, linear in $\sin\alpha$), whereas the gauge-invariant Wilson defect $2 - \tr(U)$ squares the angle to 4PN ($O(u^4)$) and is tied directly to the commutator Frobenius norm by an exact factor $128$ (Section~\ref{sec:wigner-holonomy-2pn-4pn}). Second, for any $n$ coplanar observers inside the open unit disc $\mathbb{D}$, the multiplicative Cauchy determinant gives exact closed forms for both the origin-frame Szeg\H{o}--Pick matrix $S_n$ and the strictly $\PSU(1,1)$-invariant covolume $\widehat{S}_n$, paired with the odd $(2g+1)$-observer nondegenerate symplectic branch-cut lattice, the discrete Heisenberg--Weyl algebra, and at genus~$1$ the exact $\SL_2(\FF_2) \cong S_3$ spin-structure orbit decomposition selecting $q_{\mathrm{wrap}}$ uniquely under $\Gamma_0(2)$ together with its genuine metaplectic cover $\mathrm{Mp}_2(\ZZ)$, Dedekind $\eta$ $\mu_{24}$ multiplier, and strict $T^{-1}\cdot\mathrm{CP}_0$ positivity of $\theta_2/\eta^3$ on $\RePart\tau = -1/2$ (Section~\ref{sec:nobserver-cauchy-symplectic}). Third, on any $n$-observer complete graph $K_n$, the non-abelian tetrahedral face holonomies close identically under basepoint conjugation into an all-$n$ Bianchi cocycle, while Blaschke edge perturbations obey exact algebraic derivatives (Section~\ref{sec:kn-bianchi-cocycle}).
+
+\subsection{Wigner--Gauss--Bonnet holonomy, factor-\texorpdfstring{$128$}{128} curvature equivalence, and 2PN/4PN separation}
+\label{sec:wigner-holonomy-2pn-4pn}
+
+Given two Poincar\'e displacements $H(r_1, n_1), H(r_2, n_2) \in B^3 \subset \SL_2(\CC)$ with radii $|r_1|, |r_2| < 1$ and unit directions $n_1, n_2 \in S^2$ enclosing an angle $\alpha$ ($c = n_1 \cdot n_2 = \cos\alpha$, $s = \sin\alpha$, $c^2 + s^2 = 1$), composing the pure boosts around a closed triangle returns a spatial Wigner rotation $U \in \SU(2)$ whose classical polar-decomposition trace and rotation angle are given by~\cite{Wigner1939}
+\[
+  D(r_1, r_2, c) = 1 - 2 r_1 r_2 c + r_1^2 r_2^2, \qquad
+  \tr(U) = \frac{2(1 - r_1 r_2 c)}{\sqrt{D(r_1, r_2, c)}},
+\]
+\[
+  \calW(r_1, r_2, c) = 2 - \tr(U), \qquad
+  \theta_{\mathrm{Wig}}(r_1, r_2, c, s) = 2\arctan\!\left(\frac{r_1 r_2 s}{1 - r_1 r_2 c}\right).
+\]
+Here $\calW$ is the gauge-invariant Wilson defect and $\|A\|_F^2 = \tr(A^\dagger A)$ denotes the squared Frobenius norm on $\Mat_2(\CC)$. Theorem~\ref{thm:wigner-holonomy-curvature} certifies the exact algebraic and trigonometric identities governing $(\tr(U), \calW, \theta_{\mathrm{Wig}})$ directly alongside the independently derived factor-$128$ Pauli commutator norm of $H_1, H_2$.
+
+\begin{theorem}[Wigner--Gauss--Bonnet holonomy and factor-$128$ commutator equivalence]
+\label{thm:wigner-holonomy-curvature}
+Let $|r_1| < 1$, $|r_2| < 1$, and let $n_1, n_2 \in S^2$ satisfy $n_1 \cdot n_2 = c$ and $c^2 + s^2 = 1$.
+\begin{enumerate}
+  \item \emph{Exact $\SU(2)$ holonomy closed form.} One has $D(r_1, r_2, c) = (1 - r_1 r_2 c)^2 + (r_1 r_2 s)^2 > 0$, $1 - r_1 r_2 c > 0$, unit quaternion normalisation
+  \[
+    \tr(U)^2 + \left(\frac{2 r_1 r_2 s}{\sqrt{D(r_1, r_2, c)}}\right)^2 = 4,
+  \]
+  and exact half-angle identities $\tan(\theta_{\mathrm{Wig}}/2) = r_1 r_2 s / (1 - r_1 r_2 c)$ and $2\cos(\theta_{\mathrm{Wig}}/2) = \tr(U)$. On the explicit overlapping-triple centres $H_1, H_2 \in B^3$ of Section~\ref{sec:complex-frame-family} ($r_1 = r_2 = 1/\sqrt{13}$), the normalised traceless overlap equals $7/13$, giving $\tan(\theta_{\mathrm{Wig}}/2) = \sqrt{30}/81$ and $\tr(U) = 162/\sqrt{6591} = 54\sqrt{39}/169$.
+  \item \emph{Factor-$128$ Frobenius commutator norm and curvature equivalence.} The commutator of the two Hermitian $\SL_2(\CC)$ representatives $H_k = \frac{1 + r_k^2}{1 - r_k^2} I + \frac{2 r_k}{1 - r_k^2}(n_k \cdot \boldsymbol{\sigma})$ satisfies the exact identity
+  \[
+    \bigl\|[H_1, H_2]\bigr\|_F^2 = \frac{128\,r_1^2 r_2^2 s^2}{(1 - r_1^2)^2 (1 - r_2^2)^2},
+  \]
+  evaluating to $20/27$ on the overlapping-triple pair $(H_1, H_2)$. Consequently,
+  \[
+    \bigl\|[H_1, H_2]\bigr\|_F^2 = 0 \iff \calW(r_1, r_2, c) = 0 \iff r_1 r_2 s = 0.
+  \]
+  \item \emph{Ultralocal blindness negative control.} For non-trivial collinear boosts ($s = 0$, $r_1^2 + r_2^2 > 0$; e.g.\ $r_1 = 1/2$, $r_2 = 1/3$ along the same axis), both $\|[H_1, H_2]\|_F^2 = 0$ and $\calW = 0$, whereas the sum of ultralocal algebraic Blaschke deficits $D_{\mathrm{alg}}(r_1) + D_{\mathrm{alg}}(r_2)$ (from Theorem~\ref{thm:iso-2pn-3pn-entropy}(3)) remains strictly positive.
+\end{enumerate}
+\leanrefs{\leanref{Physics/OverlappingTripleHolonomyAndCurvature.lean}{wigner\_denom\_and\_unitarity}, \leanref{Physics/OverlappingTripleHolonomyAndCurvature.lean}{wigner\_angle\_exact}, \leanref{Physics/OverlappingTripleHolonomyAndCurvature.lean}{ap2\_exact\_wigner\_match}, \leanref{Physics/OverlappingTripleHolonomyAndCurvature.lean}{pauli\_commutator\_frob\_norm}, \leanref{Physics/OverlappingTripleHolonomyAndCurvature.lean}{g13\_curvature\_equivalence}, \leanref{Physics/OverlappingTripleHolonomyAndCurvature.lean}{ap2\_comm\_frob\_20\_27}, \leanref{Physics/OverlappingTripleHolonomyAndCurvature.lean}{ultralocal\_blindness\_control}}
+\end{theorem}
+
+\begin{proof}
+Expanding $(1 - r_1 r_2 c)^2 + (r_1 r_2 s)^2 = 1 - 2 r_1 r_2 c + r_1^2 r_2^2(c^2 + s^2) = D(r_1, r_2, c)$ gives both positivity ($|r_1 r_2 c| \le |r_1 r_2| < 1$) and the unit-quaternion identity directly. Since $\cos(\arctan x) = (1 + x^2)^{-1/2}$, setting $x = r_1 r_2 s / (1 - r_1 r_2 c)$ gives $2\cos(\theta_{\mathrm{Wig}}/2) = 2(1 - r_1 r_2 c)/\sqrt{D} = \tr(U)$. For~(2), using $[n_1 \cdot \boldsymbol{\sigma}, n_2 \cdot \boldsymbol{\sigma}] = 2\ii (n_1 \times n_2)\cdot \boldsymbol{\sigma}$ together with $\|(n_1 \times n_2)\cdot\boldsymbol{\sigma}\|_F^2 = 2|n_1 \times n_2|^2 = 2 s^2$ yields
+\[
+  \bigl\|[H_1, H_2]\bigr\|_F^2 = \left(\frac{4 r_1 r_2}{(1 - r_1^2)(1 - r_2^2)}\right)^2 \cdot 4 \cdot 2 s^2 = \frac{128\,r_1^2 r_2^2 s^2}{(1 - r_1^2)^2(1 - r_2^2)^2}.
+\]
+Because $\calW = 2 - 2(1 - r_1 r_2 c)/\sqrt{D} = 2 r_1^2 r_2^2 s^2 / \bigl(\sqrt{D}(\sqrt{D} + 1 - r_1 r_2 c)\bigr)$ with strictly positive denominator, both observables vanish if and only if $r_1 r_2 s = 0$. Part~(3) follows immediately because $D_{\mathrm{alg}}(r) > 0$ for every $0 < |r| < 1$ independently of the angle $\alpha$.
+\end{proof}
+
+Expanding both holonomy observables along the isotropic weak-field branch $r_1 = r_2 = u/2$ of Section~\ref{sec:2pn-blaschke-test} reveals a clean two-order empirical hierarchy between signed holonomy and quadratic Wilson curvature.
+
+\begin{proposition}[Exact 2PN / 4PN separation between Wigner angle and Wilson defect]
+\label{prop:2pn-4pn-separation}
+For all $c, s, u \in \RR$ with $c^2 + s^2 = 1$ and $|u| < 2$, set $r_1 = r_2 = u/2$ and $D = D(u/2, u/2, c)$.
+\begin{enumerate}
+  \item \emph{Signed Wigner angle begins at 2PN ($O(u^2)$).}
+  \[
+    \tan\!\left(\frac{\theta_{\mathrm{Wig}}}{2}\right) = \frac{s}{4} u^2 + \frac{cs}{16} u^4 + \frac{c^2 s}{64}\frac{u^6}{1 - c u^2/4},
+  \]
+  so Taylor expansion gives $\theta_{\mathrm{Wig}} = \frac{s}{2} u^2 + \frac{cs}{8} u^4 + \bigl(\frac{c^2 s}{32} - \frac{s^3}{96}\bigr) u^6 + O(u^8)$, entering linearly in $s = \sin\alpha$ at $O(u^2)$.
+  \item \emph{Wilson defect begins at 4PN ($O(u^4)$).} The $u^0$ and $u^2$ coefficients of $\calW(u/2, u/2, c)$ vanish identically:
+  \[
+    \calW\!\left(\frac{u}{2}, \frac{u}{2}, c\right) = \frac{s^2}{16} u^4 \cdot \frac{2}{\sqrt{D}\bigl(\sqrt{D} + 1 - c u^2/4\bigr)} = \frac{s^2}{16} u^4 + \frac{c s^2}{32} u^6 + O(s^2 u^8),
+  \]
+  with an exact rationalised remainder in the linked Lean certificate yielding the $O(s^2 u^8)$ asymptotic by Taylor's theorem.
+  \item \emph{Comparison with ultralocal algebraic deficit.} While $\calW$ vanishes to order $O(u^2)$, the single-ray algebraic Blaschke deficit obeys $D_{\mathrm{alg}}(u/2) \ge u^2/16$ for all $|u| < 2$, independently of $s$.
+\end{enumerate}
+\leanrefs{\leanref{Physics/OverlappingTripleHolonomyAndCurvature.lean}{series\_2pn\_4pn\_separation}, \leanref{Physics/OverlappingTripleHolonomyAndCurvature.lean}{overlapping\_triple\_holonomy\_and\_curvature\_headline}}
+\end{proposition}
+
+\begin{proof}
+Writing $t = u^2/4$, $\tan(\theta_{\mathrm{Wig}}/2) = st/(1 - ct) = st + cst^2 + c^2 s t^3/(1 - ct)$ is an exact algebraic identity, and substituting $2(x - x^3/3)$ gives the $O(u^6)$ Wigner angle expansion. For~(2), rationalising $2 - 2(1 - ct)/\sqrt{D}$ gives $2 s^2 t^2 / (\sqrt{D}(\sqrt{D} + 1 - ct))$; subtracting $s^2 t^2(1 + 2ct)$ and rationalising the numerator $A - B\sqrt{D}$ via $A^2 - B^2 D$ extracts an exact factor of $t^2 = u^4/16$, leaving an exact $O(s^2 u^8)$ remainder. Part~(3) restates Theorem~\ref{thm:iso-2pn-3pn-entropy}(3).
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$n$}{n}-observer Cauchy--Blaschke covolumes and the \texorpdfstring{$(2g+1)$}{(2g+1)}-observer symplectic lattice}
+\label{sec:nobserver-cauchy-symplectic}
+
+We now pass from two displacements to an arbitrary finite family of $n$ coplanar observers $a_1, \dots, a_n$ inside the open unit disc $\mathbb{D} = \{w \in \CC : |w| < 1\} \subset B^3$. The reproducing Szeg\H{o}--Pick kernel on $\mathbb{D}$ defines two $n \times n$ Gram matrices: the origin-frame Szeg\H{o} matrix and its unit-normalised cousin,
+\[
+  S_n(a)_{ij} = \frac{1}{1 - a_i \overline{a_j}}, \qquad
+  \widehat{S}_n(a)_{ij} = \frac{\sqrt{(1 - |a_i|^2)(1 - |a_j|^2)}}{1 - a_i \overline{a_j}} \qquad (1 \le i, j \le n).
+\]
+Write $r^2(a, b) = |a - b|^2 / |1 - a\bar b|^2$ for the squared pseudo-hyperbolic Blaschke distance on $\mathbb{D}$ and $\phi_w(z) = (z - w)/(1 - \bar w z) \in \PSU(1,1)$ ($|w| < 1$) for the M\"obius automorphism shifting $w$ to $0$.
+
+\begin{theorem}[Exact $n$-observer Cauchy--Blaschke determinants and $\PSU(1,1)$ invariance]
+\label{thm:nobserver-cauchy-blaschke}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Multiplicative Cauchy determinant over any field.} For any field $K$, any $n \in \NN$, and vectors $u, v \in K^n$ satisfying $1 - u_i v_j \ne 0$ for all $i, j$,
+  \[
+    \det\!\left(\frac{1}{1 - u_i v_j}\right)_{1 \le i, j \le n} = \frac{\prod_{1 \le i < j \le n} (u_i - u_j)(v_i - v_j)}{\prod_{1 \le i, j \le n} (1 - u_i v_j)}.
+  \]
+  \item \emph{Exact $n$-observer Blaschke covolumes.} For every $n \in \NN$ and every $a_1, \dots, a_n \in \mathbb{D}$,
+  \[
+    \det S_n(a) = \left(\prod_{i = 1}^n \frac{1}{1 - |a_i|^2}\right)\prod_{1 \le i < j \le n} r^2(a_i, a_j), \qquad
+    \det \widehat{S}_n(a) = \prod_{1 \le i < j \le n} r^2(a_i, a_j).
+  \]
+  In particular, both determinants are strictly positive whenever $a_1, \dots, a_n$ are pairwise distinct, vanish identically whenever two observers coincide ($a_i = a_j$, $i \ne j$), and satisfy the recursive $(n+1)$-observer step $\det \widehat{S}_{n+1}(a, b) = \det \widehat{S}_n(a)\,\prod_{i=1}^n r^2(a_i, b)$.
+  \item \emph{Origin-frame cocycle vs.\ strict $\PSU(1,1)$-invariance.} Under any M\"obius change of observer frame $\phi_w \in \PSU(1,1)$ ($|w| < 1$),
+  \[
+    \det S_n(\phi_w \circ a) = \det S_n(a)\,\prod_{i = 1}^n \frac{|1 - \bar w a_i|^2}{1 - |w|^2}, \qquad
+    \det \widehat{S}_n(\phi_w \circ a) = \det \widehat{S}_n(a).
+  \]
+  \item \emph{Outside-disc negative control.} At $a_0 = \frac{6}{5} + \frac{1}{5}\ii$ ($|a_0|^2 = 37/25 > 1$), $\det S_1(a_0) = -25/12 < 0$, breaking positivity outside $\mathbb{D}$.
+\end{enumerate}
+\leanrefs{\leanref{Physics/NObserverCauchyBlaschkeCovolume.lean}{det\_cauchyMat}, \leanref{Physics/NObserverCauchyBlaschkeCovolume.lean}{det\_szegoMatrix}, \leanref{Physics/NObserverCauchyBlaschkeCovolume.lean}{det\_szegoNormMatrix}, \leanref{Physics/NObserverCauchyBlaschkeCovolume.lean}{det\_szego\_pos\_and\_dup\_zero}, \leanref{Physics/NObserverCauchyBlaschkeCovolume.lean}{det\_szego\_snoc\_step}, \leanref{Physics/NObserverCauchyBlaschkeCovolume.lean}{det\_szego\_mobius\_cocycle\_and\_invariance}, \leanref{Physics/NObserverCauchyBlaschkeCovolume.lean}{outside\_disk\_negative\_control}}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is proved by induction on $n$ without dividing by $u_i$ or $v_j$: at step $n + 1$, subtracting $(1 - u_{n+1} v_{n+1})/(1 - u_i v_{n+1})$ times the last row from row $i$ and similarly clearing the last column via unit-determinant triangular matrices leaves entry $(i, j)$ ($i, j \le n$) equal to
+\[
+  \frac{(u_i - u_{n+1})(v_j - v_{n+1})}{(1 - u_i v_{n+1})(1 - u_{n+1} v_j)} \cdot \frac{1}{1 - u_i v_j},
+\]
+factoring out the row and column multipliers directly to recover the $n \times n$ Cauchy matrix. Setting $u_i = a_i$ and $v_j = \overline{a_j}$ yields $\det S_n(a)$ immediately, and scaling row $i$ and column $j$ by $\sqrt{1 - |a_i|^2}$ and $\sqrt{1 - |a_j|^2}$ cancels the diagonal prefactor to give $\det \widehat{S}_n(a)$. Because $1 - |\phi_w(z)|^2 = (1 - |w|^2)(1 - |z|^2)/|1 - \bar w z|^2$ and $r^2(\phi_w(a_i), \phi_w(a_j)) = r^2(a_i, a_j)$, part~(3) follows directly.
+\end{proof}
+
+Theorem~\ref{thm:nobserver-cauchy-blaschke}(3) is the multi-observer face of Principle~II: any individual observer $a_i$ can be moved to the origin (marking only a relative infinity), leaving $\det \widehat{S}_n$ strictly invariant, while every pair $(a_i, a_j)$ contributes its Blaschke separation $r^2(a_i, a_j)$. Notice, however, that over $\CC$ alone nothing stops $\det \widehat{S}_n$ from collapsing continuously to $0$ as two observers approach each other---a degeneracy that Section~\ref{sec:all-places-chamber} bounds uniformly away from zero once every finite prime $p$ is retained under a fixed finite-place denominator budget.
+
+Alongside the complex disc covolume, an $n$-observer configuration carries a discrete $\FF_2$-valued branch-cut homology lattice $V_n = \{v \in \FF_2^n : \sum_{i=1}^n v_i = 0\}$ equipped with the alternating dot pairing $\omega(u, v) = \sum_{i=1}^n u_i v_i \in \FF_2$.
+
+\begin{proposition}[Odd $(2g+1)$-observer symplectic lattice, $\Sp_{2g}(\ZZ)$ transvections, and discrete Weyl algebra]
+\label{prop:symplectic-odd-even-heisenberg}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Odd nondegeneracy vs.\ even radical.} For every $n \in \NN$ and $u, v \in V_n$, $\omega(u, u) = 0$ and $\omega(u, v) = \omega(v, u)$. For every odd $n = 2g + 1$ ($g \ge 0$), $\omega$ is strictly nondegenerate on $V_{2g+1}$ ($\forall v,\ \omega(u, v) = 0 \implies u = 0$). For every even $n = 2g$ ($g \ge 1$), the nonzero constant-$1$ vector $\mathbf{1} \in V_{2g}$ lies in the radical of $\omega$.
+  \item \emph{Integral symplectic transvections.} On $\ZZ^{2g}$ with standard alternating pairing $\omega_\ZZ$, every transvection $T_v(x) = x + \omega_\ZZ(x, v) v$ preserves $\omega_\ZZ$ with exact inverse $T_v^{-1}(x) = x - \omega_\ZZ(x, v) v$.
+  \item \emph{Discrete Heisenberg--Weyl algebra.} For every $p \ge 1$, $g \ge 0$, and $p$-th root of unity $\zeta \in \CC$ ($\zeta^p = 1$), the underlying set $(\ZZ/p\ZZ)^g \times (\ZZ/p\ZZ)^g \times (\ZZ/p\ZZ)$ of the discrete Heisenberg group $\mathrm{Heis}_p(2g)$ has cardinality $p^{2g+1}$, and the plus-shift and clock operators $(T_a^{(10)} \psi)(x) = \psi(x + a)$ and $(W_b \psi)(x) = \zeta^{b \cdot x}\psi(x)$ on $(\ZZ/p\ZZ)^g \to \CC$ obey
+  \[
+    T_a^{(10)} W_b = \zeta^{a \cdot b} W_b T_a^{(10)}, \qquad
+    U_{a,b} U_{a',b'} = \zeta^{a \cdot b' - b \cdot a'} U_{a',b'} U_{a,b} \qquad (U_{a,b} = T_a^{(10)} W_b)
+  \]
+  (in Section~\ref{sec:all-places-chamber} we switch to the minus-shift convention $T_A^{(11)} = T_{-A}^{(10)}$, which reverses the sign in the Weyl phase consistently).
+\end{enumerate}
+\leanrefs{\leanref{Physics/NObserverCauchyBlaschkeCovolume.lean}{evenWeightSub\_odd\_nondeg\_vs\_even\_radical}, \leanref{Physics/NObserverCauchyBlaschkeCovolume.lean}{sp\_transvection\_preserves\_omegaZ}, \leanref{Physics/NObserverCauchyBlaschkeCovolume.lean}{heisenberg\_weyl\_card\_and\_commutator}}
+\end{proposition}
+
+\begin{proof}
+In~(1), over $\FF_2$, $\omega(u, u) = \sum_i u_i^2 = \sum_i u_i = 0$ on $V_n$. If $n = 2g + 1$ and $u \in V_n$ is orthogonal to every two-entry vector $e_i + e_j \in V_n$, then $u_i = u_j$ for all $i, j$, so $u$ is constant; because $n$ is odd, $0 = \sum_{i=1}^{2g+1} u_i = u_1$, forcing $u = 0$. When $n = 2g$ is even, $\mathbf{1} \in V_{2g}$ is nonzero yet $\omega(\mathbf{1}, v) = \sum_i v_i = 0$ for all $v \in V_{2g}$. In~(2), bilinearity and $\omega_\ZZ(v, v) = 0$ give $\omega_\ZZ(T_v x, T_v y) = \omega_\ZZ(x, y) + \omega_\ZZ(x, v)\omega_\ZZ(v, y) + \omega_\ZZ(y, v)\omega_\ZZ(x, v) = \omega_\ZZ(x, y)$. Part~(3) evaluates $(T_a W_b \psi)(x) = \zeta^{b \cdot (x + a)}\psi(x + a) = \zeta^{a \cdot b} (W_b T_a \psi)(x)$ directly.
+\end{proof}
+
+At the first non-trivial genus $g = 1$, equipping the symplectic plane $(\FF_2^2, \omega)$ with a spin structure corresponds to choosing a quadratic refinement of $\omega$, classified by its Arf invariant~\cite{Arf1941} and organised into exact congruence-subgroup orbits by $\SL_2(\FF_2) \cong S_3$ and its level-$4$ lift $\SL_2(\ZZ/4\ZZ)$.
+
+\begin{theorem}[Arf classification, $\SL_2(\FF_2) \cong S_3$ spin-structure orbits, and $\Gamma_0(2)$ uniqueness]
+\label{prop:arf-zmod2}
+On $\FF_2^2$ with standard alternating nondegenerate pairing $\omega((r_1, s_1), (r_2, s_2)) = r_1 s_2 + s_1 r_2$:
+\begin{enumerate}
+  \item \emph{Four quadratic refinements and cocycle obstructions.} Every map $q : \FF_2^2 \to \ZZ$ satisfying $q(0, 0) = 1$ and $q(a + b) = q(a) q(b)(-1)^{\omega(a, b)}$ coincides with one of exactly four pairwise distinct refinements: three \emph{even} refinements ($\sum q = +2$, $\mathrm{Arf} = 0$),
+  \[
+    q_{\mathrm{RS}}(r, s) = (-1)^{rs}, \qquad
+    q_S(r, s) = (-1)^{s + rs}, \qquad
+    q_{\mathrm{wrap}}(r, s) = (-1)^{r + rs},
+  \]
+  and one unique \emph{odd} refinement ($\sum q = -2$, $\mathrm{Arf} = 1$), $q_{\mathrm{odd}}(r, s) = (-1)^{r + s + rs}$. No linear sign character $\FF_2^2 \to \{\pm 1\}$ satisfies the quadratic cocycle, and over any commutative ring $R$ with $2 \ne 0$, no $\mu_3$-valued map obeys it.
+  \item \emph{$\SL_2(\FF_2) \cong S_3$ orbit--stabiliser split.} The group $\SL_2(\FF_2) = \{I, S, T, ST, TS, STS\}$ has order $6$, satisfies $STS = TST$ and $ST \ne TS$, and is isomorphic to $S_3$ via its left action on $\FF_2^2 \setminus \{0\}$. Every $g \in \SL_2(\FF_2)$ preserves $\omega$, quadratic refinements, Gauss sums, and Arf parity under $(g \cdot q)(v) = q(g^{-1} v)$, fixing $\{q_{\mathrm{odd}}\}$ pointwise while acting transitively on the three even refinements with order-$2$ stabilisers
+  \[
+    \begin{alignedat}{2}
+      \mathrm{Stab}(q_{\mathrm{RS}})   &= \{I, S\}   &\qquad &(\Gamma_\theta \bmod 2), \\
+      \mathrm{Stab}(q_S)               &= \{I, STS\} &\qquad &(\Gamma^0(2) \bmod 2), \\
+      \mathrm{Stab}(q_{\mathrm{wrap}}) &= \{I, T\}   &\qquad &(\Gamma_0(2) \bmod 2).
+    \end{alignedat}
+  \]
+  \item \emph{Uniqueness of $q_{\mathrm{wrap}}$ under $\Gamma_0(2)$.} A map $q : \FF_2^2 \to \ZZ$ is an even ($\mathrm{Arf} = 0$), $T$-invariant ($q(r + s, s) = q(r, s)$) quadratic refinement if and only if $q = q_{\mathrm{wrap}}$. Both hypotheses are sharp: $T$-invariance alone leaves $\{q_{\mathrm{odd}}, q_{\mathrm{wrap}}\}$, whereas $\mathrm{Arf} = 0$ alone leaves all three even refinements (with $T$ swapping $q_{\mathrm{RS}} \leftrightarrow q_S$).
+  \item \emph{Weil-cocycle $T$-catch and discrete Heisenberg commutator.} Writing $q_\alpha(r, s) = (-1)^{rs} m_\alpha(r, s)$ separates the bare linear characteristic $m_2(r, s) = (-1)^r$---which breaks $T$-invariance at $(1, 1)$ since $m_2(0, 1) = 1 \ne -1 = m_2(1, 1)$---from the Weil-corrected $q_{\mathrm{wrap}}$, which satisfies $q_{\mathrm{wrap}}(1, 1) = q_{\mathrm{wrap}}(0, 1) = 1$ and evaluates to $(-1, -1, 1, 1, 1)$ on the five wrap vectors $((3,0), (1,0), (0,3), (0,1), (1,1))$ (distinct from $m_2, q_{\mathrm{RS}}, q_S, q_{\mathrm{odd}}$). The Heisenberg $2$-cocycle $c(a, b) = (-1)^{a_1 b_2}$ is non-symmetric ($c((1,0),(0,1)) = -1 \ne 1 = c((0,1),(1,0))$), hence not a coboundary, symmetrises to $(-1)^{\omega(a, b)}$, and yields $[g, h] = ((0, 0), \omega(g_v, h_v))$ in $\mathrm{Heis}_2$.
+  \item \emph{Mod-$4$ lift.} Canonical reduction $\SL_2(\ZZ/4\ZZ) \twoheadrightarrow \SL_2(\FF_2)$ is surjective with kernel of order $8$ ($|\SL_2(\ZZ/4\ZZ)| = 48$), lifting $\Gamma_0(2) \bmod 4 = \{g : g_c \equiv 0 \pmod 2\}$ to an index-$3$ subgroup of order $16$ whose three disjoint left cosets $\{I_4, S_4, (TS)_4\} \cdot \Gamma_0(2)$ map $q_{\mathrm{wrap}}$ onto $(q_{\mathrm{wrap}}, q_S, q_{\mathrm{RS}})$ respectively.
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/SymplecticQuadraticRefinementsZMod2.lean}{omega2\_bilinear\_and\_nondegenerate}, \leanref{Arithmetic/SymplecticQuadraticRefinementsZMod2.lean}{quad\_refinements\_classification\_zmod2sq}, \leanref{Arithmetic/SymplecticQuadraticRefinementsZMod2.lean}{qodd\_and\_qwrapr\_real\_wrap\_cancellation}, \leanref{Arithmetic/SymplecticQuadraticRefinementsZMod2.lean}{no\_linear\_or\_cubic\_character\_satisfies\_cocycle}, \leanref{Arithmetic/SL2SpinStructuresGamma02AndStrongCP.lean}{sl2\_zmod2\_iso\_s3\_and\_orders}, \leanref{Arithmetic/SL2SpinStructuresGamma02AndStrongCP.lean}{sl2\_zmod2\_preserves\_omega2\_and\_arf}, \leanref{Arithmetic/SL2SpinStructuresGamma02AndStrongCP.lean}{sl2\_zmod2\_spin\_structure\_orbits\_and\_stabilizers}, \leanref{Arithmetic/SL2SpinStructuresGamma02AndStrongCP.lean}{qWrapR\_unique\_even\_T\_invariant}, \leanref{Arithmetic/SL2SpinStructuresGamma02AndStrongCP.lean}{qWrapR\_uniqueness\_negative\_controls}, \leanref{Arithmetic/SL2SpinStructuresGamma02AndStrongCP.lean}{weil\_cocycle\_bridge\_t\_catch\_and\_heisenberg}, \leanref{Arithmetic/SL2SpinStructuresGamma02AndStrongCP.lean}{sl2\_zmod4\_lift\_and\_gamma02\_cosets}, \leanref{Arithmetic/SL2SpinStructuresGamma02AndStrongCP.lean}{sl2\_spin\_structures\_gamma02\_and\_strong\_cp\_headline}}
+\end{theorem}
+
+\begin{proof}
+In~(1), setting $a = b$ in the cocycle shows $q(a)^2 = q(0, 0) = 1$, so $q(1, 0), q(0, 1) \in \{\pm 1\}$, and $q(1, 1) = -q(1, 0) q(0, 1)$ since $\omega((1, 0), (0, 1)) = 1$; the four sign choices exhaust all solutions, yielding three with sum $+2$ and one ($q_{\mathrm{odd}}$) with sum $-2$. Any homomorphism fails at $((1, 0), (0, 1))$, and if $q^3 = 1$ then $q^2 = 1$ forces $q \equiv 1$, yielding $1 = -1$ and contradicting $2 \ne 0$. For~(2)--(4), $\det g = 1$ over $\FF_2$ preserves $\omega$, hence preserves the quadratic cocycle and permutes the four elements of $\FF_2^2$ (preserving the Gauss sum $\sum q$); direct evaluation on the six elements of $\SL_2(\FF_2)$ confirms the $1 + 3$ orbit split, the three stabilisers (identifying $c = 0$ with $\{I, T\} = \Gamma_0(2) \bmod 2$), uniqueness of $q_{\mathrm{wrap}}$ under $\mathrm{Arf} = 0$ and $T$-invariance, and the Weil-cocycle and Heisenberg identities. For~(5), the kernel $\{I + 2X \in \SL_2(\ZZ/4\ZZ)\}$ satisfies $a \equiv d \pmod 4$, giving $2^3 = 8$ elements and $|\SL_2(\ZZ/4\ZZ)| = 6 \cdot 8 = 48$; pulling back the index-$3$ subgroup $\{I, T\} \subset \SL_2(\FF_2)$ gives $|\Gamma_0(2) \bmod 4| = 16$ and the three disjoint left cosets.
+\end{proof}
+
+Lifting the genus-$1$ spin-structure selection of Theorem~\ref{prop:arf-zmod2} from finite quotients $\SL_2(\ZZ/4\ZZ)$ up through level $24$ into the half-integral-weight metaplectic cover $\mathrm{Mp}_2(\ZZ)$ over $\HH^+$~\cite{Shimura1973,90ApoModula715} ties the unique even $T$-invariant refinement $q_{\mathrm{wrap}}$ directly to the Dedekind $\eta$ $\mu_{24}$-multiplier, the $\Gamma_0(2)$ $\mu_8$-multiplier of $\theta_2/\eta^3$, and strict positivity along the strong-CP line $\RePart\tau = -1/2$ encountered in Proposition~\ref{prop:a4-orbifold-obstructions}(4).
+
+\begin{proposition}[$\mathrm{Mp}_2(\ZZ)$ metaplectic cover, Dedekind $\eta$ $\mu_{24}$ multiplier, and joint $\Gamma_0(2)$ / $T^{-1}\cdot\mathrm{CP}_0$ positivity]
+\label{prop:mp2z-eta-joint-cp}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Finite modular quotients through level $24$.} Using the Chinese remainder isomorphism $\SL_2(\ZZ/24\ZZ) \cong \SL_2(\ZZ/8\ZZ) \times \SL_2(\ZZ/3\ZZ)$, the finite quotients have exact cardinalities $|\SL_2(\ZZ/n\ZZ)| = 6, 48, 384, 24, 9216$ for $n = 2, 4, 8, 3, 24$, with $\Gamma_0(2) \bmod n$ always of index $3$ ($|\Gamma_0(2) \bmod n| = 2, 16, 128, 3072$ for $n = 2, 4, 8, 24$) and kernel sizes $|\ker(\SL_2(\ZZ/8\ZZ) \to \SL_2(\ZZ/4\ZZ))| = 8$ and $|\ker(\SL_2(\ZZ/8\ZZ) \to \SL_2(\ZZ/2\ZZ))| = 64$.
+  \item \emph{Genuine $\mathrm{Mp}_2(\ZZ)$ cover and Dedekind/theta multipliers.} In the metaplectic group $\mathrm{Mp}_2(\ZZ)$ of pairs $(g, \phi)$ on $\HH^+$ with $\phi(\tau)^2 = c\tau + d$, the principal-branch lifts $\widetilde{S} = (S, \sqrt{\tau})$, $\widetilde{T} = (T, 1)$ obey $\widetilde{Z} = \widetilde{S}^2 = (\widetilde{S}\widetilde{T})^3 = (-I, +\ii)$, a central element of exact order $4$ ($\widetilde{Z}^2 = (I, -1) \ne 1$, $\widetilde{Z}^4 = 1$). With $\zeta_{24} = \ee^{\ii\pi/12}$ (exact order $24$), the Dedekind $\eta$ multiplier $\varepsilon_S = \zeta_{24}^{21} = \ee^{-\ii\pi/4}$, $\varepsilon_T = \zeta_{24}$ obeys $\varepsilon_Z = \varepsilon_S^2 = (\varepsilon_S \varepsilon_T)^3 = -\ii$ ($\varepsilon_Z \cdot \ii = 1$, $\varepsilon_Z^2 = -1$, so it does not factor through $\SL_2(\ZZ)$), and $\varepsilon_{ST^2S^{-1}} = \ee^{\ii\pi/6}$. On $\Gamma_0(2)$, the ratio $\theta_2/\eta^3$ carries $T$-multiplier $+1$ and $ST^2S^{-1}$-multiplier $-\ii$, with trivial $+1$ multiplier on all generators $\{T, ST^2S^{-1}, \widetilde{Z}\}$ for $(\theta_2/\eta^3)^4$.
+  \item \emph{Joint $T^{-1}\cdot\mathrm{CP}_0$ reality, infinite-product positivity, and $-\frac{1}{2} + \frac{\ii}{2}$ orbit catch.} The anti-holomorphic involution $T^{-1}\cdot\mathrm{CP}_0(\tau) = -1 - \bar\tau$ fixes $\RePart\tau = -1/2$ pointwise (while $S\cdot\mathrm{CP}_0(\tau) = 1/\bar\tau$ fixes $|\tau| = 1$ pointwise, contrasted with the fixed-point-free control $-1/\bar\tau \ne \tau$). Conjugation phases cancel identically on $\theta_2/\eta^3$ and its Chern-$3$ cube $\theta_2^3/\eta^9$ along $\RePart\tau = -1/2$, where $q^2 = \ee^{2\pi\ii(-1/2 + \ii y)} = -t$ ($t = \ee^{-2\pi y} \in (0, 1)$) yields a strictly convergent, strictly positive infinite product
+  \[
+    2 \prod_{n = 1}^\infty \left(\frac{1 + (-t)^n}{1 - (-t)^n}\right)^{\!2} > 0 \qquad (t \in (0, 1))
+  \]
+  (which equals $\theta_2(0, -\tfrac{1}{2} + \ii y)/\eta(-\tfrac{1}{2} + \ii y)^3$ by the classical Jacobi/Dedekind product formulas~\cite{90ApoModula715}). Finally, $q_{\mathrm{wrap}}^3 = q_{\mathrm{wrap}}$ matches all $16$ wraps $(r, s) \in (\ZZ/4\ZZ)^2$ while keeping $q_{\mathrm{wrap}}(1, 1) = 1 \ne -1 = m_2(1, 1)$, and the special point $-\tfrac{1}{2} + \tfrac{\ii}{2}$ lies in the $\SL_2(\ZZ)$-orbit of $\ii$ via $(ST)\cdot\ii = (T^{-1} S T^{-1})\cdot\ii = -\tfrac{1}{2} + \tfrac{\ii}{2}$ (distinct from $(T^{-1}S)\cdot\ii = -1 + \ii$), with $(1 - \ii)\ee^{\ii\pi/4} = \sqrt{2} > 0$.
+\end{enumerate}
+\leanrefs{\leanref{Arithmetic/Mp2ZEtaMultiplierAndJointCPTheta2.lean}{finite\_quotients\_sl2\_and\_gamma02\_cardinalities}, \leanref{Arithmetic/Mp2ZEtaMultiplierAndJointCPTheta2.lean}{mp2z\_presentation\_and\_branch\_sign}, \leanref{Arithmetic/Mp2ZEtaMultiplierAndJointCPTheta2.lean}{dedekind\_mu24\_and\_gamma02\_theta2\_multipliers}, \leanref{Arithmetic/Mp2ZEtaMultiplierAndJointCPTheta2.lean}{generalized\_cp\_and\_phase\_cancellation}, \leanref{Arithmetic/Mp2ZEtaMultiplierAndJointCPTheta2.lean}{real\_product\_positivity\_re\_minus\_half}, \leanref{Arithmetic/Mp2ZEtaMultiplierAndJointCPTheta2.lean}{qwrapr\_cube\_16\_wraps\_and\_special\_point\_catch}, \leanref{Arithmetic/Mp2ZEtaMultiplierAndJointCPTheta2.lean}{mp2z\_eta\_multiplier\_and\_joint\_cp\_theta2\_headline}}
+\end{proposition}
+
+\begin{proof}
+Part~(1) computes $|\SL_2(\ZZ/8\ZZ)| = 8 \cdot 48 = 384$ and $|\SL_2(\ZZ/3\ZZ)| = 24$ structurally and combines them via $\ZZ/24\ZZ \cong \ZZ/8\ZZ \times \ZZ/3\ZZ$ without brute-force enumeration of $9216$ elements. In~(2), the principal branch $\mathrm{psqrt}(z) = \exp(\tfrac{1}{2}\log z)$ on $\HH^+$ obeys $\mathrm{psqrt}(-\ii\tau) = \ee^{-\ii\pi/4}\mathrm{psqrt}(\tau)$, fixing $\widetilde{S}^2 = (\widetilde{S}\widetilde{T})^3 = (-I, +\ii)$ and the $\mu_{24}$/$\mu_8$ phase algebra. In~(3), for $t \in (0, 1)$, alternating signs $(-t)^n$ make every factor $((1 + (-t)^n)/(1 - (-t)^n))^2$ strictly positive with logarithm $O(t^n)$ summable in $n$, ensuring convergence to a strictly positive limit (matching the classical analytic $q$-series of $\theta_2$ and $\eta$~\cite{90ApoModula715} lies outside Lean's finite/product kernel scope here). Direct fractional-linear evaluation verifies $(ST)\cdot\ii = -\tfrac{1}{2} + \tfrac{\ii}{2}$.
+\end{proof}
+
+\subsection{All-\texorpdfstring{$n$}{n} non-abelian \texorpdfstring{$K_n$}{Kn} tetrahedral Bianchi cocycle and linearised Blaschke derivatives}
+\label{sec:kn-bianchi-cocycle}
+
+In a curved multi-observer network, each directed edge $(a, b)$ carries a frame transport element $B_{ab} \in G$ (transporting from observer $b$ to observer $a$, so that $B_{ba} = B_{ab}^{-1}$; in the $4$-vertex Lean specialisation \texttt{E8BaseFibreSeparationAndBianchi}, the transposed indexing $B^{(4)}_{ab} = B^{(n)}_{ba}$ is used), and each oriented triangle $(i, j, k)$ carries its closed face holonomy based at $i$:
+\[
+  \mathrm{Hol}_{ijk} = B_{ik} B_{kj} B_{ji}.
+\]
+Because the four faces of any tetrahedron $(i, j, k, l)$ bound a closed $2$-sphere, their face holonomies cannot vary independently---provided the face opposite vertex $i$ is parallel-transported back to basepoint $i$ along the edge $B_{ij}$.
+
+\begin{theorem}[All-$n$ non-abelian $K_n$ Bianchi cocycle, wrong-conjugation control, and edge derivatives]
+\label{thm:kn-bianchi-cocycle}
+Let $G$ be any group, $n \in \NN$, and $B : \{1, \dots, n\}^2 \to G$ satisfy $B_{ba} = B_{ab}^{-1}$ for all $a, b$.
+\begin{enumerate}
+  \item \emph{All-$n$ non-abelian Bianchi cocycle.} For every $4$-tuple $(i, j, k, l)$ of vertices of $K_n$,
+  \[
+    \mathrm{Hol}_{ijk} \cdot \bigl(B_{ij}\,\mathrm{Hol}_{jlk}\,B_{ij}^{-1}\bigr) \cdot \mathrm{Hol}_{ilj} \cdot \mathrm{Hol}_{ikl} = 1,
+  \]
+  giving $\binom{n}{4}$ tetrahedral identities ($1, 5, 15$ for $n = 4, 5, 6$). The identity is covariant under arbitrary vertex radial-gauge transformations $B_{ab} \mapsto b_a B_{ab} b_b^{-1}$ ($b_a \in G$). Specialising to $G = \SL_2(\CC)$ at basepoint $H_0 = I$ with $B_{01} = B_1^{-1}$ yields
+  \[
+    \mathrm{Hol}_{012} \cdot \bigl(B_1^{-1}\,\mathrm{Hol}_{132}\,B_1\bigr) \cdot \mathrm{Hol}_{031} \cdot \mathrm{Hol}_{023} = 1.
+  \]
+  \item \emph{Wrong-conjugation negative control.} On an explicit pair of non-commuting Hermitian boosts $B_1, B_2 \in \SL_2(\CC)$, replacing $B_1^{-1}\mathrm{Hol}_{132} B_1$ by $B_1 \mathrm{Hol}_{132} B_1^{-1}$ breaks the Bianchi identity strictly ($\ne 1$).
+  \item \emph{Exact linearised Blaschke edge derivatives.} For every $|r| < 1$, both the logarithmic Blaschke entropy deficit $\Delta h(r) = \log 2 - \log(1 + \sqrt{1 - r^2}) = -\log(1 - D_{\mathrm{alg}}(r))$ and the hyperbolic potential $-\log(1 - r^2)$ satisfy
+  \[
+    \frac{\dd}{\dd r}\Delta h(r) = \frac{r}{\sqrt{1 - r^2}\bigl(1 + \sqrt{1 - r^2}\bigr)}, \qquad
+    \frac{\dd}{\dd r}\bigl(-\log(1 - r^2)\bigr) = \frac{2r}{1 - r^2},
+  \]
+  yielding the exact variational chain rule $\frac{\dd}{\dd t}\sum_{e} \Delta h(r_e(t)) = \sum_e \Delta h'(r_e(t)) r'_e(t)$ on any finite set of edges (instantiated in Lean on the $4 \times 4$ edge array $\mathrm{Fin}\,4 \times \mathrm{Fin}\,4$ and extending immediately to any finite edge set by linearity of differentiation).
+\end{enumerate}
+\leanrefs{\leanref{Physics/NObserverCauchyBlaschkeCovolume.lean}{kn\_tetrahedron\_bianchi}, \leanref{Physics/NObserverCauchyBlaschkeCovolume.lean}{kn\_tetrahedron\_bianchi\_radial\_gauge}, \leanref{Physics/NObserverCauchyBlaschkeCovolume.lean}{kn\_tetrahedron\_counts}, \leanref{Physics/NObserverCauchyBlaschkeCovolume.lean}{sl2c\_origin\_bianchi\_and\_negative\_controls}, \leanref{Physics/E8BaseFibreSeparationAndBianchi.lean}{tetrahedron\_bianchi\_general}, \leanref{Physics/E8BaseFibreSeparationAndBianchi.lean}{tetrahedron\_bianchi\_wrong\_conj\_negative\_control}, \leanref{Physics/E8BaseFibreSeparationAndBianchi.lean}{delta\_dh1\_exact\_derivatives\_and\_controls}}
+\end{theorem}
+
+\begin{proof}
+Expanding the product in~(1) directly from $\mathrm{Hol}_{abc} = B_{ac} B_{cb} B_{ba}$ and cancelling adjacent reciprocal pairs $B_{ba} B_{ab} = 1$ collapses the entire word:
+\[
+  (B_{ik} B_{kj} B_{ji})\bigl(B_{ij}(B_{jk} B_{kl} B_{lj}) B_{ji}\bigr)(B_{ij} B_{jl} B_{li})(B_{il} B_{lk} B_{ki}) = 1.
+\]
+Under $B'_{ab} = b_a B_{ab} b_b^{-1}$, every interior $b_c^{-1} b_c$ cancels, conjugating the entire identity by $b_i$. For~(2), reversing the conjugation direction fails whenever $B_1^2$ does not commute with $\mathrm{Hol}_{132}$, witnessed explicitly on non-commuting Hermitian matrices in $\SL_2(\CC)$. Part~(3) differentiates $\log(1 + \sqrt{1 - r^2})$ and $-\log(1 - r^2)$ directly on $r^2 < 1$ via the chain rule.
+\end{proof}
+
+Figure~\ref{fig:wigner-bianchi-and-modular-cp} summarises the hyperbolic curvature and modular spin-structure geometry of this section, uniting the Wigner triangle and $K_4$ Bianchi closure on the left with the $\Gamma_0(2)$ fundamental domain and strong-CP line $\RePart\tau = -\tfrac{1}{2}$ on the right.
+
+\input{figures/fig-wigner-bianchi-and-modular-cp}
+
+We now have the complete multi-observer hyperbolic geometry and non-abelian Bianchi closure on the archimedean side. Yet Theorem~\ref{thm:nobserver-cauchy-blaschke} left a sharp warning: over $\CC$ alone, nothing prevents $\det \widehat{S}_n$ from collapsing continuously to $0$. To bound that collapse under a finite-place denominator budget and produce genuine standing modes and non-trivial thermal dynamics, we must bring all finite primes back into the chamber alongside $\RR$.

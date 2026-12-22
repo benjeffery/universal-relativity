@@ -1,0 +1,116 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  scale=1.0,
+  every node/.style={font=\footnotesize},
+]
+
+  % ==========================================================================
+  % LEFT PANEL: Two three-pointed mirrors (3 + 3 = 6) & Roman incidences
+  % ==========================================================================
+  \begin{scope}[shift={(-4.05, 0)}]
+    \node[font=\small\bfseries, InkDark] at (0, 3.30) {Two three-pointed mirrors ($3 + 3 = 6$)};
+
+    % Outer inviolate circle (larger, bold geometry)
+    \draw[thick, InkDark!55] (0,0) circle (2.15cm);
+
+    % Three pairs of opposite marks
+    \foreach \ang in {30, 90, 150} {
+      \draw[thick, dashed, AccentBurgundy!75] (\ang:2.15) -- (\ang+180:2.15);
+    }
+
+    % First 3-point mirror triangle {b^{-1}, \omega b^{-1}, \omega^2 b^{-1}}
+    \draw[very thick, AccentNavy, fill=AccentNavy!8, fill opacity=0.55]
+      (90:2.15) -- (210:2.15) -- (330:2.15) -- cycle;
+
+    % Antipodal 3-point mirror triangle {-b^{-1}, -\omega b^{-1}, -\omega^2 b^{-1}}
+    \draw[very thick, AccentOchre, fill=AccentOchre!8, fill opacity=0.55]
+      (270:2.15) -- (30:2.15) -- (150:2.15) -- cycle;
+
+    % Regular hexagon connecting the 6 phase marks
+    \draw[thin, InkMuted!75]
+      (30:2.15) -- (90:2.15) -- (150:2.15) -- (210:2.15) -- (270:2.15) -- (330:2.15) -- cycle;
+
+    % 6 phase vertices (placed cleanly outside the circle with explicit anchors)
+    \fill[AccentNavy]  (90:2.15)  circle (2.8pt);
+    \node[AccentNavy,  anchor=south]      at (90:2.28)  {$b^{-1}$};
+    \fill[AccentNavy]  (210:2.15) circle (2.8pt);
+    \node[AccentNavy,  anchor=north east] at (210:2.25) {$\omega b^{-1}$};
+    \fill[AccentNavy]  (330:2.15) circle (2.8pt);
+    \node[AccentNavy,  anchor=north west] at (330:2.25) {$\omega^2 b^{-1}$};
+
+    \fill[AccentOchre] (270:2.15) circle (2.8pt);
+    \node[AccentOchre, anchor=north]      at (270:2.28) {$-b^{-1}$};
+    \fill[AccentOchre] (30:2.15)  circle (2.8pt);
+    \node[AccentOchre, anchor=south west] at (30:2.25)  {$-\omega b^{-1}$};
+    \fill[AccentOchre] (150:2.15) circle (2.8pt);
+    \node[AccentOchre, anchor=south east] at (150:2.25) {$-\omega^2 b^{-1}$};
+
+    % Common centre
+    \fill[AccentBurgundy] (0,0) circle (3.2pt);
+    \node[font=\footnotesize, AccentBurgundy, fill=white, inner sep=1.4pt] at (0, -0.52) {centre};
+
+    \node[font=\footnotesize, InkMuted, align=center] at (0, -3.28)
+      {Six flags over the Roman triple point\\[-1pt]
+       Three lines, two ends on each};
+  \end{scope}
+
+  % ==========================================================================
+  % RIGHT PANEL: All-places resonance chamber (\infty_\RR \cup \{\infty_p\})
+  % ==========================================================================
+  \begin{scope}[shift={(4.05, 0)}]
+    \node[font=\small\bfseries, InkDark] at (0, 3.30) {All-places resonance chamber ($\infty_\RR \cup \{\infty_p\}$)};
+
+    % Soft interior ball H^3
+    \fill[TintTeal] (0,0) circle (1.72cm);
+
+    % Inviolate Julia circle R_* = |c|^{-1/(n-1)}
+    \draw[very thick, AccentTeal] (0,0) circle (1.72cm);
+
+    % Standing resonance wave around Julia circle
+    \draw[thin, AccentTeal!80, domain=0:360, samples=181, smooth]
+      plot ({\x}:{1.72 + 0.095*sin(12*\x)});
+
+    % Interior labels stacked cleanly with generous vertical separation
+    \node[font=\footnotesize, AccentTeal, fill=TintTeal, inner sep=1.2pt] at (0, 1.12)
+      {$R_* = |c|^{-1/(n-1)}$};
+    \node[font=\footnotesize, InkDark, fill=TintTeal, inner sep=1.2pt] at (0, 0.45)
+      {$\mu_\infty \leadsto H_{30} \cong E_8$};
+
+    % Hyperbolic Blaschke tilt axis cleanly in lower half of ball
+    \draw[thick, ->, >=Stealth, AccentBurgundy] (-1.02, -0.40) -- (1.02, -0.06);
+    \fill[InkDark] (0, -0.23) circle (2.1pt);
+    \node[font=\footnotesize, InkDark, anchor=north west] at (0.05, -0.24) {$0$};
+    \node[font=\footnotesize, AccentBurgundy, align=center, fill=TintTeal, inner sep=1.2pt] at (0.0, -1.08)
+      {Blaschke tilt in $\HH^3$};
+
+    % Surrounding curved mirror arcs at every place: \infty_\RR and \infty_2, \infty_3, \infty_5, \infty_7, ...
+    \foreach \ang/\col in {
+      90/AccentNavy,
+      30/AccentBurgundy,
+      330/InkDark,
+      270/InkDark,
+      210/InkDark,
+      150/InkMuted%
+    } {
+      \draw[very thick, \col] (\ang-16:2.28) arc (\ang-16:\ang+16:2.28);
+      \draw[thin, <->, >=Stealth, \col!75] (\ang:1.83) -- (\ang:2.21);
+    }
+
+    % Mirror labels anchored cleanly outside each arc
+    \node[font=\footnotesize, AccentNavy,     anchor=south]      at (90:2.40)  {$\infty_\RR$ ($\widehat{\RR}\!\cong\!\RR$)};
+    \node[font=\footnotesize, AccentBurgundy, anchor=south west] at (30:2.36)  {$\infty_2$ (linked)};
+    \node[font=\footnotesize, InkDark,        anchor=north west] at (330:2.36) {$\infty_3$};
+    \node[font=\footnotesize, InkDark,        anchor=north]      at (270:2.40) {$\infty_5$};
+    \node[font=\footnotesize, InkDark,        anchor=north east] at (210:2.36) {$\infty_7$};
+    \node[font=\footnotesize, InkMuted,       anchor=south east] at (150:2.36) {$\infty_p\;\cdots$};
+
+    \node[font=\footnotesize, InkMuted, align=center] at (0, -3.28)
+      {Global compatibility across all places:\\[-1pt]
+       $\prod_v |x|_v = 1$ \quad and \quad $\prod_v \psi_v(x) = 1$};
+  \end{scope}
+
+\end{tikzpicture}
+\caption[Two three-pointed mirrors and the all-places resonance chamber]{Geometric synthesis of the founding construction. \emph{Left:} pairing a cubic preimage fibre $\{b^{-1}, \omega b^{-1}, \omega^2 b^{-1}\}$ with its antipodal partner (Proposition~\ref{prop:projective-centre-curvature} and Theorem~\ref{thm:degree2-observer-roman}) gives the regular hexagon. The two triangles distinguish the two ends of each line in the incidence description of Proposition~\ref{prop:incidence-hexagon}. \emph{Right:} inside the chamber, every non-invertible cover $w \mapsto cw^n$ ($n \ge 2$) spawns the inviolate Julia circle $R_* = |c|^{-1/(n-1)}$ while rescaled Blaschke moves tilt the frame along $\HH^3 = \SL_2(\CC)/\SU(2)$, integer-degree cover coincidences isolate $\mu_\infty \cong \QQ/\ZZ$, and first-return unimodularity selects $H_{30} \cong E_8$ at degree $30$. Because Principle~II privileges no infinity, the archimedean leaf $\infty_\RR$ and every finite prime $\infty_p$ act democratically as chamber mirrors, enforcing global compatibility $\prod_v |x|_v = 1$ and $\prod_v \psi_v(x) = 1$.}
+\label{fig:mirror-resonator-all-places}
+\end{figure}

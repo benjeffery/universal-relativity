@@ -1,0 +1,24 @@
+name = "UniversalRelativityCert"
+defaultTargets = ["UniversalRelativityCert"]
+testDriver = "Audit"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "UniversalRelativityCert"
+srcDir = "src"
+globs = ["UniversalRelativityCert.+", "UniversalRelativityCert"]
+
+[[lean_exe]]
+name = "Audit"
+srcDir = "scripts"
+root = "Audit"
+supportInterpreter = true
